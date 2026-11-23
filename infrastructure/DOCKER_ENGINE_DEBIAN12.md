@@ -68,3 +68,13 @@ kubectl version --client
 **Important : le script ne crée aucun cluster.** C'est voulu : la création du cluster `k3d` est le TP officiel **J1-09** à faire pendant la séance, après l'introduction aux microservices et les manipulations Docker de J1. Les procédures de préparation sont hors des 21 heures.
 
 **Statut : script créé dans GitHub mais exécution réelle non attestée.** Ne pas réclamer de PASS avant sortie utilisateur. En cas d'erreur APT/registry/network, stopper et diagnostiquer plutôt que basculer automatiquement vers un dépôt non officiel.
+
+## PREP : résultats réels de l'installation manuelle (23/11/2026)
+- [OBSERVED] `docker ps` exécuté avec succès sous le compte courant, liste vide (aucun conteneur actif).
+- [OBSERVED] `docker version` : Docker Engine Community **29.10.0** côté Client **et** Server, containerd **2.4.2**, runc **1.5.3**.
+- [OBSERVED] `k3d version` : **v5.9.0**, image K3s par défaut **v1.35.5-k3s1**. Cette mention ne correspond pas à un K3s natif réinstallé ni à un cluster existant.
+- [OBSERVED] `kubectl version --client` : **v1.36.6**, Kustomize **v5.8.1** ; vérification SHA-256 a répondu **`/tmp/kubectl: OK`**.
+- [OBSERVED] RAM **7.8 GiB totale**, **7.3 GiB available**, 441 MiB used au point de mesure.
+- [DECISION] **Tools PREP prêt** pour simulation pédagogique et les TP de conteneurs. Le téléchargement/exécution de `hello-world`, les clusters, leurs versions serveur et leurs charges **n'ont PAS été testés** dans les sorties fournies. Le script présent dans Git a été préparé pour reproductibilité mais l'utilisateur a exécuté les commandes manuellement.
+- Rapport de preuves : [PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md](../tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md).
+- **Next = CLASS** (09:00–09:15 : accueil/objectifs). Première exécution d'image placée dans le bloc TP Docker prévu par `teaching/TIMETABLE.json`.
