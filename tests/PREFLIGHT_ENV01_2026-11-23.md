@@ -57,3 +57,11 @@ systemctl is-active k3s || true
 ```
 Attendu si la désinstallation est terminée : exécutable absent, script absent, service `inactive`/`unknown`. Si le service est `active`, diagnostiquer avant Docker.
 
+
+## Contrôle post-désinstallation — confirmation (2026-11-23)
+- [OBSERVED] L'utilisateur a exécuté `command -v k3s || echo "K3s executable absent"` : **`K3s executable absent`**.
+- [OBSERVED] `/usr/local/bin/k3s-uninstall.sh` vérifié absent : **`Uninstall script absent`**.
+- [OBSERVED] `systemctl is-active k3s || true` : **`inactive`**.
+- [RESULT] Désinstallation **confirmée pour ces trois contrôles observables**. Ceci ne prouve ni l'effacement exhaustif d'autres artefacts ni le succès d'un lab pédagogique.
+- [NEXT] Installation officielle Docker Engine Debian 12 : contrôler les éventuels paquets conflictuels puis préparer APT, certificats et curl. Ne pas annoncer Docker installé avant un test effectif.
+
