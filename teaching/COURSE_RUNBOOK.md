@@ -49,7 +49,7 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 *Formulation provisoire ; adapter le tour de table selon le niveau Digiforma, encore inconnu. Ne pas affirmer que la classe a déjà réussi un TP.*
 
 ## Fil rouge pédagogique
-- [PROPOSAL] CloudShop, Catalogue et Commandes, deux variantes comparables ; spécification et code à concevoir.
+- [PROPOSAL] CloudShop, Catalogue et Commandes, deux variantes comparables ; [spécification J1-AM v0.1](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) rédigée, en attente de revue du formateur ; code non commencé. Les critères CS-01..10 sont attendus, non observés.
 - L'évolution monolithe → services sert à illustrer l'architecture, **sans confondre un microservice avec un Pod**.
 - Progression observable : image Docker → container → image personnelle → cluster k3d → Deployment/Service/replicas → config/secrets → mises à jour → GitOps → données persistantes → télémétrie/diagnostic.
 - Un vrai cluster k3d à plusieurs nœuds est un ensemble de nœuds logiques K3s dans **une seule VM Docker**, et ne prouve pas la haute disponibilité de plusieurs hôtes physiques.
