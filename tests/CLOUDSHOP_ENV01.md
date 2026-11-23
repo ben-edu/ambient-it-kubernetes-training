@@ -28,3 +28,6 @@ Pour chaque micro-action : date, machine confirmée, révision Git, versions, co
 
 ## PREP-00a — identification du listener (24/11/2026)
 [OBSERVED] Sortie utilisateur `sudo ss -lntp 'sport = :18080'` : LISTEN 127.0.0.1:18080, processus python3, PID 44979, fd 3. Identification du listener réussie ; collision PREP-00 non résolue. Aucun arrêt ni changement. [OPEN] PREP-00b : `ps -p 44979 -o pid,ppid,user,etime,args` et `sudo readlink -f /proc/44979/cwd` (lecture seule, expurger secrets éventuels) pour identifier script et répertoire. Hypothèse ancien démonstrateur non confirmée. Attendre sorties avant décision.
+
+## PREP-00b — identification du script (24/11/2026)
+[OBSERVED] Sorties utilisateur : PID 44979, PPID 1, utilisateur du lab, elapsed 05:49:43, `/usr/bin/python3 /home/<lab-user>/demo.py _serve monolith`, cwd `/home/<lab-user>`. Ancien démonstrateur monolithe écarté du parcours actuel, et non CloudShop. [PROPOSAL] PREP-00c : arrêt ciblé par `kill -TERM 44979`, `sleep 2`, puis `ps -p 44979 -o pid,args` et `sudo ss -lntp '( sport = :18080 or sport = :18081 )'`. Aucun fichier supprimé ; retour arrière possible en relançant l'ancien démonstrateur si nécessaire, non prévu dans le parcours. Attendre preuve d'arrêt et de libération des ports ; aucun arrêt encore observé, PREP-00 reste non validé. Ne pas arrêter d'autre processus.
