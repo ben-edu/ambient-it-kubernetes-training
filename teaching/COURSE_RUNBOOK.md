@@ -10,7 +10,7 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 
 ## Séparation obligatoire : préparation technique ≠ cours donné aux élèves
 - **PREP — hors 21 h, sur notre VM de lab** : désinstaller un ancien K3s, installer Docker Engine, ajouter dépôts APT/GPG, installer k3d, vérifier ressources, préparer des images et un environnement de secours. Ces commandes d'administration ne figurent **PAS** dans le script prononcé devant les stagiaires, ni comme première manipulation du programme.
-- **CLASS — 09:00 le 7 décembre** : saluer, annoncer les objectifs du matin, tour de table court, exemple concret monolithe/microservices, **démonstration guidée + manipulation ensemble de deux architectures dès 09:19**, puis analyse des résultats observés, 12-factor, puis seulement Docker et plus tard création du cluster.
+- **CLASS — 09:00 le 7 décembre** : saluer, annoncer les objectifs du matin, tour de table court, exemple concret monolithe/microservices, **deux schémas simples tracés ensemble dès 09:15**, puis une question orale, 12-factor, puis seulement Docker et plus tard création du cluster.
 - Chaque commande envoyée au formateur dans le chat doit être explicitement étiquetée `[PREP]` ou `[CLASS/TP]` ; un log de sortie de paquet Debian ne doit jamais être présenté comme « le point de départ de la classe ».
 - [Première fiche classe : monolithe/microservices](day-01/01_MONOLITHE_MICROSERVICES.md) avec français oral, manipulation initiale et correction.
 
@@ -58,16 +58,15 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 - [PROPOSAL] Premier TP étudiant J1-AM-02 09:20–09:30 : comparer deux architectures d'une application de réservation. `TIMETABLE.json` v0.2 classe désormais ces 10 minutes comme **pratique effective** (en théorie 15 minutes dans le bloc J1-AM-02). Le ratio contractuel se vérifie à l'échelle des 21 h ; aucune répartition artificielle par demi-journée.
 - [NEXT] **Scénario réel en classe : 09:00–09:15 accueil et objectifs**, puis J1-AM-02. En cas de décalage de temps ou de besoin des stagiaires, réviser sans perdre la traçabilité des 44 IDs.
 
-## Révision pédagogique de la première séquence — 23/11/2026 [DECISION]
-- La première séquence **J1-AM-02 ne commence pas par une consigne autonome à dessiner**. L'enseignant présente 4 minutes un problème réel, fait lancer **avec lui** deux variantes Python préécrites, fait constater l'arrêt d'un service et ses effets, puis construit l'explication à partir de l'observation (aucun code à écrire par le stagiaire).
-- Périmètre officiel : J1-01 « Application monolithique versus Micro-services ». Le cas de réservation est notre **choix pédagogique**, non une application prescrite par Ambient IT.
-- Fiche complète avec paroles exactes en français, commandes, résultats attendus et réponses : [Monolithe / microservices](day-01/01_MONOLITHE_MICROSERVICES.md). Exemple exécutable : [demo.py](day-01/demo-architecture/demo.py).
-- Le programme Python ne demande pas de connaissance Docker préalable. C'est un outil de visualisation, **pas** un TP de programmation Python ni une preuve de déploiement cloud.
-- **Préparation préalable** : s'assurer de la présence de Python3 et distribuer le fichier aux élèves par supports de cours. Sur VM ENV-01, la démo reste à rejouer : le test dans l'environnement isolé de l'assistant n'est pas une validation sur ENV-01.
-- Réviser librement le temps des séquences selon l'essai réel. `TIMETABLE.json` v0.3 répertorie 14 min d'explications / 11 min de manipulation guidée en J1-AM-02, **sans prétendre à des minutes mesurées**. L'objectif officiel 60 % pratique / 40 % théorie est global, et ne justifie pas de forcer chaque demi-journée à 126/84.
+## Révision de la première séquence — retenue après retour du formateur (23/11/2026)
+- [DECISION] Le démonstrateur Python/HTTP de J1-AM-02 a été **rejeté** comme trop complexe : il ajoutait du code, des ports et des erreurs techniques avant la compréhension de la notion. Ne **pas** le distribuer ni demander au formateur de l'apprendre ; il reste dans le dépôt uniquement comme historique écarté.
+- [PROPOSAL] J1-AM-02 **09:15–09:25, 10 minutes** : exemple familier de réservation, deux dessins progressivement à l'écran par le formateur, **une question guidée**, et une conclusion. Aucun terminal, code ou tâche autonome. [Nouvelle fiche simplifiée](day-01/01_MONOLITHE_MICROSERVICES.md).
+- [PROPOSAL] Séquence suivante J1-AM-03 **09:25–10:00** : principes 12-factor sans déployer d'un coup douze définitions ; premier terminal Docker prévu vers **10:00** avec une image et un résultat observable.
+- [DECISION] L'enseignement pratique n'est pas synonyme d'une commande dès la première minute. La priorité est une seule idée assimilable, reliée à une observation familière, puis des manipulations courtes au moment opportun.
+- [OPEN] Tous les horaires sont des hypothèses à corriger après simulation réelle. Les 44 sous-rubriques officielles restent couvertes dans le plan ; pas de compte à rendre de `126/84` minutes par demi-journée.
 
 ## Pilotage temporel
-La source éditable est `teaching/TIMETABLE.json` (33 blocs, 6 demi-journées). **Budget initial révisable** : 1260 min en tout, dont actuellement 757 min affectées à des activités pratiques (y compris manipulations accompagnées) et 503 min d'explication/débrief. **Ce ne sont pas des durées mesurées.** L'objectif contractuel 60 % pratique / 40 % théorie reste global et sera évalué après les répétitions réelles. Une démonstration passive ne vaut pas un TP de manipulation ; pauses, transitions, difficultés et QCM restent à recalibrer.
+La source éditable est `teaching/TIMETABLE.json` (33 blocs, 6 demi-journées). **Budget initial révisable** : 1260 min en tout, dont actuellement 761 min affectées provisoirement aux activités pratiques et 499 min aux explications/débrief. **Aucune durée n'est mesurée.** L'objectif contractuel 60 % pratique / 40 % théorie reste global et sera évalué après les répétitions réelles. Les horaires sont ajustés selon la compréhension, pas pour imposer un ratio par bloc ; pauses, transitions, difficultés et QCM restent à recalibrer.
 
 Pour chaque bloc, suivre : durée prévue → durée réelle (installation, TP, diagnostic, correction) → écart → décision garder/fusionner/simplifier/préparer à l'avance/échelonner. Préserver tous les IDs officiels, même quand la méthode change de TP à démonstration justifiée.
 
