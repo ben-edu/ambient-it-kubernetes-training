@@ -50,6 +50,7 @@
 - Ne pas garder la seule copie d'un fait dans un message ChatGPT.
 
 ## Pointeurs indispensables
+- [خلاصهٔ عملیاتی فارسی](docs/mission/CONTEXT_FA.md)
 - [Source register](docs/mission/SOURCE_REGISTER.md)
 - [Official syllabus coverage](docs/requirements/SYLLABUS_COVERAGE.md)
 - [Environment inventory](docs/architecture/INVENTORY_BASELINE.md)
