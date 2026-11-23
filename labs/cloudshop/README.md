@@ -1,7 +1,7 @@
 # CloudShop — prototype J1-AM
 
 [DECISION 24/11/2026] Spécification v0.1 approuvée par le formateur. [Référence](../../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
-[PROPOSAL] Prototype PREPARED, non exécuté. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique candidate python:3.12-slim-bookworm ; relever son RepoDigest après pull ENV-01 et utiliser le digest complet pour tous les builds. Pas de digest inventé ; enregistrer architecture et image IDs. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
+[PROPOSAL] Prototype PREPARED, non exécuté. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique python:3.12-slim-bookworm ; [OBSERVED 24/11] pull ENV-01 réussi, amd64. [DECISION] Base verrouillée pour le prototype : `python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. Utiliser ce digest complet pour tous les builds ; relever architecture et IDs des images. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
 
 ## Protocole ENV-01 — une micro-action à la fois
 Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun cluster ; sudo réservé au diagnostic ciblé des ports si nécessaire. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
@@ -64,15 +64,19 @@ docker image inspect python:3.12-slim-bookworm --format 'Digest={{index .RepoDig
 docker image ls
 df -h /
 ```
-Attendre validation du digest et des mesures avant build.
+[OBSERVED] PREP-01d validé, voir journal ; digest ci-dessous.
 
 [PREP-01e] Build après validation de la base :
 ```bash
-BASE_IMAGE=$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')
-time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.monolith -t cloudshop-monolith:1.0 .
-docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Size}}'
+BASE_IMAGE='python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df'
+if docker image inspect cloudshop-monolith:1.0 >/dev/null 2>&1; then
+  echo 'Tag already exists; stop'
+else
+  time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.monolith -t cloudshop-monolith:1.0 . && \
+  docker image inspect cloudshop-monolith:1.0 --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'
+fi
 ```
-Écriture : cache/images Docker uniquement. Ne pas écraser un tag existant sans vérification. Conserver le digest dans preuve et verrou de base après validation. Pull du monolithe en classe : registre lab autorisé à préparer ; une archive docker save/load contrôlée est un fallback distinct de pull. Le registre privé authentifié et son test refus/autorisation restent OPEN (pas de publication sur compte réel). Le pull public de la base est testé séparément.
+Écriture : cache/images Docker uniquement. Ne pas écraser un tag existant sans vérification. Digest de base verrouillé ci-dessus et dans le journal ; conserver les IDs et mesures des images construites. Pull du monolithe en classe : registre lab autorisé à préparer ; une archive docker save/load contrôlée est un fallback distinct de pull. Le registre privé authentifié et son test refus/autorisation restent OPEN (pas de publication sur compte réel). Le pull public de la base est testé séparément.
 
 ### CLASS/TP — répétition formateur (CS-01/02)
 ```bash
