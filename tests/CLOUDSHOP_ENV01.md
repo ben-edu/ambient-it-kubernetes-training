@@ -1,10 +1,10 @@
 # CloudShop — journal ENV-01, J1-AM
 
-[DECISION 2026-11-24] Architecture v0.1 approuvée. [Prototype](../labs/cloudshop/README.md) PREPARED ; aucun test exécuté, aucune mesure, aucun PASS. [Spécification](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
+[DECISION 2026-11-24] Architecture v0.1 approuvée. [Prototype](../labs/cloudshop/README.md) PREPARED ; aucun test CS exécuté, baseline PREP-00 observée, aucun PASS. [Spécification](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
 
 | ID | Statut | Preuve |
 |---|---|---|
-| PREP-00 | PREPARED | Attente sorties lecture seule ENV-01 |
+| PREP-00 | EXECUTED_FAIL | 24/11 00:42:47 : port 18080 occupé ; autres contrôles conformes |
 | CS-01 | PREPARED | Aucune |
 | CS-02 | PREPARED | Aucune |
 | CS-03 | PREPARED | Aucune |
@@ -16,4 +16,12 @@
 | CS-09 | PREPARED | Aucune |
 | CS-10 | PREPARED | Aucune |
 
-Pour chaque micro-action : date, machine confirmée, révision Git, versions, commande exacte, effet et rollback, résultat attendu/réel (expurgé), durée, ressources, décision et prochaine étape. Les tests de registre et accès restent à préciser ; ne pas assimiler le code rédigé à un test. Les champs actual_* du calendrier restent null. 
+Pour chaque micro-action : date, machine confirmée, révision Git, versions, commande exacte, effet et rollback, résultat attendu/réel (expurgé), durée, ressources, décision et prochaine étape. Les tests de registre et accès restent à préciser ; ne pas assimiler le code rédigé à un test. Les champs actual_* du calendrier restent null.
+
+## PREP-00 — observation 2026-11-24 00:42:47 CET
+[OBSERVED] Sorties utilisateur ENV-01 (hostname k3s, Debian 12), protocole [PREP-00](../labs/cloudshop/README.md), révision de préparation 32064a7ad9c6aa614f5c71579465b05913812f7e (checkout sur VM non vérifié). Lecture seule, aucun rollback nécessaire.
+- 2 vCPU, RAM 7.8 GiB total, 485 MiB used, 7.3 GiB available ; swap 974 MiB, 0 utilisé ; / 97 G, 2.7 G utilisés, 90 G disponibles (3 %).
+- Docker client/serveur 29.10.0 ; sortie docker ps -a vide ; seule image listée hello-world:latest (25.9 kB), ce qui ne prouve pas son exécution ; réseaux bridge/host/none uniquement.
+- git /usr/bin/git et curl /usr/bin/curl disponibles.
+- ss : LISTEN 0 5 127.0.0.1:18080 0.0.0.0:* ; aucune ligne pour 18081. Critère ports libres non satisfait, identité du processus inconnue. Pas de conflit de nom CloudShop observé. PREP-00 EXECUTED_FAIL (collision port uniquement), aucun test officiel CS exécuté. Durée de contrôle non mesurée.
+[OPEN] PREP-00a diagnostic lecture seule : `sudo ss -lntp 'sport = :18080'`. Identifier processus propriétaire avant décision ; ne rien arrêter/supprimer. Si port légitimement occupé, choisir port de remplacement libre et mettre à jour spécification/protocole avant run. Attendre sortie expurgée, aucune installation ni accès Git/pull/build à cette étape.
