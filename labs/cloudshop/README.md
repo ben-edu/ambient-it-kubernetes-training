@@ -55,10 +55,19 @@ Après clone réussi uniquement :
 ```bash
 cd "$HOME/ambient-it-kubernetes-training" && git rev-parse HEAD && git status --short && ls -la labs/cloudshop
 ```
-Le clone écrit seulement dans le nouveau répertoire ; le réglage SSH s'applique à cette commande, pas à la configuration globale. Vérifier la révision et les fichiers avant la suite. Depuis labs/cloudshop :
+Le clone écrit seulement dans le nouveau répertoire ; le réglage SSH s'applique à cette commande, pas à la configuration globale. Vérifier la révision et les fichiers avant la suite.
+
+[PREP-01d] Depuis labs/cloudshop, pull public et mesure :
 ```bash
 time docker pull python:3.12-slim-bookworm
-docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}} {{.Architecture}} {{.Id}}'
+docker image inspect python:3.12-slim-bookworm --format 'Digest={{index .RepoDigests 0}} Architecture={{.Architecture}} ID={{.Id}} Size={{.Size}}'
+docker image ls
+df -h /
+```
+Attendre validation du digest et des mesures avant build.
+
+[PREP-01e] Build après validation de la base :
+```bash
 BASE_IMAGE=$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')
 time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.monolith -t cloudshop-monolith:1.0 .
 docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Size}}'
