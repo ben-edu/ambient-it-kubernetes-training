@@ -39,3 +39,32 @@ Ne pas supprimer de paquet conflictuel tant que la sortie `dpkg-query` n'a pas �
 - Runbook du cours : [COURSE_RUNBOOK](../teaching/COURSE_RUNBOOK.md).
 - Horaire canonique : [TIMETABLE](../teaching/TIMETABLE.json).
 - La **première manipulation étudiant** doit être une commande Docker sur VM pré-équipée, **pas** l'installation du moteur.
+
+## État observé le 23/11/2026 — contrôle des paquets
+- [OBSERVED] Le formateur a exécuté `dpkg -l | grep -E '^ii.*(docker|containerd|runc|curl|ca-certificates)' || true`.
+- Résultats : `ca-certificates 20250419~deb12u2`, `curl 7.88.1-10+deb12u15`, ainsi que les dépendances `libcurl3-gnutls`, `libcurl4` et `python3-pycurl`.
+- Aucun `docker.io`, `docker-compose`, `docker-doc`, `docker-buildx`, `podman-docker`, `containerd` ou `runc` ne figure dans cet extrait (la liste des paquets conflictuels est à nouveau contrôlée explicitement par le script).
+- **Prérequis ca-certificates et curl présents ; Docker Engine/k3d encore non installés.**
+
+## Chemin normalisé de préparation [PREP] (novembre 2026)
+**Script d'administration reproductible** : [`scripts/prepare_debian12_docker_k3d.sh`](scripts/prepare_debian12_docker_k3d.sh). Exécuter comme utilisateur normal de cette VM isolée ; le script utilise `sudo` aux seules étapes d'installation :
+
+```bash
+bash infrastructure/scripts/prepare_debian12_docker_k3d.sh docker
+bash infrastructure/scripts/prepare_debian12_docker_k3d.sh cli
+```
+
+**Phase docker** : dépôt `download.docker.com/linux/debian` officiel via fichier `docker.sources` signé, installation `docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin`, lancement du démon et test effectif de l'image `hello-world` avec `sudo`.
+
+**Phase cli** : installation officielle de **k3d v5.9.0** (version fixe) et `kubectl` depuis le canal **1.36.x** avec contrôle SHA-256 ; remplacement d'un éventuel ancien lien symbolique `kubectl -> k3s`. Ajoute le compte interactif au groupe `docker` si nécessaire ; cela accorde des privilèges équivalents à root **sur cette VM de lab** et ne prend effet qu'après reconnexion ou `newgrp docker`.
+
+**Contrôle final (dans la session avec groupe docker actif) :**
+```bash
+docker ps --format 'table {{.Names}}\t{{.Status}}'
+k3d version
+kubectl version --client
+```
+
+**Important : le script ne crée aucun cluster.** C'est voulu : la création du cluster `k3d` est le TP officiel **J1-09** à faire pendant la séance, après l'introduction aux microservices et les manipulations Docker de J1. Les procédures de préparation sont hors des 21 heures.
+
+**Statut : script créé dans GitHub mais exécution réelle non attestée.** Ne pas réclamer de PASS avant sortie utilisateur. En cas d'erreur APT/registry/network, stopper et diagnostiquer plutôt que basculer automatiquement vers un dépôt non officiel.
