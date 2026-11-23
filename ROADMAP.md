@@ -1,7 +1,7 @@
 # ROADMAP — préparation de la session Kubernetes (7–9 décembre 2026)
 
 ## Priorité approuvée 24/11/2026
-Conserver P0–P10 et jalons administratifs. Dans P2–P9 : stratégie (approuvée/documentée) → spécification CloudShop (**NEXT**) → prototype/mesures → storyboard → six ressources → contrôle visuel/technique → répétition. Itérer par demi-journée ; anticiper J3 pour P6 et 30/11. Voir [stratégie](docs/pedagogy/STRATEGY.md), [design](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Aucun PASS nouveau ni dimensionnement final.
+Conserver P0–P10 et jalons administratifs. Dans P2–P9 : stratégie (approuvée/documentée) → spécification CloudShop ([v0.1 rédigée](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md), **NEXT : revue formateur**) → prototype/mesures → storyboard → six ressources → contrôle visuel/technique → répétition. Itérer par demi-journée ; anticiper J3 pour P6 et 30/11. Voir [stratégie](docs/pedagogy/STRATEGY.md), [design](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Aucun PASS nouveau ni dimensionnement final.
 
 Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validée.** Dates indicatives ; ne pas confondre un objectif avec un engagement Ambient IT.
 
@@ -36,5 +36,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 ## Ordre immédiat de travail
 1. Lire [HANDOFF.md](HANDOFF.md).
 2. [OBSERVED 23/11] ENV-01 : K3s supprimé et contrôlé ; Docker 29.10, k3d 5.9.0, kubectl 1.36.6 disponibles ; voir [préparation validée par sorties](tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md). Image/cluster pas encore testés.
-3. **NEXT : spécifier CloudShop J1-AM** (fonctions, architecture, UI, états observables, critères, progression Docker). Revue avant code/PPTX.
+3. [PROPOSAL] [Spécification CloudShop J1-AM v0.1](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) rédigée ; **NEXT : revue et accord du formateur avant code**, puis prototype et mesures ENV-01. Aucun test passé ni dimensionnement modifié.
 4. Ne pas dimensionner ni demander les 5 VM avant des mesures réelles ; P1 reste partiellement ouvert pour ENV-02 et les méthodes de reset.
