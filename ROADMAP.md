@@ -13,7 +13,7 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 | Phase | Travail | Critère de passage | Statut |
 |---|---|---|---|
 | P0 — Sources | Recenser programme 08/09, guide formateur, commande/contrat, emails 30/10–23/11 ; vérifier les versions. | Aucune obligation ne repose seulement sur une supposition. | DONE (recensement, pas archivage des originaux) |
-| P1 — Reconnaissance | Inventorier VM K3s isolée + VM Argo CD distincte, mesurer ressources et réseaux, établir sauvegarde/snapshot. | Inventaire daté, aucune donnée sensible publiée, rollback connu. | IN PROGRESS |
+| P1 — Reconnaissance | Inventorier VM ENV-01 et VM Argo CD distincte, mesurer ressources et réseaux, établir sauvegarde/snapshot. | Inventaire daté, aucune donnée sensible publiée, rollback connu. | IN PROGRESS (ENV-01 outillage préparé ; ENV-02 non auditée, restore non testé) |
 | P2 — Matrice pédagogique | Faire correspondre chaque sujet officiel à objectif, activité, vérification et durée. | Couverture à 100 % de l'annexe ; distinction démonstration/TP. | IN PROGRESS (ouverture J1 préparée en parallèle de P1, non testée) |
 | P3 — Prototype jour 1 | Valider Docker, création cluster, composants, kubectl, déploiement, exposition, scale, multi-nœud. | Tous les scripts passent sur environnement vierge, durée mesurée. | NOT STARTED |
 | P4 — Prototype jour 2 | ConfigMap, Secret, Services, Labels, Job, ReplicaSet/DaemonSet, logs, update, blue/green/canary, Argo CD. | Flux Git → Argo CD → Kubernetes validé sans credentials réels. | NOT STARTED |
@@ -32,6 +32,6 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 
 ## Ordre immédiat de travail
 1. Lire [HANDOFF.md](HANDOFF.md).
-2. Commencer en **conception+essai synchronisés** : [ouverture du cours J1 / TP0](teaching/day-01/00_OUVERTURE_TP0.md), puis audit strictement en lecture seule de la seule VM ENV-01 en premier.
-3. Confirmer la séparation du laboratoire et snapshot/restore **avant** toute désinstallation de K3s ou installation de Docker/k3d ; poursuivre progressivement les TP J1–J3 et rédiger le cours à partir des preuves.
-4. Ne pas dimensionner ni demander les 5 VM avant mesures réelles.
+2. [OBSERVED 23/11] ENV-01 : K3s supprimé et contrôlé ; Docker 29.10, k3d 5.9.0, kubectl 1.36.6 disponibles ; voir [préparation validée par sorties](tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md). Image/cluster pas encore testés.
+3. **Reprendre la simulation CLASS à 09:00 (accueil et objectifs)** via [COURSE_RUNBOOK](teaching/COURSE_RUNBOOK.md), puis l'exercice pratique monolithe/microservices, puis le premier TP Docker. Concevoir/tester/réviser simultanément. Éviter toute commande d'installation système au début du cours.
+4. Ne pas dimensionner ni demander les 5 VM avant des mesures réelles ; P1 reste partiellement ouvert pour ENV-02 et les méthodes de reset.
