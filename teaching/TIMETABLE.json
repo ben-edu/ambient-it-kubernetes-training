@@ -1,5 +1,5 @@
 {
-  "version": "0.2-draft",
+  "version": "0.3-draft",
   "date": "2026-11-23",
   "status": "PLANNED_NOT_TESTED",
   "time_zone": "Europe/Paris",
@@ -15,7 +15,9 @@
     "Chaque séance pédagogique de 210 min est provisionnelle; pauses éventuelles et Digiforma restent à cadrer.",
     "Une démonstration seule n'est pas automatiquement une minute de pratique participant.",
     "Toutes les sorties attendues et durées mesurées restent à valider; aucun test PASS.",
-    "J1-AM-02 : 10 min de micro-TP de comparaison monolithe/microservices auparavant classées uniquement théorie ; temps compensé sur J1-AM-03. Temps non mesurés."
+    "J1-AM-02 : 10 min de micro-TP de comparaison monolithe/microservices auparavant classées uniquement théorie ; temps compensé sur J1-AM-03. Temps non mesurés.",
+    "J1-AM-02 : 09:15–09:19 introduction, 09:19–09:30 manipulations accompagnées, 09:30–09:37 analyse de la panne, 09:37–09:40 synthèse. Aucune tâche autonome préalable ; aucun temps réel encore mesuré.",
+    "Le ratio 60/40 du programme officiel se vérifie globalement après répétitions ; aucune allocation identique par demi-journée n'est imposée comme méthode de conception. Les durées restent révisables."
   ],
   "sessions": [
     {
@@ -47,14 +49,14 @@
           "id": "J1-AM-02",
           "start": "09:15",
           "end": "09:40",
-          "theory_min": 15,
-          "practice_min": 10,
+          "theory_min": 14,
+          "practice_min": 11,
           "official_ids": [
             "J1-01",
             "J1-03"
           ],
-          "activity": "Monolithe et microservices : exemple concret puis micro-TP de comparaison",
-          "method": "MIX",
+          "activity": "Monolithe vs microservices : mini-introduction, démonstration guidée réelle, panne observée, débrief",
+          "method": "GUIDED_DEMO_AND_HANDS_ON",
           "actual_start": null,
           "actual_end": null,
           "actual_theory_min": null,
