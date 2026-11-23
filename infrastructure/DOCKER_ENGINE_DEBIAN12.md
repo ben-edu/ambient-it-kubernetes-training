@@ -22,6 +22,12 @@ sudo apt install -y ca-certificates curl
 
 Ne pas supprimer de paquet conflictuel tant que la sortie `dpkg-query` n'a pas été analysée. Cette micro-étape n'installe pas Docker Engine.
 
+## Extrait de résultat APT fourni par l'utilisateur (23/11/2026)
+- [OBSERVED] Fin du `sudo apt install -y ca-certificates curl` ou du traitement associé : `Processing triggers for ca-certificates`, `Updating certificates in /etc/ssl/certs`, `done`, prompt shell revenu.
+- [OBSERVED] Avertissement : `rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL`. Ce fichier est un **bundle** de certificats ; le message de `rehash` ne signifie pas à lui seul que l'installation a échoué. Référence Debian : https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=920348.
+- [OPEN] La sortie complète `apt update`, l'état d'installation exact de `curl` et `ca-certificates`, et la liste des anciens packages éventuellement conflictuels n'ont pas été fournis. **Ne pas déclarer un Docker Engine installé.**
+- [NEXT] Contrôle concis des paquets APT conflictuels et de la présence de `curl`, puis ajouter le dépôt officiel Docker et installer Engine.
+
 ## Étapes ultérieures — planifiées, ne pas exécuter maintenant
 1. Vérifier et résoudre les conflits de paquet (selon sortie réelle).
 2. Ajouter la clé de signature et source APT officielle `download.docker.com/linux/debian` pour **bookworm/amd64**, en suivant exactement la documentation Docker.
