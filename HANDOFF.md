@@ -78,8 +78,14 @@
 - [PROPOSAL] [Fiche de première vraie séquence de classe](teaching/day-01/01_MONOLITHE_MICROSERVICES.md), bloc J1-AM-02, 09:15–09:40, mini-TP d'architecture 09:20–09:30. Scénario [COURSE_RUNBOOK](teaching/COURSE_RUNBOOK.md) enrichi ; toutes durées provisoires.
 - [OBSERVED] Sortie finale d'APT fournie : hooks `ca-certificates`, avertissement `rehash` sur bundle `ca-certificates.crt`, `done` et prompt. Aucune erreur fatale dans **l'extrait**. Ni la sortie complète APT ni l'état de tous les paquets conflictuels n'est établi ; ne pas marquer Docker installé. Détails dans [DOCKER_ENGINE_DEBIAN12](infrastructure/DOCKER_ENGINE_DEBIAN12.md).
 
+## PREP Docker et k3d — suite après contrôle des paquets (2026-11-23)
+- [OBSERVED] `dpkg -l` envoyé : `ca-certificates` et `curl` présents avec `libcurl*` et `python3-pycurl` ; **aucun package Docker/containerd/runc conflictuel relevé dans cet extrait**. Cette commande n'installe pas Docker.
+- [DECISION] **Ne pas rouvrir le débat PREP/CLASS**. L'utilisateur veut terminer la préparation des VM, puis seulement passer à la narration/TP réels, tout en gardant le [RUNBOOK](teaching/COURSE_RUNBOOK.md) vivant. L'installation Docker et k3d est strictement [PREP]; création du cluster dans `J1-09` est [CLASS/TP] (la préparer/tester mais ne pas remplacer sa réalisation).
+- [PROPOSAL] Script reproductible dans [`prepare_debian12_docker_k3d.sh`](infrastructure/scripts/prepare_debian12_docker_k3d.sh), **2 phases** `docker` (APT officiel + hello-world) et `cli` (k3d version fixée v5.9.0 + kubectl 1.36 SHA256 + groupe docker). Aucun cluster créé dans PREP. Protocole : [Docker Debian 12](infrastructure/DOCKER_ENGINE_DEBIAN12.md).
+- [OPEN] **Script créé/documenté mais non exécuté sur la VM**. La réussite Docker et les versions installées attendent les sorties de l'utilisateur ; aucun TP officiel J1 à J3 ne peut passer à EXECUTED_PASS.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**[PREP, hors classe]** Sur ENV-01, vérifier rapidement les packages installés pouvant entrer en conflit avec Docker officiel (et la présence de curl/ca-certificates), via `dpkg -l | grep -E '^ii.*(docker|containerd|runc|curl|ca-certificates)' || true`. Analyser la sortie avant dépôt Docker. **[CLASS]** Première activité dans `teaching/day-01/01_MONOLITHE_MICROSERVICES.md`, pas de commande apt/dpkg devant les stagiaires.
+**[PREP]** Sur VM ENV-01, exécuter l'étape `docker` du script `infrastructure/scripts/prepare_debian12_docker_k3d.sh` (APT officiel, packages Docker, Docker daemon, `hello-world`), puis la phase `cli` (k3d v5.9.0/kubectl 1.36 SHA vérifié). Exiger sortie réelle des versions et tests avant de marquer PREP terminé. L'accès au repo privé GitHub sur la VM n'est PAS confirmé ; fournir aussi les commandes sans supposer le clone. **[CLASS/TP]** Création multi-Node conservée dans J1-09.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
