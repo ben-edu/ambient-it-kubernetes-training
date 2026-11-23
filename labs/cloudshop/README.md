@@ -30,6 +30,19 @@ GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code https://github.com/ben-edu/ambie
 ```
 Attendu : SHA et refs/heads/main. En cas d'échec, arrêter et choisir un accès autorisé ou transfert d'archive. Ne pas copier de secret dans le chat.
 
+[PREP-01b] PREP-01b : créer une clé SSH ED25519 dédiée sur ENV-01 sans écraser une clé existante, puis ajouter uniquement la clé publique comme Deploy Key en lecture seule dans les paramètres de ce dépôt. Vérifier l'empreinte du serveur GitHub via https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints avant toute acceptation. Tester ensuite `GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes" git ls-remote --exit-code git@github.com:ben-edu/ambient-it-kubernetes-training.git refs/heads/main`. Aucun secret dans Git/chat ; révocation de la Deploy Key à la fin du lab. Pas de modification des clés personnelles ni de la visibilité du dépôt.
+Créer la clé sans écrasement :
+```bash
+mkdir -p ~/.ssh
+if [ ! -e ~/.ssh/cloudshop_env01 ] && [ ! -e ~/.ssh/cloudshop_env01.pub ]; then
+  ssh-keygen -t ed25519 -f ~/.ssh/cloudshop_env01 -C 'cloudshop-env01-readonly'
+else
+  echo 'Clé existante : ne pas écraser'
+fi
+cat ~/.ssh/cloudshop_env01.pub
+```
+Passphrase recommandée ; ne jamais afficher la clé privée. Dans Settings > Deploy keys > Add deploy key : titre CloudShop ENV-01, coller la clé publique, laisser Allow write access décoché. Attendre le résultat ls-remote avant clone. Révoquer la clé du dépôt après usage. Référence : https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys.
+
 Cloner/extraire la révision approuvée dans un répertoire lab neuf après vérification de l'accès. Depuis labs/cloudshop :
 ```bash
 time docker pull python:3.12-slim-bookworm
