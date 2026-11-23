@@ -43,9 +43,17 @@ sudo k3s kubectl get nodes
 - Les ressources sont une **mesure au repos ponctuelle**, et pas une mesure de charge ni une taille recommandée pour 4 stagiaires.
 - Aucune commande n'a été exécutée par l'assistant sur cette VM.
 
-## Prochaine micro-action
-Désinstallation de **K3s uniquement sur ENV-01** après accord déjà exprimé par l'utilisateur de réaffecter ce lab et déclaration de backup. Commande prévue :
+## Désinstallation K3s — résultat partiel de l'utilisateur (23/11/2026, après préflight)
+- [OBSERVED] L'utilisateur a lancé le script K3s de désinstallation sur sa VM de lab, avec backup disponible selon sa déclaration.
+- La **fin** de la sortie communiquée contient `rm -f /usr/local/bin/k3s`, puis `remove_uninstall` et `rm -f /usr/local/bin/k3s-uninstall.sh`; le prompt shell réapparaît.
+- [OPEN] Sortie complète non transmise ; code retour exact non relevé, état systemd et absence effective du binaire K3s à **vérifier**. On ne déduit pas un succès total du seul extrait de fin.
+- [OBSERVED] Ce n'est **pas** un TP pédagogique validé ; préparation du poste de travail seulement.
+- [USER STATED] Backup existant, restitution non testée.
+- **Micro-étape suivante : contrôle lecture seule** des fichiers et de l'unité, avant installation de Docker :
 ```bash
-test -x /usr/local/bin/k3s-uninstall.sh && sudo /usr/local/bin/k3s-uninstall.sh
+command -v k3s || echo "K3s executable absent"
+if [ -e /usr/local/bin/k3s-uninstall.sh ]; then echo "Uninstall script still present"; else echo "Uninstall script absent"; fi
+systemctl is-active k3s || true
 ```
-L'opération arrête K3s et supprime datastore, Pods et données PV locales. Retour arrière : backup complet déclaré, procédure de restauration encore non mesurée. **NOT EXECUTED**. Après retour utilisateur, constater, diagnostiquer, consigner puis seulement installer Docker.
+Attendu si la désinstallation est terminée : exécutable absent, script absent, service `inactive`/`unknown`. Si le service est `active`, diagnostiquer avant Docker.
+
