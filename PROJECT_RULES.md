@@ -7,6 +7,14 @@
 4. Ne jamais confondre le programme **Kubernetes (3 jours)** avec **Kubernetes Avancé**, **Docker** ou **Prometheus & Grafana** (formations distinctes).
 5. Une vérification documentaire n'est pas un test technique.
 
+## Conception pédagogique vivante — décision du formateur du 23/11/2026
+- **Dès la première minute**, le cours est conçu avec script oral français, objectifs de chaque demi-journée, activités pratiques et suivi du temps ; la révision technique du formateur et les essais réels **font partie du même cycle de conception**, pas de deux projets successifs.
+- La **révision itérative est normale** : revenir sur les horaires, le script et les TP après toute mesure/erreur, sans déclarer une version « figée » prématurément.
+- La référence opérationnelle est `teaching/COURSE_RUNBOOK.md` ; la source canonique des horaires/IDs est `teaching/TIMETABLE.json` (vérifier via `python3 tools/check_timetable.py`).
+- Chaque expérience suit : expliquer oralement → faire exécuter une commande précise sur le lab → observer et diagnostiquer → mesurer temps/ressources → actualiser la fiche enseignant/élève et les tests GitHub.
+- Distinguer **préparation technique avant session** (ex. convertir la VM K3s test en Docker/k3d) des **séquences pédagogiques du cours**. Le programme officiel commence par microservices/12-factor, puis conteneurs, puis création de cluster.
+- Les scripts de classe et durées sont marqués **provisoires jusqu'à répétition** ; les 44 thèmes officiels restent tous traçables et aucune durée réelle n'est inventée.
+
 ## Exécution micro-étape par micro-étape
 1. Définir objectif mesurable, commande exacte, machine ciblée et conséquence attendue.
 2. **D'abord lecture seule** et identification de l'état initial.
