@@ -4,7 +4,7 @@
 [PROPOSAL] Prototype PREPARED, non exécuté. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique candidate python:3.12-slim-bookworm ; relever son RepoDigest après pull ENV-01 et utiliser le digest complet pour tous les builds. Pas de digest inventé ; enregistrer architecture et image IDs. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
 
 ## Protocole ENV-01 — une micro-action à la fois
-Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun sudo, aucun cluster. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
+Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun cluster ; sudo réservé au diagnostic ciblé des ports si nécessaire. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
 
 ### PREP-00 : lecture seule
 ```bash
@@ -24,6 +24,12 @@ command -v git curl
 Attendu : machine lab confirmée, Docker accessible, ports libres, aucune collision CloudShop. Pas d'écriture, rollback inutile. Ne pas partager de secrets ; expurger hostname si nécessaire. Accès Git privé à vérifier séparément ; authentification existante ou transfert d'archive approuvé, jamais de token dans le chat.
 
 ### PREP-01 : source et base
+[PREP-01a] Vérifier accès HTTPS existant en lecture seule, sans saisie de secret :
+```bash
+GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code https://github.com/ben-edu/ambient-it-kubernetes-training.git refs/heads/main
+```
+Attendu : SHA et refs/heads/main. En cas d'échec, arrêter et choisir un accès autorisé ou transfert d'archive. Ne pas copier de secret dans le chat.
+
 Cloner/extraire la révision approuvée dans un répertoire lab neuf après vérification de l'accès. Depuis labs/cloudshop :
 ```bash
 time docker pull python:3.12-slim-bookworm
