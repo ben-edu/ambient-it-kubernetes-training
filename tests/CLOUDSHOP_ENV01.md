@@ -25,3 +25,6 @@ Pour chaque micro-action : date, machine confirmée, révision Git, versions, co
 - git /usr/bin/git et curl /usr/bin/curl disponibles.
 - ss : LISTEN 0 5 127.0.0.1:18080 0.0.0.0:* ; aucune ligne pour 18081. Critère ports libres non satisfait, identité du processus inconnue. Pas de conflit de nom CloudShop observé. PREP-00 EXECUTED_FAIL (collision port uniquement), aucun test officiel CS exécuté. Durée de contrôle non mesurée.
 [OPEN] PREP-00a diagnostic lecture seule : `sudo ss -lntp 'sport = :18080'`. Identifier processus propriétaire avant décision ; ne rien arrêter/supprimer. Si port légitimement occupé, choisir port de remplacement libre et mettre à jour spécification/protocole avant run. Attendre sortie expurgée, aucune installation ni accès Git/pull/build à cette étape.
+
+## PREP-00a — identification du listener (24/11/2026)
+[OBSERVED] Sortie utilisateur `sudo ss -lntp 'sport = :18080'` : LISTEN 127.0.0.1:18080, processus python3, PID 44979, fd 3. Identification du listener réussie ; collision PREP-00 non résolue. Aucun arrêt ni changement. [OPEN] PREP-00b : `ps -p 44979 -o pid,ppid,user,etime,args` et `sudo readlink -f /proc/44979/cwd` (lecture seule, expurger secrets éventuels) pour identifier script et répertoire. Hypothèse ancien démonstrateur non confirmée. Attendre sorties avant décision.
