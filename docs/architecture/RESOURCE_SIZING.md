@@ -1,0 +1,27 @@
+# VM resource sizing — unvalidated hypothesis
+
+**NOT measured.** This is a design starting point, not a quote or final request to Matthias.
+
+| Role | Count | vCPU each | RAM each | SSD each | Allocated totals |
+|---|---:|---:|---:|---:|---|
+| Learner | 4 | 4 | 12 GiB | 100 GB | 16 vCPU / 48 GiB / 400 GB |
+| Instructor | 1 | 8 | 24 GiB | 160 GB | 8 vCPU / 24 GiB / 160 GB |
+| TOTAL | 5 | | | | **24 vCPU / 72 GiB / 560 GB** |
+
+Alternative student footprint 4 vCPU / 8 GiB / 80 GB may be possible if advanced tools are staged and not run simultaneously; measuring is mandatory. Virtual CPU allocations are **not** physical core counts.
+
+## Test matrix before request
+1. PERF-01: clean Linux + Docker + K3s/k3d startup footprint.
+2. PERF-02: demo application with 3 replicas, internal service and load.
+3. PERF-03: multi-node k3d (1 server + 2 agents) idle and active memory.
+4. PERF-04: Argo CD sync application, CPU/RAM spikes.
+5. PERF-05: PostgreSQL/MongoDB plus PVC and reset/persistence.
+6. PERF-06: Fluentd logs collection and log storage volume.
+7. PERF-07: Prometheus + Grafana + OpenTelemetry Operator footprint.
+8. PERF-08: 4 learners working simultaneously and teacher demo.
+9. PERF-09: snapshot / restore duration and reliability.
+
+Collect baseline, peak, CPU load, `kubectl top`, image download times, free disk, time to recovery. Leave tested headroom; do not specify percentage as an official requirement. A simple sum of vendor minimums does not replace the combined course workload.
+
+## Requests after measurements
+OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed internal ports, snapshots/rebuild, possible guest-node virtualisation. Confirm Ambient IT can actually allocate the requested resources.
