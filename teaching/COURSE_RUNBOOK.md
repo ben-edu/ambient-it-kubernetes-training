@@ -8,6 +8,12 @@ Nous ne faisons **pas** d'abord une série d'études du formateur puis un cours 
 
 Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d'infrastructure. L'audit/nettoyage de la VM actuelle s'effectue **avant la classe**, sans se compter comme un TP de stagiaire. **Le TP du cours commence avec Docker disponible** conformément aux prérequis officiels.
 
+## Séparation obligatoire : préparation technique ≠ cours donné aux élèves
+- **PREP — hors 21 h, sur notre VM de lab** : désinstaller un ancien K3s, installer Docker Engine, ajouter dépôts APT/GPG, installer k3d, vérifier ressources, préparer des images et un environnement de secours. Ces commandes d'administration ne figurent **PAS** dans le script prononcé devant les stagiaires, ni comme première manipulation du programme.
+- **CLASS — 09:00 le 7 décembre** : saluer, annoncer les objectifs du matin, tour de table court, exemple concret monolithe/microservices, **mini-TP de comparaison d'architectures dès 09:20**, 12-factor, puis seulement Docker et plus tard création du cluster.
+- Chaque commande envoyée au formateur dans le chat doit être explicitement étiquetée `[PREP]` ou `[CLASS/TP]` ; un log de sortie de paquet Debian ne doit jamais être présenté comme « le point de départ de la classe ».
+- [Première fiche classe : monolithe/microservices](day-01/01_MONOLITHE_MICROSERVICES.md) avec français oral, manipulation initiale et correction.
+
 ## Source et état des promesses
 - [SOURCE] Annexe 1 « Formation Kubernetes », version 08/09/2026, 5 pages (SRC-01). J1 = 15 sous-rubriques, J2 = 17, J3 = 12. **Toute la couverture est obligatoire**.
 - [SOURCE] Guide formateur du 20/05/2025 (SRC-02) : prérequis transmis 7 jours avant, arrivée au moins 15 min en avance, présentation et tour de table en début de session, rythme en cycles courts théorie/TP, premier TP tôt, support numérique, QCM final.
