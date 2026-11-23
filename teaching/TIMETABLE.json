@@ -1,6 +1,6 @@
 {
-  "version": "0.4-draft",
-  "date": "2026-11-23",
+  "version": "0.5-draft",
+  "date": "2026-11-24",
   "status": "PLANNED_NOT_TESTED",
   "time_zone": "Europe/Paris",
   "contractual_hours": 21,
@@ -16,7 +16,8 @@
     "Une démonstration seule n'est pas automatiquement une minute de pratique participant.",
     "Toutes les sorties attendues et durées mesurées restent à valider; aucun test PASS.",
     "23/11 retour du formateur : abandon de la démo Python et de l'exercice autonome d'emblée ; première séquence J1-AM-02 réduite à 10 min d'exemple familier et de dessin en direct ; 15 min restituées à la consolidation Docker.",
-    "Le ratio 60/40 vient du cadre officiel au niveau de la session, mais la conception ne doit pas forcer un quota par bloc ou demi-journée ; les catégories restent des hypothèses, pas des mesures."
+    "Le ratio 60/40 vient du cadre officiel au niveau de la session, mais la conception ne doit pas forcer un quota par bloc ou demi-journée ; les catégories restent des hypothèses, pas des mesures.",
+    "24/11 : trois thèmes théoriques puis TP Docker intégré CloudShop. Créneaux de travail provisoires, pauses/émargement à cadrer sans pratique fictive ; aucune durée mesurée."
   ],
   "sessions": [
     {
@@ -35,7 +36,7 @@
             "J1-01",
             "J1-03"
           ],
-          "activity": "Accueil, attentes, objectifs de la matinée",
+          "activity": "Accueil, attentes, objectifs CloudShop",
           "method": "INTRO",
           "actual_start": null,
           "actual_end": null,
@@ -47,14 +48,13 @@
         {
           "id": "J1-AM-02",
           "start": "09:15",
-          "end": "09:25",
-          "theory_min": 10,
+          "end": "09:30",
+          "theory_min": 15,
           "practice_min": 0,
           "official_ids": [
-            "J1-01",
-            "J1-03"
+            "J1-01"
           ],
-          "activity": "Monolithe / microservices : une réservation familière, deux dessins en direct et une question",
+          "activity": "Monolithe vs microservices : schémas, comparaison, question",
           "method": "GUIDED_CONCEPT",
           "actual_start": null,
           "actual_end": null,
@@ -65,16 +65,16 @@
         },
         {
           "id": "J1-AM-03",
-          "start": "09:25",
+          "start": "09:30",
           "end": "10:00",
-          "theory_min": 25,
-          "practice_min": 10,
+          "theory_min": 30,
+          "practice_min": 0,
           "official_ids": [
             "J1-02",
             "J1-03"
           ],
-          "activity": "12-factor : sélection de principes concrets, transition vers les conteneurs",
-          "method": "MIX",
+          "activity": "12 facteurs (20 min), extraction progressive (10 min), théorie visuelle",
+          "method": "GUIDED_CONCEPT",
           "actual_start": null,
           "actual_end": null,
           "actual_theory_min": null,
@@ -86,14 +86,14 @@
           "id": "J1-AM-04",
           "start": "10:00",
           "end": "10:45",
-          "theory_min": 10,
-          "practice_min": 35,
+          "theory_min": 9,
+          "practice_min": 36,
           "official_ids": [
             "J1-04",
             "J1-05",
             "J1-06"
           ],
-          "activity": "Docker/containerd, pull/run/inspect/logs/exec sur un exemple unique",
+          "activity": "Docker/containerd, pull/run monolithe, inspection, arrêt et reprise",
           "method": "TP",
           "actual_start": null,
           "actual_end": null,
@@ -105,14 +105,14 @@
         {
           "id": "J1-AM-05",
           "start": "10:45",
-          "end": "11:35",
-          "theory_min": 15,
-          "practice_min": 35,
+          "end": "11:45",
+          "theory_min": 6,
+          "practice_min": 54,
           "official_ids": [
-            "J1-07",
-            "J1-08"
+            "J1-06",
+            "J1-07"
           ],
-          "activity": "Dockerfile, image personnalisée et registres public/privé",
+          "activity": "Build/exécution Catalogue/Commandes, réseau, config, changement ciblé et panne",
           "method": "TP",
           "actual_start": null,
           "actual_end": null,
@@ -123,18 +123,18 @@
         },
         {
           "id": "J1-AM-06",
-          "start": "11:35",
+          "start": "11:45",
           "end": "12:30",
           "theory_min": 4,
-          "practice_min": 51,
+          "practice_min": 41,
           "official_ids": [
+            "J1-08",
             "J1-04",
             "J1-05",
             "J1-06",
-            "J1-07",
-            "J1-08"
+            "J1-07"
           ],
-          "activity": "Consolidation Docker, exploration, résolution d'erreurs et transition Kubernetes",
+          "activity": "Registres public/privé, vérification, consolidation, transition",
           "method": "TP",
           "actual_start": null,
           "actual_end": null,

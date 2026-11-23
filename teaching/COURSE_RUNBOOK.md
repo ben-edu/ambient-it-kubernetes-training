@@ -1,5 +1,8 @@
 # Ambient IT — Kubernetes (7–9 décembre 2026) — RUNBOOK VIVANT
 
+## Révision active 24/11/2026
+[DECISION] [STRATEGY](../docs/pedagogy/STRATEGY.md), [VISUAL_DESIGN_SYSTEM](../docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). CloudShop Catalogue/Commandes remplace réservation. J1-AM : accueil, J1-01..03 théorie visuelle, puis J1-04..08 TP Docker intégré (pull/run monolithe, interaction/panne, build des services, config et registre). Conclusion besoin d'orchestration ; J1-PM création cluster et même app. Timing canonique v0.5 provisoire. Les anciennes propositions détaillées incompatibles sont historiques. Six ressources obligatoires ; aucun support final avant preuve et validation visuelle.
+
 **Version de conception 0.1 — 23/11/2026 — [PROPOSAL], en évolution, non répétée en conditions réelles.**
 Formation interentreprises distancielle, 4 stagiaires à ce jour ; 3 jours, **09:00–12:30 et 13:30–17:00**, **21 heures**, cible pédagogique **60 % pratique / 40 % théorie**. Ce fichier est la **porte d'entrée du scénario de classe**. La source de vérité des créneaux/temps/IDs est **[TIMETABLE.json](TIMETABLE.json)**. Ne pas saisir d'horaire contradictoire dans les fiches : y référer les ID de blocs.
 
@@ -46,7 +49,7 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 *Formulation provisoire ; adapter le tour de table selon le niveau Digiforma, encore inconnu. Ne pas affirmer que la classe a déjà réussi un TP.*
 
 ## Fil rouge pédagogique
-- [PROPOSAL] Une petite application HTTP fictive de réservation avec responsabilités séparables (catalogue, réservation, statut), **code et image encore non sélectionnés**.
+- [PROPOSAL] CloudShop, Catalogue et Commandes, deux variantes comparables ; spécification et code à concevoir.
 - L'évolution monolithe → services sert à illustrer l'architecture, **sans confondre un microservice avec un Pod**.
 - Progression observable : image Docker → container → image personnelle → cluster k3d → Deployment/Service/replicas → config/secrets → mises à jour → GitOps → données persistantes → télémétrie/diagnostic.
 - Un vrai cluster k3d à plusieurs nœuds est un ensemble de nœuds logiques K3s dans **une seule VM Docker**, et ne prouve pas la haute disponibilité de plusieurs hôtes physiques.

@@ -1,5 +1,8 @@
 # PROJECT_RULES — contrat de travail humain / assistant
 
+## Décision applicable dès le 24/11/2026
+[STRATEGY](docs/pedagogy/STRATEGY.md) et [VISUAL_DESIGN_SYSTEM](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md) obligatoires : CloudShop fil rouge, unité demi-journée ; J1-AM trois thèmes théoriques visuels puis cinq thèmes Docker intégrés, pas de terminal avant TP hors contrôle accès. Cycles courts à l'intérieur des TP et autres séquences, non un TP par notion. Six ressources distinctes obligatoires, storyboard, échantillon visuel validé, contrôle de chaque slide rendue. Cette décision prime les formulations antérieures incompatibles sans modifier le syllabus.
+
 ## Source of truth et provenance
 1. **GitHub privé est le référentiel de travail**. Les chats sont des interfaces, pas des archives fiables. Chaque décision durable va dans un fichier.
 2. **Sources officielles externes restent les références contractuelles** ; le dépôt contient une interprétation/traçabilité et peut nécessiter une relecture des pièces originales. Ne pas modifier le programme contractuel.

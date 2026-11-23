@@ -1,5 +1,11 @@
 # HANDOFF — état courant / prochaine micro-action
 
+## État courant prioritaire — 24/11/2026
+[DECISION] Stratégie CloudShop approuvée : six ressources obligatoires, visuels théorie ET TP, conception par demi-journée. Voir [stratégie](docs/pedagogy/STRATEGY.md), [design](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md), [ADR](docs/decisions/ADR-0002-pedagogical-strategy.md). Les notes plus anciennes incompatibles sont historiques ; réservation et demo.py exclus. J1-01..03 théorie visuelle puis J1-04..08 TP Docker intégré ; création cluster l'après-midi.
+[OBSERVED historique] ENV-01 Docker/k3d/kubectl disponibles selon preuves 23/11 ; aucun cluster ni TP officiel validé. Quatre étudiants, cible 4+1 VM non dimensionnée/attribuée définitivement. Aucun changement VM ici.
+[OPEN] Spécification CloudShop, registre, accès, tests/mesures J3, dimensionnement, modèle officiel à inspecter, timing et pauses.
+**NEXT unique : spécification fonctionnelle et architecture CloudShop J1-AM** (deux responsabilités, comportement équivalent, UI simple, changement/panne/configuration, critères observables, progression Docker). Revue du formateur avant code ou PPTX. Ensuite prototype ENV-01, mesures/preuves ; anticiper essais lourds avant 30/11. Sources ChatGPT : handoff/PROJECT_ENTRYPOINT.md, WORKFLOW.md, PEDAGOGICAL_REFERENCE.md.
+
 **Date de capture : 2026-11-23.** Point d'entrée pour un nouveau fil ChatGPT Project ou une nouvelle session.
 
 ## Mission et mandat
@@ -106,7 +112,7 @@
 - [PROPOSAL] J1-02/03 12-factor et évolution cloud-native **09:25–10:00**, premier Docker pratique **vers 10:00**. `teaching/TIMETABLE.json` v0.4 : 15 min récupérées pour la consolidation Docker, 44/44 IDs toujours planifiés, séances non mesurées, pas de quota fixe par demi-journée.
 - [DECISION] **Une seule idée nouvelle à la fois**, commencer avec un objet connu et un croquis commenté ; réserver le terminal aux exercices où il éclaire réellement le point enseigné. Les consignes de classe doivent rester expliquables par le formateur sans compétence cachée en programmation.
 
-## Prochaine micro-action impérative (une étape à la fois)
+## Ancienne micro-action (historique, remplacée par NEXT ci-dessus)
 **[CLASS J1-AM-02 — 09:15–09:25]** Refaire oralement le tout début en **moins de 10 min**, avec une application de réservation connue : (1) deux fonctions dans une boîte monolithe ; (2) ces fonctions réparties dans deux services ; (3) une question sur la modification de la réservation. **Aucun Python, terminal ou exercice autonome.** Si cette version est comprise, poursuivre J1-AM-03 à 09:25 (12-factor) en micro-unités, puis les TP Docker vers 10:00. Ne pas ajouter de complexité inutile.
 
 ## Risques prioritaires
