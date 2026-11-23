@@ -40,15 +40,22 @@
 - [OPEN] Méthode exacte, outils et dimensionnement à tester après P1/rollback ; aucune VM ni composant n'a été modifié et aucun test passé.
 - Détail et justification : [Installation vs prérequis](docs/requirements/INSTALLATION_SCOPE_REVIEW.md).
 
-## Nouvelle orientation de conception — maîtrise personnelle avant scénarisation (2026-11-23)
+## Historique de proposition — maîtrise personnelle avant scénarisation (2026-11-23, remplacée ci-dessous)
 - [SOURCE] Le syllabus J1 impose « Créer un cluster » et « Déployer une application sur plusieurs machines », sans outil imposé. Installation Docker/VM = prérequis, pas TP d'installation système.
 - [PROPOSAL] **Deux prototypes distincts** à réaliser par le formateur uniquement **après** P1 et snapshot : (A) k3d multi-Node logique sur une VM jetable, puis (B) si capacité/isolation confirmées, K3s natif avec 1 server + 2 agents sur 3 VM lab pour démontrer de vraies machines invitées. Ni deux clusters simultanés ni 3 VM supplémentaires ne sont acquis.
 - [PROPOSAL] Formateur : cycle complet sans contrainte de temps ; cours : manipulation guidée simplifiée, environnement de secours, chronométrage, 60 % pratique/40 % théorie sur **21 h**.
 - [OPEN] Valider les deux modèles et le nombre réel de VM uniquement après tests, aucune commande de modification exécutée et aucun PASS déclaré.
 - Analyse technique : [Stratégie de construction des clusters](docs/architecture/CLUSTER_BUILD_STRATEGY.md).
 
+## Décision de travail : conception pédagogique et expérimentation synchronisées (2026-11-23)
+- [DECISION] L'utilisateur refuse le séquencement « le formateur apprend d'abord, puis le cours est conçu ». **Dès le début**, chaque notion, démonstration et commande alimente simultanément le cours français, l'expérimentation sur son laboratoire, la mesure de temps/ressources, le corrigé et les preuves.
+- [DECISION] Commencer avec **une seule VM** ENV-01 actuellement munie de K3s ; cible de laboratoire **k3d à plusieurs Node logiques**, si le préflight permet de le faire en sécurité. Ne pas introduire de seconde VM ni de prototype natif multi-VM à ce stade ; ces pistes antérieures ne sont pas l'ordre de travail actuel.
+- [SOURCE] Ordre officiel jour 1 : monolithe/microservices, 12 facteurs, Docker/containers/images, puis cluster Kubernetes, architecture, déploiement/exposition/scaling. Démarrage de classe préparé dans [Ouverture/TP0](teaching/day-01/00_OUVERTURE_TP0.md) avec horaires *provisoires* et un bref script en français.
+- [OPEN] K3s existant n'est **pas** autorisé à être désinstallé sans inventorier ses données/services et confirmer un point de retour. Le script de désinstallation K3s peut effacer les volumes persistants locaux et la datastore ; vérifier Docker/k3d, RAM/CPU, connectivité et K3s avant toute écriture.
+- [OBSERVED? NON] Aucun nouveau résultat machine, aucun TP exécuté, aucun chronométrage réel ; programme pédagogique **PREPARED** seulement.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**Demander et recevoir les résultats de l'audit en lecture seule des deux VM de lab, sans fournir de credentials.** Utiliser `infrastructure/PREFLIGHT_READONLY.md`; commencer par la VM K3s connue. Ne proposer aucun changement de configuration avant un point de restauration confirmé.
+**Démarrer la séquence cours J1/TP0 et recevoir le préflight READ-ONLY de la seule VM ENV-01** selon `teaching/day-01/00_OUVERTURE_TP0.md` et `infrastructure/PREFLIGHT_READONLY.md`. Ne ni désinstaller K3s ni installer k3d/Docker avant inventaire et snapshot/restore confirmé. Intégrer chaque résultat dans le cours et les preuves.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
