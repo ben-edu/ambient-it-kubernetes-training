@@ -38,3 +38,6 @@ Un concept et un schéma.
 - Status = NOT_TESTED / PASS / FAIL :
 - Versions / systèmes :
 - Date de revalidation :
+
+## Exigence visuelle et séparation des ressources (24/11/2026)
+Appliquer [design system](../../docs/pedagogy/VISUAL_DESIGN_SYSTEM.md) : état initial illustré → prédiction → commande/cible/effet → état attendu illustré → preuve réelle annotée → analyse/diagnostic. Le corrigé est un fichier distinct remis au formateur, non une section distribuée avec le TP apprenant. Employer IDs officiels et statut de lab canonique PROJECT_RULES (NOT STARTED/PREPARED/EXECUTED_FAIL/EXECUTED_PASS/REVALIDATION_REQUIRED) ; aucun PASS sans preuve. PREP distinct et reset sûr.

@@ -15,3 +15,5 @@
 | D11 | 2026-11-23 | OPEN | Exact topology/role of distinct Argo CD VM. |
 
 For structural decisions, write an ADR with context, alternatives, implications, acceptance and supporting test result. Never close OPEN based on guesses.
+
+D12 — 2026-11-24 — DECIDED — [ADR-0002](ADR-0002-pedagogical-strategy.md) : CloudShop, unité demi-journée, introduction théorique puis TP Docker intégré, six ressources obligatoires, design system et contrôle qualité. Remplace les choix pédagogiques antérieurs incompatibles ; D03 s'applique aux supports finaux, pas à la scénarisation itérative.

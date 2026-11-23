@@ -27,3 +27,8 @@
 
 ## Critère de clôture
 Seulement quand les tests PASS documentés, supports finalisés, accès prestataire et participants vérifiés, rôle Digiforma clarifié, informations prérequis transmises et date confirmée.
+
+## Gate supplémentaire approuvé 24/11/2026
+- Les six ressources de [STRATEGY](../pedagogy/STRATEGY.md) sont présentes, indexées et cohérentes par demi-journée : PPTX, script oral avec IDs slides, guide pédagogique, TP apprenant, corrigé séparé, environnement reproductible.
+- [VISUAL_DESIGN_SYSTEM](../pedagogy/VISUAL_DESIGN_SYSTEM.md) appliqué en théorie et TP ; échantillon approuvé avant production en série ; inspection de chaque slide rendue et des guides, provenance/licences, contraste, exactitude et cohérence, aucune fausse capture.
+- Formateur approuve explicitement la version finale après répétition ; la production d'un fichier ne suffit pas.
