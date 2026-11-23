@@ -1,3 +1,5 @@
+> **ARCHIVÉ / NON RETENU — 23/11/2026.** Cette démo Python a été refusée pour le premier sujet : trop de code et de concepts avant la première notion. **Ne pas la distribuer ni l'exécuter en classe.** Le scénario actuel est [une introduction familière sans code](../01_MONOLITHE_MICROSERVICES.md). Conserver ce fichier uniquement comme historique expérimental.
+
 # Mini-démo guidée — Monolithique versus microservices
 
 **Usage pédagogique J1-AM-02 09:15–09:40 (temps prévisionnel).** Source officielle : annexe Kubernetes Ambient IT (08/09/2026), J1-01. Support de l'exercice : [script du formateur](../01_MONOLITHE_MICROSERVICES.md).
