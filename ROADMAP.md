@@ -14,7 +14,7 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 |---|---|---|---|
 | P0 — Sources | Recenser programme 08/09, guide formateur, commande/contrat, emails 30/10–23/11 ; vérifier les versions. | Aucune obligation ne repose seulement sur une supposition. | DONE (recensement, pas archivage des originaux) |
 | P1 — Reconnaissance | Inventorier VM K3s isolée + VM Argo CD distincte, mesurer ressources et réseaux, établir sauvegarde/snapshot. | Inventaire daté, aucune donnée sensible publiée, rollback connu. | IN PROGRESS |
-| P2 — Matrice pédagogique | Faire correspondre chaque sujet officiel à objectif, activité, vérification et durée. | Couverture à 100 % de l'annexe ; distinction démonstration/TP. | PLANNED |
+| P2 — Matrice pédagogique | Faire correspondre chaque sujet officiel à objectif, activité, vérification et durée. | Couverture à 100 % de l'annexe ; distinction démonstration/TP. | IN PROGRESS (ouverture J1 préparée en parallèle de P1, non testée) |
 | P3 — Prototype jour 1 | Valider Docker, création cluster, composants, kubectl, déploiement, exposition, scale, multi-nœud. | Tous les scripts passent sur environnement vierge, durée mesurée. | NOT STARTED |
 | P4 — Prototype jour 2 | ConfigMap, Secret, Services, Labels, Job, ReplicaSet/DaemonSet, logs, update, blue/green/canary, Argo CD. | Flux Git → Argo CD → Kubernetes validé sans credentials réels. | NOT STARTED |
 | P5 — Prototype jour 3 | PV/PVC, StatefulSet, base de données et limites de distribution, Fluentd, Prometheus, Grafana, OTel, diagnostic. | Installation/replay documentés, charge mesurée, solution de secours. | NOT STARTED |
@@ -32,6 +32,6 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 
 ## Ordre immédiat de travail
 1. Lire [HANDOFF.md](HANDOFF.md).
-2. P1 : audit strictement en lecture seule des deux environnements isolés.
-3. Faire confirmer sauvegarde/rollback avant écriture ; puis P3 à P5 de façon reproductible.
-4. Tester avant d'envoyer une fiche de dimensionnement définitive à Matthias.
+2. Commencer en **conception+essai synchronisés** : [ouverture du cours J1 / TP0](teaching/day-01/00_OUVERTURE_TP0.md), puis audit strictement en lecture seule de la seule VM ENV-01 en premier.
+3. Confirmer la séparation du laboratoire et snapshot/restore **avant** toute désinstallation de K3s ou installation de Docker/k3d ; poursuivre progressivement les TP J1–J3 et rédiger le cours à partir des preuves.
+4. Ne pas dimensionner ni demander les 5 VM avant mesures réelles.
