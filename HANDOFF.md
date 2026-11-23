@@ -73,8 +73,13 @@
 - [PROPOSAL] Étape suivante documentée dans [installation Docker Debian 12](infrastructure/DOCKER_ENGINE_DEBIAN12.md), selon instructions officielles Docker : inventaire paquets potentiellement conflictuels, mise à jour APT, installation `ca-certificates` et `curl`. Le moteur Docker n'est pas encore installé.
 - [DECISION] Maintenir le [runbook pédagogique vivant](teaching/COURSE_RUNBOOK.md) et le [calendrier](teaching/TIMETABLE.json) en parallèle des manipulations de l'infrastructure de préparation, sans les compter dans les 21 h de cours.
 
+## Correction d'interprétation PREP/CLASS et APT (2026-11-23)
+- [DECISION] L'utilisateur a explicitement signalé que les longues commandes Debian/DPKG ne sont pas un début de classe. **PREP** = commandes sur la VM de préparation avant le cours et hors des 21 h ; **CLASS** = accueil 09:00, objectifs, 1er micro-TP monolithe/microservices, puis conteneurs et cluster. Chaque prochaine commande doit porter l'étiquette PREP ou CLASS.
+- [PROPOSAL] [Fiche de première vraie séquence de classe](teaching/day-01/01_MONOLITHE_MICROSERVICES.md), bloc J1-AM-02, 09:15–09:40, mini-TP d'architecture 09:20–09:30. Scénario [COURSE_RUNBOOK](teaching/COURSE_RUNBOOK.md) enrichi ; toutes durées provisoires.
+- [OBSERVED] Sortie finale d'APT fournie : hooks `ca-certificates`, avertissement `rehash` sur bundle `ca-certificates.crt`, `done` et prompt. Aucune erreur fatale dans **l'extrait**. Ni la sortie complète APT ni l'état de tous les paquets conflictuels n'est établi ; ne pas marquer Docker installé. Détails dans [DOCKER_ENGINE_DEBIAN12](infrastructure/DOCKER_ENGINE_DEBIAN12.md).
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**Sur ENV-01 : lancer la première micro-étape de préparation Docker Debian 12** de `infrastructure/DOCKER_ENGINE_DEBIAN12.md` : afficher les paquets conflictuels via `dpkg-query`, puis `sudo apt update` et `sudo apt install -y ca-certificates curl`. Attendre la sortie réelle avant de préparer le dépôt officiel Docker. Ne rien conclure sur un TP pédagogique.
+**[PREP, hors classe]** Sur ENV-01, vérifier rapidement les packages installés pouvant entrer en conflit avec Docker officiel (et la présence de curl/ca-certificates), via `dpkg -l | grep -E '^ii.*(docker|containerd|runc|curl|ca-certificates)' || true`. Analyser la sortie avant dépôt Docker. **[CLASS]** Première activité dans `teaching/day-01/01_MONOLITHE_MICROSERVICES.md`, pas de commande apt/dpkg devant les stagiaires.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
