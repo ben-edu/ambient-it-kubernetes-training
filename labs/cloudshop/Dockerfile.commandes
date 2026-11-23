@@ -1,0 +1,10 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+WORKDIR /app
+COPY app/http_common.py app/orders_logic.py app/commandes.py ./
+ARG APP_VERSION=1.0
+RUN case "$APP_VERSION" in 1.0|1.1) printf '%s\n' "$APP_VERSION" > VERSION ;; *) exit 1 ;; esac
+ENV PYTHONUNBUFFERED=1
+USER 10001:10001
+EXPOSE 8080
+CMD ["python","commandes.py"]

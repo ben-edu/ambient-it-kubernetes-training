@@ -1,7 +1,7 @@
 # ROADMAP — préparation de la session Kubernetes (7–9 décembre 2026)
 
 ## Priorité approuvée 24/11/2026
-Conserver P0–P10 et jalons administratifs. Dans P2–P9 : stratégie (approuvée/documentée) → spécification CloudShop ([v0.1 rédigée](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md), **NEXT : revue formateur**) → prototype/mesures → storyboard → six ressources → contrôle visuel/technique → répétition. Itérer par demi-journée ; anticiper J3 pour P6 et 30/11. Voir [stratégie](docs/pedagogy/STRATEGY.md), [design](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Aucun PASS nouveau ni dimensionnement final.
+Conserver P0–P10 et jalons administratifs. Dans P2–P9 : stratégie (approuvée/documentée) → spécification CloudShop ([v0.1 approuvée](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md)) → [prototype PREPARED](labs/cloudshop/README.md)/mesures → storyboard → six ressources → contrôle visuel/technique → répétition. Itérer par demi-journée ; anticiper J3 pour P6 et 30/11. Voir [stratégie](docs/pedagogy/STRATEGY.md), [design](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Aucun PASS nouveau ni dimensionnement final.
 
 Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validée.** Dates indicatives ; ne pas confondre un objectif avec un engagement Ambient IT.
 
@@ -18,7 +18,7 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 | P0 — Sources | Recenser programme 08/09, guide formateur, commande/contrat, emails 30/10–23/11 ; vérifier les versions. | Aucune obligation ne repose seulement sur une supposition. | DONE (recensement, pas archivage des originaux) |
 | P1 — Reconnaissance | Inventorier VM ENV-01 et VM Argo CD distincte, mesurer ressources et réseaux, établir sauvegarde/snapshot. | Inventaire daté, aucune donnée sensible publiée, rollback connu. | IN PROGRESS (ENV-01 outillage préparé ; ENV-02 non auditée, restore non testé) |
 | P2 — Matrice pédagogique | Faire correspondre chaque sujet officiel à objectif, activité, vérification et durée. | Couverture à 100 % de l'annexe ; distinction démonstration/TP. | IN PROGRESS (ouverture J1 préparée en parallèle de P1, non testée) |
-| P3 — Prototype jour 1 | Valider Docker, création cluster, composants, kubectl, déploiement, exposition, scale, multi-nœud. | Tous les scripts passent sur environnement vierge, durée mesurée. | NOT STARTED |
+| P3 — Prototype jour 1 | Valider Docker, création cluster, composants, kubectl, déploiement, exposition, scale, multi-nœud. | Tous les scripts passent sur environnement vierge, durée mesurée. | IN PROGRESS (prototype CloudShop PREPARED, aucun test) |
 | P4 — Prototype jour 2 | ConfigMap, Secret, Services, Labels, Job, ReplicaSet/DaemonSet, logs, update, blue/green/canary, Argo CD. | Flux Git → Argo CD → Kubernetes validé sans credentials réels. | NOT STARTED |
 | P5 — Prototype jour 3 | PV/PVC, StatefulSet, base de données et limites de distribution, Fluentd, Prometheus, Grafana, OTel, diagnostic. | Installation/replay documentés, charge mesurée, solution de secours. | NOT STARTED |
 | P6 — Capacité et accès | Rejouer labs avec 4 clients simulés, mesurer CPU/RAM/disk, tester accès à distance, port-forward et reset. | Dimensionnement défendable des 4+1 VM et exigences réseau précisées. | NOT STARTED |
@@ -36,5 +36,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 ## Ordre immédiat de travail
 1. Lire [HANDOFF.md](HANDOFF.md).
 2. [OBSERVED 23/11] ENV-01 : K3s supprimé et contrôlé ; Docker 29.10, k3d 5.9.0, kubectl 1.36.6 disponibles ; voir [préparation validée par sorties](tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md). Image/cluster pas encore testés.
-3. [PROPOSAL] [Spécification CloudShop J1-AM v0.1](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) rédigée ; **NEXT : revue et accord du formateur avant code**, puis prototype et mesures ENV-01. Aucun test passé ni dimensionnement modifié.
+3. [DECISION] [Spécification CloudShop J1-AM v0.1](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) approuvée ; [prototype](labs/cloudshop/README.md) PREPARED ; **NEXT : PREP-00 lecture seule ENV-01**, puis accès Git, pull/build et mesures. Aucun test passé ni dimensionnement modifié.
 4. Ne pas dimensionner ni demander les 5 VM avant des mesures réelles ; P1 reste partiellement ouvert pour ENV-02 et les méthodes de reset.

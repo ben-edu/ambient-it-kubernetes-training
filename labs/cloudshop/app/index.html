@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudShop — Boutique de démonstration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172638;font:17px system-ui,sans-serif}main{max-width:850px;margin:40px auto;padding:24px}header{border-bottom:2px solid #487fb5;margin-bottom:22px}h1{margin:0}small{color:#475569}#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.product{background:white;border:2px solid #487fb5;border-radius:10px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit}.product[aria-pressed=true]{background:#e0edf9;outline:2px solid #345d89}.product strong{display:block;font-size:20px}.panel{background:white;border-radius:10px;padding:20px;margin-top:20px}button,select{font:inherit;padding:10px}#order{background:#176a62;color:white;border:0;border-radius:6px;margin-left:12px}#order:disabled{opacity:.55}#result{min-height:28px;font-weight:bold}.bad{color:#a32525}.ok{color:#176a62}dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14px}dd{margin:0;overflow-wrap:anywhere}footer{font-size:13px;color:#475569;margin-top:20px}
+</style>
+<main><header><h1>CloudShop</h1><p>Boutique de démonstration — <span id="banner">Chargement…</span></p></header>
+<h2>Catalogue</h2><div id="products"></div>
+<section class="panel"><h2>Commandes</h2><label for="quantity">Quantité</label> <select id="quantity"></select><button id="order" disabled>Commander</button><p id="result" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>Informations laboratoire</h2><dl><dt>Architecture</dt><dd id="mode">Inconnue</dd><dt>Catalogue</dt><dd id="catalogue">Inconnu</dd><dt>Dernière réponse Commandes</dt><dd id="commandes">Aucune</dd></dl></section>
+<footer>Simulation pédagogique : aucun paiement, aucune commande enregistrée.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const euro=c=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(c/100);
+let selected=null;
+for(let i=1;i<=10;i++){const o=document.createElement("option");o.value=i;o.textContent=i;el("quantity").append(o);}
+function show(message,bad){el("result").textContent=message;el("result").className=bad?"bad":"ok";}
+async function get(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json();}
+async function init(){
+ try{const info=await get("/info");el("mode").textContent=info.mode;el("catalogue").textContent=info.version+" / "+info.instance;el("banner").textContent=info.shop_message;}catch{el("banner").textContent="Indisponible";}
+ try{const products=await get("/api/products");for(const p of products){const b=document.createElement("button");b.className="product";b.type="button";const n=document.createElement("strong");n.textContent=p.name;b.append(n,document.createTextNode(euro(p.price_cents)));b.setAttribute("aria-pressed","false");b.onclick=()=>{selected=p.id;for(const other of el("products").children)other.setAttribute("aria-pressed",String(other===b));el("order").disabled=false;show("",false);};el("products").append(b);}el("products").firstElementChild?.click();}catch{show("Catalogue indisponible",true);}
+}
+el("order").onclick=async()=>{el("order").disabled=true;el("commandes").textContent="Requête en cours";try{const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product_id:selected,quantity:Number(el("quantity").value)})});const data=await r.json();if(!r.ok){show(data.error+" — HTTP "+r.status,true);el("commandes").textContent="Non confirmée (HTTP "+r.status+")";}else{show(data.message+" — "+euro(data.total_cents),false);el("commandes").textContent=data.order_version+" / "+data.order_instance;}}catch{show("Application indisponible",true);el("commandes").textContent="Inconnue";}finally{el("order").disabled=false;}};
+init();
+</script></html>

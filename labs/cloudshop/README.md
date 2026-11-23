@@ -1,0 +1,74 @@
+# CloudShop — prototype J1-AM
+
+[DECISION 24/11/2026] Spécification v0.1 approuvée par le formateur. [Référence](../../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
+[PROPOSAL] Prototype PREPARED, non exécuté. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique candidate python:3.12-slim-bookworm ; relever son RepoDigest après pull ENV-01 et utiliser le digest complet pour tous les builds. Pas de digest inventé ; enregistrer architecture et image IDs. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
+
+## Protocole ENV-01 — une micro-action à la fois
+Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun sudo, aucun cluster. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
+
+### PREP-00 : lecture seule
+```bash
+date -Is
+hostname
+cat /etc/os-release | grep -E '^(PRETTY_NAME|VERSION_ID)='
+nproc
+free -h
+df -h /
+docker version --format 'Docker client={{.Client.Version}} serveur={{.Server.Version}}'
+docker ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'
+docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}'
+docker network ls --format '{{.Name}} {{.Driver}}'
+ss -lntH '( sport = :18080 or sport = :18081 )'
+command -v git curl
+```
+Attendu : machine lab confirmée, Docker accessible, ports libres, aucune collision CloudShop. Pas d'écriture, rollback inutile. Ne pas partager de secrets ; expurger hostname si nécessaire. Accès Git privé à vérifier séparément ; authentification existante ou transfert d'archive approuvé, jamais de token dans le chat.
+
+### PREP-01 : source et base
+Cloner/extraire la révision approuvée dans un répertoire lab neuf après vérification de l'accès. Depuis labs/cloudshop :
+```bash
+time docker pull python:3.12-slim-bookworm
+docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}} {{.Architecture}} {{.Id}}'
+BASE_IMAGE=$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')
+time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.monolith -t cloudshop-monolith:1.0 .
+docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Size}}'
+```
+Écriture : cache/images Docker uniquement. Ne pas écraser un tag existant sans vérification. Conserver le digest dans preuve et verrou de base après validation. Pull du monolithe en classe : registre lab autorisé à préparer ; une archive docker save/load contrôlée est un fallback distinct de pull. Le registre privé authentifié et son test refus/autorisation restent OPEN (pas de publication sur compte réel). Le pull public de la base est testé séparément.
+
+### CLASS/TP — répétition formateur (CS-01/02)
+```bash
+time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
+curl --fail --max-time 5 http://127.0.0.1:18080/health
+curl --fail --max-time 5 http://127.0.0.1:18080/api/products
+curl --fail --max-time 5 -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
+docker ps --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+docker exec cloudshop-monolith cat /app/VERSION
+docker inspect --format '{{.Id}} {{.Image}} {{.State.Status}}' cloudshop-monolith
+docker stop cloudshop-monolith
+curl --max-time 5 http://127.0.0.1:18080/health
+docker start cloudshop-monolith
+curl --fail --max-time 5 http://127.0.0.1:18080/health
+```
+Attendu : 3 produits, total_cents 5000, arrêt = échec de connexion (attendu), reprise 200 après démarrage. Réessayer manuellement après quelques secondes si démarrage en cours. Navigateur via tunnel SSH existant et autorisé, forwarding local 18080 vers 127.0.0.1:18080 de la VM ; aucune ouverture publique.
+
+### CLASS/TP — répétition formateur (CS-03..06)
+```bash
+time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
+time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.commandes -t cloudshop-commandes:1.0 .
+time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" --build-arg APP_VERSION=1.1 -f Dockerfile.commandes -t cloudshop-commandes:1.1 .
+docker network create --label training.cloudshop=true cloudshop-lab
+docker run -d --name cloudshop-commandes --network cloudshop-lab --network-alias commandes --label training.cloudshop=true cloudshop-commandes:1.0
+docker run -d --name cloudshop-catalogue --network cloudshop-lab --label training.cloudshop=true -p 127.0.0.1:18081:8080 cloudshop-catalogue:1.0
+docker exec cloudshop-catalogue python -c 'import socket; print(socket.gethostbyname("commandes"))'
+curl --fail --max-time 5 http://127.0.0.1:18081/api/products
+curl --fail --max-time 5 -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+```
+Comparer aussi entrées invalides P99 (404), quantité 0 ou true (400) en A/B. Mesurer le timeout en panne. Recréer Catalogue seul avec -e SHOP_MESSAGE='Formation Kubernetes' et mêmes arguments ; comparer image ID avant/après. Ensuite enregistrer ID du conteneur Catalogue et remplacer uniquement Commandes par 1.1 (même nom, alias, réseau, label) ; vérifier nouveau message et total inchangé. Arrêter Commandes, tester page/produits/health 200, commande 503, puis redémarrer et vérifier succès. Les commandes détaillées seront reprises une par une au moment des micro-tests. Pas de retry automatique dans l'application. Timeout socket 2 s ; mesurer le délai total (DNS/OS peuvent affecter la borne).
+
+### Mesures et reset (CS-08/09)
+Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
+```bash
+docker ps -a --filter label=training.cloudshop=true
+docker network ls --filter label=training.cloudshop=true
+```
+Supprimer explicitement les trois conteneurs CloudShop après contrôle des noms/labels, puis le réseau dédié après vérification qu'il est vide. Conserver les images pour répétition ou retirer uniquement les tags de ce lab avec accord ; pas de prune, pas de suppression de volumes ou de cluster. Mesurer reset puis refaire depuis état documenté. Aucun résultat observé à la rédaction.
