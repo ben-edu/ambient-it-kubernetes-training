@@ -1,10 +1,10 @@
 # CloudShop — journal ENV-01, J1-AM
 
-[DECISION 2026-11-24] Architecture v0.1 approuvée. [Prototype](../labs/cloudshop/README.md) PREPARED ; aucun test CS exécuté, baseline PREP-00 observée, aucun PASS. [Spécification](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
+[DECISION 2026-11-24] Architecture v0.1 approuvée. [Prototype](../labs/cloudshop/README.md) PREPARED ; aucun test CS exécuté, baseline PREP-00 validée après correction, aucun PASS CS. [Spécification](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
 
 | ID | Statut | Preuve |
 |---|---|---|
-| PREP-00 | EXECUTED_FAIL | 24/11 00:42:47 : port 18080 occupé ; autres contrôles conformes |
+| PREP-00 | EXECUTED_PASS | 24/11 : collision 18080 corrigée, deux ports libres après contrôle ; historique ci-dessous |
 | CS-01 | PREPARED | Aucune |
 | CS-02 | PREPARED | Aucune |
 | CS-03 | PREPARED | Aucune |
@@ -31,3 +31,7 @@ Pour chaque micro-action : date, machine confirmée, révision Git, versions, co
 
 ## PREP-00b — identification du script (24/11/2026)
 [OBSERVED] Sorties utilisateur : PID 44979, PPID 1, utilisateur du lab, elapsed 05:49:43, `/usr/bin/python3 /home/<lab-user>/demo.py _serve monolith`, cwd `/home/<lab-user>`. Ancien démonstrateur monolithe écarté du parcours actuel, et non CloudShop. [PROPOSAL] PREP-00c : arrêt ciblé par `kill -TERM 44979`, `sleep 2`, puis `ps -p 44979 -o pid,args` et `sudo ss -lntp '( sport = :18080 or sport = :18081 )'`. Aucun fichier supprimé ; retour arrière possible en relançant l'ancien démonstrateur si nécessaire, non prévu dans le parcours. Attendre preuve d'arrêt et de libération des ports ; aucun arrêt encore observé, PREP-00 reste non validé. Ne pas arrêter d'autre processus.
+
+## PREP-00c — correction et recontrôle (24/11/2026)
+[OBSERVED] L'utilisateur a exécuté `kill -TERM 44979`, `sleep 2`, `ps -p 44979 -o pid,args` et `sudo ss -lntp '( sport = :18080 or sport = :18081 )'`. Les deux dernières sorties ne contiennent que leurs en-têtes : ancien PID absent et aucun listener sur les deux ports au moment du contrôle. Aucun fichier ni image supprimé par ces commandes. Collision résolue ; PREP-00 EXECUTED_PASS après correction, historique initial EXECUTED_FAIL conservé. Aucun CS exécuté. Horodatage précis et durée totale non fournis.
+[PROPOSAL] PREP-01a : vérifier accès Git HTTPS existant sans invite ni écriture locale : `GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code https://github.com/ben-edu/ambient-it-kubernetes-training.git refs/heads/main`. Attendu : SHA suivi de refs/heads/main. Si authentification indisponible, choisir accès autorisé ou transfert d'archive ; ne jamais transmettre de jeton. Attendre résultat avant clone dans répertoire neuf, puis pull et verrouillage du digest de base.
