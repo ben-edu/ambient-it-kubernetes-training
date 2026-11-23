@@ -32,6 +32,14 @@
 - NOT CONFIRMED : signature de DocuSign ; réponse envoyée après le mail Matthias du 23/11 ; détail des questionnaires, accès VM et politique de snapshot.
 - Toute phrase antérieure « nous avons testé » est à ignorer si non adossée à une entrée de preuve dans `tests/`.
 
+## Clarification documentaire du périmètre d'installation (2026-11-23)
+- [SOURCE] Pièce officielle SRC-01 relue directement : les **VM disponibles, le client SSH, Docker installé et Internet** figurent parmi les prérequis techniques, pas parmi les installations à faire réaliser en classe.
+- [SOURCE] J1 impose cependant **« Créer un cluster »** ; aucun outil de bootstrap (kubeadm/k3d/K3s), ni installation manuelle complète, ni création individuelle sur les trois plateformes n'est prescrit.
+- [SOURCE] Les « cas pratiques : installation » ciblent notamment le gestionnaire de journaux distribués (J2) et MongoDB et/ou PostgreSQL distribué (J3) ; les déploiements FluentD/Prometheus/OpenTelemetryOperator sont également à couvrir. **Namespace** n'est pas un item officiellement nommé.
+- [PROPOSAL] Baseline préprovisionnée pour la fiabilité + création effective d'un cluster pédagogique jetable pendant J1 + TP applicatifs dans un environnement sûr. Préinstaller des dépendances ne dispense pas de réaliser les TP expressément prévus.
+- [OPEN] Méthode exacte, outils et dimensionnement à tester après P1/rollback ; aucune VM ni composant n'a été modifié et aucun test passé.
+- Détail et justification : [Installation vs prérequis](docs/requirements/INSTALLATION_SCOPE_REVIEW.md).
+
 ## Prochaine micro-action impérative (une étape à la fois)
 **Demander et recevoir les résultats de l'audit en lecture seule des deux VM de lab, sans fournir de credentials.** Utiliser `infrastructure/PREFLIGHT_READONLY.md`; commencer par la VM K3s connue. Ne proposer aucun changement de configuration avant un point de restauration confirmé.
 
