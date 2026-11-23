@@ -11,7 +11,7 @@ L'infrastructure de test actuelle est une seule VM ENV-01 (Debian 12, K3s actif)
 
 ## Horaire du Jour 1 — source unique dans [TIMETABLE.json](../TIMETABLE.json)
 
-Le créneau **09:00–09:15** est réservé à l'accueil, au tour de table très court et aux objectifs de la matinée. À **09:15–09:40**, nous comparons monolithe et microservices ; à **09:40–10:15**, principes « 12 facteurs » avec observation. Les premiers TP Docker se déroulent ensuite **10:15–12:30**. L'après-midi **13:30–17:00** est réservé à la création du cluster k3d, à l'architecture, kubectl et au déploiement/exposition/scaling. Toutes les durées sont **provisoires** et seront ajustées d'après des tests chronométrés.
+Le créneau **09:00–09:15** est réservé à l'accueil, au tour de table court et aux objectifs de la matinée. À **09:15–09:25**, exemple connu de réservation et deux schémas très simples pour distinguer monolithe/microservices, sans code ni terminal. À **09:25–10:00**, premières bonnes pratiques « 12 facteurs » en les reliant à des exemples concrets. **Les premiers TP Docker commencent ensuite vers 10:00** sur la VM déjà équipée. L'après-midi **13:30–17:00** est réservé à la création du cluster k3d, à l'architecture, kubectl et au déploiement/exposition/scaling. Toutes les durées sont **provisoires** et seront ajustées d'après des tests chronométrés.
 
 Ne pas dupliquer les horaires par bloc ici : **le fichier JSON est leur source canonique**. Le récit complet de l'accueil et les objectifs des 6 demi-journées sont dans [COURSE_RUNBOOK.md](../COURSE_RUNBOOK.md).
 
