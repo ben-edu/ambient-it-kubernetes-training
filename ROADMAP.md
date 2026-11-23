@@ -36,5 +36,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 ## Ordre immédiat de travail
 1. Lire [HANDOFF.md](HANDOFF.md).
 2. [OBSERVED 23/11] ENV-01 : K3s supprimé et contrôlé ; Docker 29.10, k3d 5.9.0, kubectl 1.36.6 disponibles ; voir [préparation validée par sorties](tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md). Image/cluster pas encore testés.
-3. [DECISION] [Spécification CloudShop J1-AM v0.1](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) approuvée ; [prototype](labs/cloudshop/README.md) PREPARED ; **NEXT : PREP-00b identifier le script python3 PID 44979 occupant 18080 (lecture seule)** ([journal](tests/CLOUDSHOP_ENV01.md)), puis résolution et accès Git, pull/build et mesures. Aucun test passé ni dimensionnement modifié.
+3. [DECISION] [Spécification CloudShop J1-AM v0.1](docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) approuvée ; [prototype](labs/cloudshop/README.md) PREPARED ; **NEXT : PREP-00c arrêt ciblé du démonstrateur ancien PID 44979, puis vérifier les deux ports** ([journal](tests/CLOUDSHOP_ENV01.md)), puis résolution et accès Git, pull/build et mesures. Aucun test passé ni dimensionnement modifié.
 4. Ne pas dimensionner ni demander les 5 VM avant des mesures réelles ; P1 reste partiellement ouvert pour ENV-02 et les méthodes de reset.
