@@ -61,10 +61,10 @@ sudo docker info --format 'Docker server={{.ServerVersion}}' >/dev/null
 workdir="$(mktemp -d)"
 trap 'rm -rf "$workdir"' EXIT
 
-# Official k3d installer with explicitly pinned release v5.9.0.
+# Official k3d installer itself and downloaded release both pinned to v5.9.0.
 # Source: https://k3d.io/stable/
 curl --fail --silent --show-error --location \
-  https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh \
+  https://raw.githubusercontent.com/k3d-io/k3d/v5.9.0/install.sh \
   --output "$workdir/install-k3d.sh"
 TAG=v5.9.0 bash "$workdir/install-k3d.sh"
 k3d version
