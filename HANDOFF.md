@@ -62,8 +62,13 @@
 - [OPEN] Aucune désinstallation ni installation réellement lancée ; prochain nettoyage K3s sur ENV-01 par utilisateur, puis Docker/k3d, test multi-nœud. Aucune étiquette `EXECUTED_PASS` attribuée aux TP.
 - [OPEN] Pauses, rythme, QCM et répartition finale de temps restent à calibrer via répétition et niveaux des participants. Plan initial non figé.
 
+## Déroulement réel de la préparation Docker/k3d (2026-11-23, après 13:34 CET)
+- [OBSERVED] L'utilisateur a exécuté le script de désinstallation K3s sur **ENV-01**. Dans les dernières lignes transmises, `/usr/local/bin/k3s` et `/usr/local/bin/k3s-uninstall.sh` sont supprimés et le shell rend le prompt. **Exécution observée, succès complet pas encore confirmé par inspection post-opération.**
+- [OPEN] Contrôler l'absence du binaire et du script ainsi que l'état du service K3s en lecture seule. Voir [journal d'inventaire/transition](tests/PREFLIGHT_ENV01_2026-11-23.md).
+- [SOURCE/DECISION] Cette désinstallation est une préparation technique hors de la séance. Aucun thème J1 officiellement testé, aucune minute `actual_*` fictive dans le calendrier.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**Sur ENV-01 uniquement (lab confirmé jetable avec backup utilisateur) : exécuter la désinstallation K3s** en utilisant `test -x /usr/local/bin/k3s-uninstall.sh && sudo /usr/local/bin/k3s-uninstall.sh`. Commande destructrice du datastore/PV K3s ; objectif : réutiliser cette seule VM pour Docker/k3d. Recevoir la sortie réelle, confirmer le service désinstallé, puis installer Docker selon docs Debian. Ce nettoyage est hors temps de classe ; garder `teaching/TIMETABLE.json` en revue continue.
+**Sur ENV-01 uniquement : contrôler en lecture seule la fin de désinstallation K3s** : `command -v k3s || echo "K3s executable absent"` ; vérifier l'absence de `/usr/local/bin/k3s-uninstall.sh`, puis `systemctl is-active k3s || true`. Attendre les sorties avant de passer à l'installation officielle Docker Engine sur Debian 12. Ne pas déclarer de TP J1 passé.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
