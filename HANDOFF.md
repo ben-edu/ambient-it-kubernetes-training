@@ -67,8 +67,14 @@
 - [OPEN] Contrôler l'absence du binaire et du script ainsi que l'état du service K3s en lecture seule. Voir [journal d'inventaire/transition](tests/PREFLIGHT_ENV01_2026-11-23.md).
 - [SOURCE/DECISION] Cette désinstallation est une préparation technique hors de la séance. Aucun thème J1 officiellement testé, aucune minute `actual_*` fictive dans le calendrier.
 
+## K3s retiré — confirmation utilisateur (2026-11-23)
+- [OBSERVED] Les 3 commandes post-uninstall sur ENV-01 ont renvoyé : `K3s executable absent`, `Uninstall script absent`, `inactive`. La désinstallation est **confirmée à ce niveau** ; ne prétend pas à un contrôle exhaustif des autres fichiers.
+- [OBSERVED] Aucun test officiel Kubernetes J1/J2/J3 n'est passé. Aucun Docker/k3d installé à ce stade.
+- [PROPOSAL] Étape suivante documentée dans [installation Docker Debian 12](infrastructure/DOCKER_ENGINE_DEBIAN12.md), selon instructions officielles Docker : inventaire paquets potentiellement conflictuels, mise à jour APT, installation `ca-certificates` et `curl`. Le moteur Docker n'est pas encore installé.
+- [DECISION] Maintenir le [runbook pédagogique vivant](teaching/COURSE_RUNBOOK.md) et le [calendrier](teaching/TIMETABLE.json) en parallèle des manipulations de l'infrastructure de préparation, sans les compter dans les 21 h de cours.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**Sur ENV-01 uniquement : contrôler en lecture seule la fin de désinstallation K3s** : `command -v k3s || echo "K3s executable absent"` ; vérifier l'absence de `/usr/local/bin/k3s-uninstall.sh`, puis `systemctl is-active k3s || true`. Attendre les sorties avant de passer à l'installation officielle Docker Engine sur Debian 12. Ne pas déclarer de TP J1 passé.
+**Sur ENV-01 : lancer la première micro-étape de préparation Docker Debian 12** de `infrastructure/DOCKER_ENGINE_DEBIAN12.md` : afficher les paquets conflictuels via `dpkg-query`, puis `sudo apt update` et `sudo apt install -y ca-certificates curl`. Attendre la sortie réelle avant de préparer le dépôt officiel Docker. Ne rien conclure sur un TP pédagogique.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
