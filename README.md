@@ -16,11 +16,12 @@
 ## Start here
 1. [HANDOFF.md](HANDOFF.md) — current state, blockers, next micro-step.
 2. [ROADMAP.md](ROADMAP.md) — phases, gates, and what “done” means.
-3. [PROJECT_RULES.md](PROJECT_RULES.md) — operating discipline and security.
-4. [docs/mission/SOURCE_REGISTER.md](docs/mission/SOURCE_REGISTER.md) — provenance, source locations, source-version policy.
-5. [docs/requirements/SYLLABUS_COVERAGE.md](docs/requirements/SYLLABUS_COVERAGE.md) — authoritative topic-by-topic compliance checklist.
-6. [docs/architecture/LAB_OPTIONS.md](docs/architecture/LAB_OPTIONS.md) — VM / k3d / nested Proxmox choices.
-7. [tests/TEST_STRATEGY.md](tests/TEST_STRATEGY.md) — lab validation methodology.
+3. [PROJECT_RULES.md](PROJECT_RULES.md)
+4. [خلاصهٔ فارسی انتقال پروژه](docs/mission/CONTEXT_FA.md) — operating discipline and security.
+5. [docs/mission/SOURCE_REGISTER.md](docs/mission/SOURCE_REGISTER.md) — provenance, source locations, source-version policy.
+6. [docs/requirements/SYLLABUS_COVERAGE.md](docs/requirements/SYLLABUS_COVERAGE.md) — authoritative topic-by-topic compliance checklist.
+7. [docs/architecture/LAB_OPTIONS.md](docs/architecture/LAB_OPTIONS.md) — VM / k3d / nested Proxmox choices.
+8. [tests/TEST_STRATEGY.md](tests/TEST_STRATEGY.md) — lab validation methodology.
 
 ## Repository map
 ```text
