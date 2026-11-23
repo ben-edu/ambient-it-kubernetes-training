@@ -99,8 +99,15 @@
 - [OBSERVED LOCAL TEST] Un cycle complet start/observe/stop/cleanup a fonctionné dans un environnement isolé d'essai de l'assistant, distinct de ENV-01 ; [journal local](tests/DEMO_ARCHITECTURE_LOCAL_2026-11-23.md). **Aucun essai ENV-01 ni chronométrage 4 stagiaires** ; pas de PASS pédagogique déclaré.
 - [PROPOSAL] `teaching/TIMETABLE.json` v0.3 : 14 min théorie et 11 min manipulation guidée pour J1-AM-02, sans maintenir artificiellement 126/84 par demi-journée ; total prévisionnel 503 théorie / 757 pratique pour 21 h, à recalibrer. Conserver les 44 IDs.
 
+## Retour pédagogique : premier scénario Python trop complexe, retiré du cours (2026-11-23)
+- [DECISION] Le formateur a rejeté l'introduction par un gros script Python : trop de code et de concepts inconnus pour une première minute, donc impossible à expliquer simplement aux stagiaires.
+- [DECISION] **Ne pas poursuivre, installer, distribuer ou utiliser** `teaching/day-01/demo-architecture/demo.py` dans le parcours actuel. Il reste historisé en Git seulement (prototype non retenu), pas de preuve de TP ou de reprise ENV-01.
+- [PROPOSAL] Première rubrique officielle J1-01 : **09:15–09:25**, exemple familier d'un site de réservation, deux dessins réalisés en direct par le formateur, une question courte, aucune commande ni travail individuel. [Fiche simplifiée](teaching/day-01/01_MONOLITHE_MICROSERVICES.md).
+- [PROPOSAL] J1-02/03 12-factor et évolution cloud-native **09:25–10:00**, premier Docker pratique **vers 10:00**. `teaching/TIMETABLE.json` v0.4 : 15 min récupérées pour la consolidation Docker, 44/44 IDs toujours planifiés, séances non mesurées, pas de quota fixe par demi-journée.
+- [DECISION] **Une seule idée nouvelle à la fois**, commencer avec un objet connu et un croquis commenté ; réserver le terminal aux exercices où il éclaire réellement le point enseigné. Les consignes de classe doivent rester expliquables par le formateur sans compétence cachée en programmation.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**[CLASS J1-AM-02 — 09:15–09:40, en conception et répétition]** Mettre `teaching/day-01/demo-architecture/demo.py` sur VM ENV-01 et vérifier d'abord `python3 --version`, `python3 -m py_compile demo.py`. Ensuite répéter comme devant les élèves, étape par étape, `start-monolith`, `observe-monolith`, `start-microservices`, `observe-microservices`, `stop-catalogue`, `observe-microservices`, `cleanup`. Expliquer oralement pendant les commandes et analyser les réponses. Recueillir sorties et **temps mesurés**, adapter le runbook. **Pas d'exercice autonome de dessin au début.** Les 12 facteurs suivent ce bloc ; Docker et la création k3d viendront à leur créneau officiel.
+**[CLASS J1-AM-02 — 09:15–09:25]** Refaire oralement le tout début en **moins de 10 min**, avec une application de réservation connue : (1) deux fonctions dans une boîte monolithe ; (2) ces fonctions réparties dans deux services ; (3) une question sur la modification de la réservation. **Aucun Python, terminal ou exercice autonome.** Si cette version est comprise, poursuivre J1-AM-03 à 09:25 (12-factor) en micro-unités, puis les TP Docker vers 10:00. Ne pas ajouter de complexité inutile.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
