@@ -1,0 +1,37 @@
+# ROADMAP — préparation de la session Kubernetes (7–9 décembre 2026)
+
+Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validée.** Dates indicatives ; ne pas confondre un objectif avec un engagement Ambient IT.
+
+## Principes de planification
+- Base contractuelle : 3 jours, 21 h, 40 % théorie et 60 % TP.
+- Le programme interentreprises est obligatoire en totalité ; distinguer **TP réalisé**, **démonstration reproductible**, **exposé/analyse** et documenter la couverture.
+- Préparer 4 postes participants + 1 poste formateur, mais ne pas figer leur dimensionnement sans test.
+- Les cycles de cours mélangent immédiatement **expliquer → manipuler → observer → corriger**.
+- Les ressources techniques sont validées **en conditions réalistes et sans exposition d'infrastructure de production**.
+
+## Gates et phases
+| Phase | Travail | Critère de passage | Statut |
+|---|---|---|---|
+| P0 — Sources | Recenser programme 08/09, guide formateur, commande/contrat, emails 30/10–23/11 ; vérifier les versions. | Aucune obligation ne repose seulement sur une supposition. | DONE (recensement, pas archivage des originaux) |
+| P1 — Reconnaissance | Inventorier VM K3s isolée + VM Argo CD distincte, mesurer ressources et réseaux, établir sauvegarde/snapshot. | Inventaire daté, aucune donnée sensible publiée, rollback connu. | IN PROGRESS |
+| P2 — Matrice pédagogique | Faire correspondre chaque sujet officiel à objectif, activité, vérification et durée. | Couverture à 100 % de l'annexe ; distinction démonstration/TP. | PLANNED |
+| P3 — Prototype jour 1 | Valider Docker, création cluster, composants, kubectl, déploiement, exposition, scale, multi-nœud. | Tous les scripts passent sur environnement vierge, durée mesurée. | NOT STARTED |
+| P4 — Prototype jour 2 | ConfigMap, Secret, Services, Labels, Job, ReplicaSet/DaemonSet, logs, update, blue/green/canary, Argo CD. | Flux Git → Argo CD → Kubernetes validé sans credentials réels. | NOT STARTED |
+| P5 — Prototype jour 3 | PV/PVC, StatefulSet, base de données et limites de distribution, Fluentd, Prometheus, Grafana, OTel, diagnostic. | Installation/replay documentés, charge mesurée, solution de secours. | NOT STARTED |
+| P6 — Capacité et accès | Rejouer labs avec 4 clients simulés, mesurer CPU/RAM/disk, tester accès à distance, port-forward et reset. | Dimensionnement défendable des 4+1 VM et exigences réseau précisées. | NOT STARTED |
+| P7 — Coordination Ambient IT | Transmettre nombre VM, vCPU/RAM/stockage et demandes d'accès ; traiter contrat et questionnaires de positionnement. | Accord écrit de mise à disposition et modalités techniques fixées. | BLOCKED BY P6 + company |
+| P8 — Supports | Créer slides sur modèle fourni, fiches TP/solutions, versions « bonus », QCM final, support prerequis. | 3 jours relus, exécutable, cohérents avec annexe, contenu numérique prêt. | NOT STARTED |
+| P9 — Répétition générale | Tester tout depuis snapshot sous les droits d'un apprenant et scénarios de panne. | Aucun TP essentiel non testé ; temps réaliste et fallback prêt. | NOT STARTED |
+| P10 — Livraison | Classe les 07–09/12, émargements, QCM et satisfaction, bilan Digiforma, facture. | Traces conformes aux obligations du guide/contrat. | NOT STARTED |
+
+## Jalons importants
+- **23/11/2026** : Matthias confirme **4 participants**, questionnaires relancés, Ambient IT peut fournir des VM, « pas de restriction réseau attendue », couverture intégrale du programme interentreprises obligatoire.
+- **30/11/2026** : cible pour communiquer les prérequis techniques (guide : 7 jours avant).
+- **07/12/2026** : démarrage 09:00, prévoir installation et test de connexion au moins 15 minutes avant.
+- **09/12/2026** : fin de formation 17:00, évaluation et bilan. Le règlement est prévu sous 60 jours après réception de facture et complétion des pièces selon le document de commande.
+
+## Ordre immédiat de travail
+1. Lire [HANDOFF.md](HANDOFF.md).
+2. P1 : audit strictement en lecture seule des deux environnements isolés.
+3. Faire confirmer sauvegarde/rollback avant écriture ; puis P3 à P5 de façon reproductible.
+4. Tester avant d'envoyer une fiche de dimensionnement définitive à Matthias.

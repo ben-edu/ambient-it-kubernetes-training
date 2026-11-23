@@ -1,0 +1,58 @@
+# HANDOFF — état courant / prochaine micro-action
+
+**Date de capture : 2026-11-23.** Point d'entrée pour un nouveau fil ChatGPT Project ou une nouvelle session.
+
+## Mission et mandat
+- Ambient IT : formation **Kubernetes**, en **interentreprises distanciel**, 7, 8, 9 décembre 2026, **09:00–12:30 / 13:30–17:00**, total **21 h**.
+- **4 stagiaires** actuellement, maximum quatre pour l'instant, d'après Matthias (23/11).
+- Positionnement apprenant : questionnaires non reçus au 23/11 ; Matthias les a relancés.
+- Ambient IT **peut fournir des VM** ; l'équipe demande nombre et configuration.
+- Contraintes réseau : « il ne devrait pas y avoir de problème » selon Matthias, **pas** une validation technique du SSH, de la résolution DNS, des ports ou du routage.
+- Échanges **40 % théorie / 60 % pratique**, toutes les rubriques de l'annexe sont à couvrir. Ne pas rediscuter la suppression du syllabus.
+- **Prix de référence : 500 € HT/jour, 1 500 € HT pour 3 jours** ; document DocuSign reçu 20/11. **Signature non vérifiée**.
+- Le formateur veut **préparer et exécuter lui-même tous les labs**, consigner les erreurs, mesurer les ressources, puis seulement définir la demande officielle de VM.
+- Le formateur préfère une pédagogie par **alternance rapide de théorie et TP**.
+- Requête lab cible : **4 VM stagiaires + 1 VM formateur** ; alternative k3d ou hôte de virtualisation Proxmox **à évaluer**, pas à commander automatiquement.
+
+## Environnements déjà disponibles — ne pas confondre avec production
+1. Une **VM K3s isolée dédiée lab**, observée :
+   - Debian 12 (bookworm), 1 nœud control-plane Ready ;
+   - K3s **v1.36.3+k3s1** au moment du relevé ;
+   - **2 vCPU ; 7,8 GiB RAM** ; 5,6 GiB available à l'instant ; / 97 GB total, **87 GB libres** ;
+   - Kubernetes default StorageClass **local-path** (Rancher), reclaim Delete, WaitForFirstConsumer ; expansion désactivée ;
+   - Argo CD (composants visibles dans namespace argocd), Traefik, CoreDNS, metrics-server, demos dans liste Pods ;
+   - faits **observés seulement** : ne pas conclure à leur capacité, performance ou sécurité.
+2. Une **autre VM distincte pour Argo CD**, déclarée par le formateur ; sa topologie, son intégration et ses ressources sont **inconnues**.
+3. Production : **hors périmètre**. Ne jamais réutiliser un accès admin réel ni exposer HAProxy/Harbor/Jenkins personnels sans décision explicite.
+
+## État du travail
+- DONE : lecture de l'annexe officielle datée 08/09/2026, du guide formateur, de la commande/contrat et des emails.
+- DONE : synthèse des obligations et carte de couverture à ce commit.
+- NOT DONE : tests effectifs jour 1/2/3, génération de supports, mesures de capacité, provisioning de VM Ambient IT.
+- NOT CONFIRMED : signature de DocuSign ; réponse envoyée après le mail Matthias du 23/11 ; détail des questionnaires, accès VM et politique de snapshot.
+- Toute phrase antérieure « nous avons testé » est à ignorer si non adossée à une entrée de preuve dans `tests/`.
+
+## Prochaine micro-action impérative (une étape à la fois)
+**Demander et recevoir les résultats de l'audit en lecture seule des deux VM de lab, sans fournir de credentials.** Utiliser `infrastructure/PREFLIGHT_READONLY.md`; commencer par la VM K3s connue. Ne proposer aucun changement de configuration avant un point de restauration confirmé.
+
+## Risques prioritaires
+1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
+2. Topologie insuffisante pour illustrer réelle tolérance à la panne de nœud / réplication de base.
+3. Consommation ressources du moniteur et outils d'observabilité.
+4. Contexte d'accès à distance de quatre apprenants non testé.
+5. Dépendance éventuelle à DNS, domaine public, TLS, HAProxy/Harbor/Jenkins personnels : **à éviter par défaut**.
+6. Charge de configuration de Proxmox, virtualisation imbriquée et isolation réseau si proposée.
+
+## À la fin de CHAQUE session de travail
+- Mettre à jour ce fichier : **faits nouveaux, actions réalisées, tests pass/fail, fichiers modifiés, décision ouverte, prochaine commande unique**.
+- Mettre `ROADMAP.md` à jour si un gate change.
+- Reporter chaque protocole / résultat concret dans `tests/`.
+- Ne pas garder la seule copie d'un fait dans un message ChatGPT.
+
+## Pointeurs indispensables
+- [Source register](docs/mission/SOURCE_REGISTER.md)
+- [Official syllabus coverage](docs/requirements/SYLLABUS_COVERAGE.md)
+- [Environment inventory](docs/architecture/INVENTORY_BASELINE.md)
+- [Lab alternatives](docs/architecture/LAB_OPTIONS.md)
+- [Test plan](tests/TEST_STRATEGY.md)
+- [Project instructions](handoff/PROJECT_PROMPT.md)

@@ -1,0 +1,48 @@
+# PROJECT_RULES — contrat de travail humain / assistant
+
+## Source of truth et provenance
+1. **GitHub privé est le référentiel de travail**. Les chats sont des interfaces, pas des archives fiables. Chaque décision durable va dans un fichier.
+2. **Sources officielles externes restent les références contractuelles** ; le dépôt contient une interprétation/traçabilité et peut nécessiter une relecture des pièces originales. Ne pas modifier le programme contractuel.
+3. Chaque affirmation étiquetée : `[SOURCE]`, `[OBSERVED]`, `[PROPOSAL]`, `[OPEN]` ou `[DECISION]` avec date si utile.
+4. Ne jamais confondre le programme **Kubernetes (3 jours)** avec **Kubernetes Avancé**, **Docker** ou **Prometheus & Grafana** (formations distinctes).
+5. Une vérification documentaire n'est pas un test technique.
+
+## Exécution micro-étape par micro-étape
+1. Définir objectif mesurable, commande exacte, machine ciblée et conséquence attendue.
+2. **D'abord lecture seule** et identification de l'état initial.
+3. Prendre un snapshot/backup validé avant changement qui risque de dégrader le lab.
+4. Indiquer explicitement si la commande **écrit/installe/supprime/redémarre**, et son retour arrière. Obtenir accord pour les changements risqués.
+5. Donner des **commandes exactes et les critères de succès** ; pas d'instruction vague du type « configure Kubernetes ».
+6. Attendre les sorties de l'utilisateur ; **ne jamais simuler leur exécution** ni déclarer « testé » sans preuve.
+7. En cas d'erreur : constater, diagnostiquer, corriger, re-tester, consigner.
+8. Fermer la micro-étape dans test log + HANDOFF, puis passer à la suivante.
+
+## Architecture et pédagogie
+- Respecter **toutes** les rubriques de l'annexe Ambient IT du 08/09/2026.
+- Distinction transparente entre **TP apprenant**, **démo guidée**, **notion expliquée** : imposer un objectif observable et un exercice concret aux éléments prioritaires.
+- Cible de **60 % pratique** sur les 21 heures.
+- Cours = cycles courts explication/manipulation/observation/diagnostic.
+- Produire ensemble : guide instructeur, support apprenant, corrigé, scripts reproductibles, questions de validation.
+- Choisir composants uniquement si une compétence du programme en dépend : Jenkins/Harbor/HAProxy hors sujet par défaut.
+- Ne jamais présenter réplication de Pods sur un seul hôte comme haute disponibilité de l'infrastructure ; StatefulSet seul n'est pas réplication PostgreSQL.
+
+## Sécurité et confidentialité
+- La prod est séparée et intouchable par défaut.
+- Ne jamais écrire de token K3s, kubeconfig privé, clé SSH, login de stagiaire, RIB, contrat confidentiel brut, URL de signature DocuSign ou noms privés dans Git.
+- Ne pas ouvrir publiquement port 6443, SSH, Harbor ou outils admin sans conception réseau et validation explicite.
+- Ne pas exposer d'identifiants en output ; les masquer dans les preuves.
+- Tester namespaces/RBAC/quota si multi-tenant, sans supposer qu'un namespace seul isole tout.
+- Pas d'actions directes sur le lab sans sorties/accord de l'utilisateur ; les outils GitHub ne prouvent pas l'état du lab.
+
+## Gestion de changement
+- Mise à jour minimale des fichiers concernés, sans duplication des mêmes faits partout.
+- Après chaque écriture : relire dans GitHub, vérifier les liens et l'état HANDOFF.
+- ADR dans `docs/decisions/` avant toute décision structurante (VM vs Proxmox, outil multi-nœud, exposition réseau).
+- Statut de lab uniquement : NOT STARTED, PREPARED, EXECUTED_FAIL, EXECUTED_PASS, REVALIDATION_REQUIRED.
+- Une preuve doit citer date, système, versions, commande, extraits expurgés et résultat.
+
+## Communication
+- Français professionnel, court et précis pour Ambient IT.
+- Explications d'accompagnement à l'utilisateur en persan clair ; éviter de mélanger sans structure le texte de droite à gauche et les noms techniques.
+- Ne pas envoyer d'email ni signer de contrat sans confirmation explicite.
+- Les dates/promesses externes doivent être conservatrices, vérifiées et ancrées dans un test.

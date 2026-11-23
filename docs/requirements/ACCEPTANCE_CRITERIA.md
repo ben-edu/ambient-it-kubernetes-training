@@ -1,0 +1,29 @@
+# Critères d'acceptation — labs et session
+
+## Complétude du syllabus
+- Chaque ID dans `SYLLABUS_COVERAGE.md` doit avoir au moins une activité concrète et un emplacement support.
+- Les exemples **conceptuels** ne remplacent pas les travaux pratiques explicitement demandés dans l'annexe.
+- Les activités à forte complexité sont chronométrées, et le chemin de secours doit garder la finalité pédagogique.
+
+## Qualité technique
+- Départ depuis environnement nettoyé ou snapshot connu et documenté.
+- Exécution sans accès prod, sans secret réel, sous droits correspondant au stagiaire.
+- Preuves observables : deployments Ready, endpoints testables, réplicas vérifiés, PVC écrite puis relue, métrique visible, logs retrouvés, synchronisation GitOps vérifiée.
+- Pour le multi-node : prouver visibilité de plusieurs nodes et placement des pods ; ne pas parler de véritable HA si tous sont sur le même hyperviseur.
+- Pour « BD distribuée » : distinguer StatefulSet, stockage persistant, réplication applicative, failover ; ne jamais confondre ces éléments.
+- Le prototype comprend contrôle de consommation CPU/RAM/disque, temps de pull images et temps de réinitialisation.
+
+## Qualité pédagogique
+- Prévoir points de contrôle fréquents, bonus pour avancés, correction collective et aide aux débutants.
+- Respecter 21h, 60/40 au total et horaire 9h-12h30 / 13h30-17h.
+- QCM final 5 questions / 4 choix / une bonne réponse (si aucun fourni).
+- Les supports sont lisibles, basés sur le modèle de l'organisme, avec démos et commandes testées.
+- Un guide participant (pas de commandes dangereuses sans avertissement) et un corrigé formateur distincts.
+
+## Gate ressources
+- Exigence VM Ambient IT = **ressources testées**, pas chiffres pris d'une recommandation générique.
+- Confirmations attendues : nombre VM, CPU, RAM, disk, sudo, SSH, réseau sortant, réseau inter-VM et isolation, snapshots/réinstallation, machine formateur, droits de création de clusters.
+- Scénario de panne réseau et restauration prêt.
+
+## Critère de clôture
+Seulement quand les tests PASS documentés, supports finalisés, accès prestataire et participants vérifiés, rôle Digiforma clarifié, informations prérequis transmises et date confirmée.
