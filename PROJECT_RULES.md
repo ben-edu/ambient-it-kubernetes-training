@@ -11,9 +11,10 @@
 - **Dès la première minute**, le cours est conçu avec script oral français, objectifs de chaque demi-journée, activités pratiques et suivi du temps ; la révision technique du formateur et les essais réels **font partie du même cycle de conception**, pas de deux projets successifs.
 - La **révision itérative est normale** : revenir sur les horaires, le script et les TP après toute mesure/erreur, sans déclarer une version « figée » prématurément.
 - La référence opérationnelle est `teaching/COURSE_RUNBOOK.md` ; la source canonique des horaires/IDs est `teaching/TIMETABLE.json` (vérifier via `python3 tools/check_timetable.py`).
-- Chaque expérience suit : expliquer oralement → faire exécuter une commande précise sur le lab → observer et diagnostiquer → mesurer temps/ressources → actualiser la fiche enseignant/élève et les tests GitHub.
+- Chaque séquence débute par une **mise en situation et une explication brève**, suivies d'une **démonstration accompagnée reproduite ensemble** (formateur et apprenants), puis **observation concrète, explication des résultats, vérification de compréhension**. Éviter de commencer un nouveau sujet par une tâche autonome avant que le formateur ait montré de quoi il s'agit. Mesurer temps/ressources et réviser les fiches et tests GitHub.
 - Distinguer **préparation technique avant session** (ex. convertir la VM K3s test en Docker/k3d) des **séquences pédagogiques du cours**. Le programme officiel commence par microservices/12-factor, puis conteneurs, puis création de cluster.
 - Les scripts de classe et durées sont marqués **provisoires jusqu'à répétition** ; les 44 thèmes officiels restent tous traçables et aucune durée réelle n'est inventée.
+- Le ratio 60 % pratique / 40 % théorie est mentionné par le programme officiel comme **objectif global**, pas un modèle figé de 126/84 minutes par demi-journée. Le confort d'apprentissage et la couverture réelle des rubriques dans les 21 h pilotent les ajustements ; distinguer manipulation participante et démonstration passive.
 
 ## Exécution micro-étape par micro-étape
 1. Définir objectif mesurable, commande exacte, machine ciblée et conséquence attendue.
