@@ -54,8 +54,16 @@
 - [OPEN] K3s existant n'est **pas** autorisé à être désinstallé sans inventorier ses données/services et confirmer un point de retour. Le script de désinstallation K3s peut effacer les volumes persistants locaux et la datastore ; vérifier Docker/k3d, RAM/CPU, connectivité et K3s avant toute écriture.
 - [OBSERVED? NON] Aucun nouveau résultat machine, aucun TP exécuté, aucun chronométrage réel ; programme pédagogique **PREPARED** seulement.
 
+## Mise à jour observable et démarrage du RUNBOOK (2026-11-23 13:34 CET)
+- [DECISION] Toute la formation est désormais scénarisée **en parallèle** des tests. On part du « Bonjour » de la classe, annonce les objectifs par demi-journée, effectue TP et correction, relève temps/ressources, puis **édite de nouveau** le programme. Ce n'est pas un workflow linéaire.
+- [PROPOSAL] Fichier directeur [Runbook pédagogique](teaching/COURSE_RUNBOOK.md), calendrier JSON [TIMETABLE](teaching/TIMETABLE.json), contrôle `tools/check_timetable.py`, fiche [J1 ouverture](teaching/day-01/00_OUVERTURE_TP0.md). Version initiale : 6 demi-journées, 33 blocs, **44/44 ID officiels planifiés**, 756 minutes de pratique et 504 de théorie **prévisionnelles**, **aucune durée mesurée en répétition**.
+- [OBSERVED] Préflight lecture seule ENV-01 reçu : Debian 12 QEMU/KVM, 2 vCPU, 7.8 GiB RAM, 5.3 GiB available, / 97 GB dont 87 libres ; Docker et k3d absents ; K3s actif avec 1 node Ready v1.36.3+k3s1. Voir [test log expurgé](tests/PREFLIGHT_ENV01_2026-11-23.md) et [inventaire](docs/architecture/INVENTORY_BASELINE.md).
+- [USER STATED] VM volontairement jetable et backup déjà réalisé ; aucun contenu important à préserver. Retour arrière à partir de backup possible selon l'utilisateur ; restauration non observée.
+- [OPEN] Aucune désinstallation ni installation réellement lancée ; prochain nettoyage K3s sur ENV-01 par utilisateur, puis Docker/k3d, test multi-nœud. Aucune étiquette `EXECUTED_PASS` attribuée aux TP.
+- [OPEN] Pauses, rythme, QCM et répartition finale de temps restent à calibrer via répétition et niveaux des participants. Plan initial non figé.
+
 ## Prochaine micro-action impérative (une étape à la fois)
-**Démarrer la séquence cours J1/TP0 et recevoir le préflight READ-ONLY de la seule VM ENV-01** selon `teaching/day-01/00_OUVERTURE_TP0.md` et `infrastructure/PREFLIGHT_READONLY.md`. Ne ni désinstaller K3s ni installer k3d/Docker avant inventaire et snapshot/restore confirmé. Intégrer chaque résultat dans le cours et les preuves.
+**Sur ENV-01 uniquement (lab confirmé jetable avec backup utilisateur) : exécuter la désinstallation K3s** en utilisant `test -x /usr/local/bin/k3s-uninstall.sh && sudo /usr/local/bin/k3s-uninstall.sh`. Commande destructrice du datastore/PV K3s ; objectif : réutiliser cette seule VM pour Docker/k3d. Recevoir la sortie réelle, confirmer le service désinstallé, puis installer Docker selon docs Debian. Ce nettoyage est hors temps de classe ; garder `teaching/TIMETABLE.json` en revue continue.
 
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
