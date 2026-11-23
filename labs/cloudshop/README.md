@@ -43,7 +43,19 @@ cat ~/.ssh/cloudshop_env01.pub
 ```
 Passphrase recommandée ; ne jamais afficher la clé privée. Dans Settings > Deploy keys > Add deploy key : titre CloudShop ENV-01, coller la clé publique, laisser Allow write access décoché. Attendre le résultat ls-remote avant clone. Révoquer la clé du dépôt après usage. Référence : https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys.
 
-Cloner/extraire la révision approuvée dans un répertoire lab neuf après vérification de l'accès. Depuis labs/cloudshop :
+[PREP-01c] Après accès SSH validé, clone dans un répertoire neuf. Ne rien écraser si le chemin existe :
+```bash
+if [ -e "$HOME/ambient-it-kubernetes-training" ]; then
+  echo 'Destination exists; stop'
+else
+  git -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" clone --branch main --single-branch git@github.com:ben-edu/ambient-it-kubernetes-training.git "$HOME/ambient-it-kubernetes-training"
+fi
+```
+Après clone réussi uniquement :
+```bash
+cd "$HOME/ambient-it-kubernetes-training" && git rev-parse HEAD && git status --short && ls -la labs/cloudshop
+```
+Le clone écrit seulement dans le nouveau répertoire ; le réglage SSH s'applique à cette commande, pas à la configuration globale. Vérifier la révision et les fichiers avant la suite. Depuis labs/cloudshop :
 ```bash
 time docker pull python:3.12-slim-bookworm
 docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}} {{.Architecture}} {{.Id}}'
