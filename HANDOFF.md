@@ -40,6 +40,13 @@
 - [OPEN] Méthode exacte, outils et dimensionnement à tester après P1/rollback ; aucune VM ni composant n'a été modifié et aucun test passé.
 - Détail et justification : [Installation vs prérequis](docs/requirements/INSTALLATION_SCOPE_REVIEW.md).
 
+## Nouvelle orientation de conception — maîtrise personnelle avant scénarisation (2026-11-23)
+- [SOURCE] Le syllabus J1 impose « Créer un cluster » et « Déployer une application sur plusieurs machines », sans outil imposé. Installation Docker/VM = prérequis, pas TP d'installation système.
+- [PROPOSAL] **Deux prototypes distincts** à réaliser par le formateur uniquement **après** P1 et snapshot : (A) k3d multi-Node logique sur une VM jetable, puis (B) si capacité/isolation confirmées, K3s natif avec 1 server + 2 agents sur 3 VM lab pour démontrer de vraies machines invitées. Ni deux clusters simultanés ni 3 VM supplémentaires ne sont acquis.
+- [PROPOSAL] Formateur : cycle complet sans contrainte de temps ; cours : manipulation guidée simplifiée, environnement de secours, chronométrage, 60 % pratique/40 % théorie sur **21 h**.
+- [OPEN] Valider les deux modèles et le nombre réel de VM uniquement après tests, aucune commande de modification exécutée et aucun PASS déclaré.
+- Analyse technique : [Stratégie de construction des clusters](docs/architecture/CLUSTER_BUILD_STRATEGY.md).
+
 ## Prochaine micro-action impérative (une étape à la fois)
 **Demander et recevoir les résultats de l'audit en lecture seule des deux VM de lab, sans fournir de credentials.** Utiliser `infrastructure/PREFLIGHT_READONLY.md`; commencer par la VM K3s connue. Ne proposer aucun changement de configuration avant un point de restauration confirmé.
 
