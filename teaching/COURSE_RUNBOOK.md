@@ -51,6 +51,13 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 - Progression observable : image Docker → container → image personnelle → cluster k3d → Deployment/Service/replicas → config/secrets → mises à jour → GitOps → données persistantes → télémétrie/diagnostic.
 - Un vrai cluster k3d à plusieurs nœuds est un ensemble de nœuds logiques K3s dans **une seule VM Docker**, et ne prouve pas la haute disponibilité de plusieurs hôtes physiques.
 
+## Point de passage PREP → CLASS (observations du 23/11/2026)
+- [OBSERVED] Sur ENV-01 (Debian 12), `docker ps` et `docker version` fonctionnent sans sudo ; Docker Client/Server **29.10.0**. `k3d version` = **5.9.0** (K3s default **1.35.5**), `kubectl` client **1.36.6**, téléchargement contrôlé par SHA-256. RAM 7.8 GiB / 7.3 GiB available au moment de la mesure.
+- [OBSERVED] Aucun conteneur n'était en cours dans `docker ps`. **`hello-world`, création du cluster et tous les TP officiels restent à tester**. Détails [PREP tooling](../tests/PREP_DOCKER_K3D_TOOLING_ENV01_2026-11-23.md).
+- [DECISION] La **préparation des outils** est suffisante pour **démarrer le déroulé pédagogique dès 09:00 simulé** ; ne plus proposer de commande APT/DPKG comme début de formation. Le premier pull/run est réservé au TP Docker dans la matinée.
+- [PROPOSAL] Premier TP étudiant J1-AM-02 09:20–09:30 : comparer deux architectures d'une application de réservation. `TIMETABLE.json` v0.2 classe désormais ces 10 minutes comme **pratique effective** (en théorie 15 minutes dans le bloc J1-AM-02). Le 60/40 global reste une hypothèse temporelle, non une mesure.
+- [NEXT] **Scénario réel en classe : 09:00–09:15 accueil et objectifs**, puis J1-AM-02. En cas de décalage de temps ou de besoin des stagiaires, réviser sans perdre la traçabilité des 44 IDs.
+
 ## Pilotage temporel
 La source éditable est `teaching/TIMETABLE.json` (33 blocs, 6 demi-journées). **Budget initial (hypothèse)** : 210 min par demi-journée dont 126 min de pratique participant et 84 min de théorie/échanges, soit 756/504 min = 12 h 36 / 8 h 24 sur 21 h. **Ce n'est pas une mesure réelle**. La catégorisation pratique ne comprend pas une démo passive. Pauses, transitions, difficulté et QCM devront être recalés avec les mesures réelles et les exigences administratives.
 
