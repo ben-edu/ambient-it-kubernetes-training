@@ -125,9 +125,9 @@ curl --fail --max-time 5 -sS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.
 ```
 Depuis le poste client, utiliser la connexion SSH autorisée habituelle :
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 ben@<hote-SSH-ENV01>
+ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 ben@<hote-SSH-ENV01>
 ```
-Remplacer le nom d'hôte et garder les options SSH habituelles si nécessaire. Garder le tunnel ouvert, navigateur http://127.0.0.1:28080, Clavier quantité 2, Commander ; attendre preuve UI expurgée. Fermer le tunnel avec Ctrl+C après essai. Aucun port public. Stats instantanées, pas pic. Attendre résultats avant CS-02 ; distribution registre reste distincte. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
+Exécuter sur le poste qui héberge le navigateur (PowerShell sur Windows), pas dans la session SSH de la VM. Port 2282 indiqué pour ENV-01 ; adapter au port réel des autres VM. Remplacer le nom d'hôte et garder les options/chemin SSH habituels si nécessaire. Première tentative depuis ENV-01 sur port 22 refusée ; correction à tester. Garder le tunnel ouvert, navigateur http://127.0.0.1:28080, Clavier quantité 2, Commander ; attendre preuve UI expurgée. Fermer le tunnel avec Ctrl+C après essai. Aucun port public. Stats instantanées, pas pic. Attendre résultats avant CS-02 ; distribution registre reste distincte. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
 ```bash
 time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
 curl --fail --max-time 5 http://127.0.0.1:18080/health
