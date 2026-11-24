@@ -14,6 +14,9 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 ## Application de la conception simultanée — rappel 24/11/2026
 [OBSERVED] Le formateur signale que les longues commandes d'essai sont copiées sans compréhension suffisante et demande lesquelles enseigner. Appliquer la décision du 23/11 ci-dessus : avant chaque manipulation expliquer brièvement en persan pourquoi, l'effet et les options utiles ; distinguer commande essentielle CLASS/TP, commandes de validation et PREP hors cours. Fournir les commandes complètes dans les fiches TP, ne pas exiger leur mémorisation ; distinguer ce que le formateur montre, dit, et ce que les stagiaires exécutent. Exploiter les résultats réels dans une trame française progressive. [PROPOSAL] Formaliser storyboard et fiches initiales par demi-journée validée, à confirmer ; ne pas produire les supports finaux avant preuves et contrôle qualité.
 
+## Passage immédiat proposé à la conception J1-AM — 24/11/2026
+[OBSERVED] Le formateur questionne l'accumulation d'installations et validations. Les critères fonctionnels essentiels J1-AM ont désormais des preuves ENV-01 ; CS-08f configuration rejouée. [PROPOSAL] Commencer le dossier de conception détaillée sans attendre une nouvelle répétition intégrale ; séparer les lacunes techniques restantes des blocages pédagogiques. Regrouper les contrôles redondants lors de la répétition ciblée, garder les statuts non prouvés ouverts, ne pas finaliser avant gates. [Dossier initial J1-AM](day-01/J1_AM_DESIGN_START.md). Anticiper dimensionnement et essais lourds avant 30/11. Aucun nouveau TP ou créneau ajouté.
+
 ## Conception détaillée : exigence du formateur 24/11/2026
 [DECISION] Les courtes phrases françaises pendant les tests sont seulement des notes. En phase de conception de chaque demi-journée, fournir un scénario complet et précis selon [PROJECT_RULES](../PROJECT_RULES.md) : oral français intégral et naturel synchronisé par slide, compréhension technique en persan, gestes et visuels, questions/réponses, commandes expliquées, activités stagiaires, dépannage, transitions, timing, critères et répétition. Vérifier séparément maîtrise du formateur et succès du lab ; ne pas confondre copier-coller et aptitude à enseigner.
 
@@ -64,7 +67,7 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 *Formulation provisoire ; adapter le tour de table selon le niveau Digiforma, encore inconnu. Ne pas affirmer que la classe a déjà réussi un TP.*
 
 ## Fil rouge pédagogique
-- [PROPOSAL] CloudShop, Catalogue et Commandes, deux variantes comparables ; [spécification J1-AM v0.1](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) approuvée par le formateur ; [prototype CloudShop](../labs/cloudshop/README.md) PREPARED, code non testé. Les critères CS-01..10 sont attendus, non observés.
+- [PROPOSAL] CloudShop, Catalogue et Commandes, deux variantes comparables ; [spécification J1-AM v0.1](../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md) approuvée par le formateur ; [prototype CloudShop](../labs/cloudshop/README.md) prototype exécuté sur ENV-01 ; critères fonctionnels principaux observés, preuves détaillées et limites dans tests/CLOUDSHOP_ENV01.md. Pas de PASS pédagogique ni de répétition générale.
 - L'évolution monolithe → services sert à illustrer l'architecture, **sans confondre un microservice avec un Pod**.
 - Progression observable : image Docker → container → image personnelle → cluster k3d → Deployment/Service/replicas → config/secrets → mises à jour → GitOps → données persistantes → télémétrie/diagnostic.
 - Un vrai cluster k3d à plusieurs nœuds est un ensemble de nœuds logiques K3s dans **une seule VM Docker**, et ne prouve pas la haute disponibilité de plusieurs hôtes physiques.

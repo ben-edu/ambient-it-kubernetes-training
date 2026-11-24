@@ -707,6 +707,9 @@ Attendu pour chaque port : GET 200, catalogue trois produits, message par défau
 ```
 Attendu : même image Catalogue, nouvelle instance, message Formation Kubernetes, commandes 1.0 instance b6fb14828a02 inchangée, HTTP 200/5000. Mesurer stop/run (pas disponibilité métier), relever Exit/OOM. Si échec, transmettre état ; rollback par arrêt/renommage de la nouvelle instance pour libérer le nom, puis restauration du nom et redémarrage de la sauvegarde de replay, après contrôle. Aucun rm ni changement sur registry. Non exécuté à la rédaction.
 
+### État de passage vers conception J1-AM (24/11)
+[OBSERVED] CS-08f validé, Catalogue 39fae9909871, Formation Kubernetes, même image, Commandes b6fb14828a02 version 1.0, POST 200/5000 ; stop 11.465 s Exit137 OOM=false, run 2.215 s. [PROPOSAL] Ne pas continuer immédiatement les replays redondants CS-05/06 déjà prouvés ; reporter les preuves restantes à la répétition ciblée du scénario de classe. CS-08/09 restent partiels, pas de PASS global. Conserver l'environnement actuel et sauvegardes. Voir dossier de conception J1-AM ; aucune nouvelle commande à exécuter maintenant.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash

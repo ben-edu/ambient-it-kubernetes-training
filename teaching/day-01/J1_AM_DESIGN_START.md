@@ -1,0 +1,21 @@
+# J1-AM — dossier initial de conception (24/11/2026)
+[PROPOSAL / DRAFT] Point de passage vers conception, non livrable final. Sources : [TIMETABLE v0.5](../TIMETABLE.json), [stratégie](../../docs/pedagogy/STRATEGY.md), [runbook](../COURSE_RUNBOOK.md), [preuves ENV-01](../../tests/CLOUDSHOP_ENV01.md). Ne pas changer les horaires sans répétition. Supports français, préparation formateur en persan.
+
+## Scénario de classe
+| Bloc | Créneau provisoire | Ce que le formateur fait apprendre | Base de preuve ou limite |
+|---|---|---|---|
+| J1-AM-01 | 09:00–09:15 | Accueil, attentes, objectifs, méthode, vérification accès | Pas de test applicatif nécessaire ; accès stagiaires non validé |
+| J1-AM-02 | 09:15–09:30 | Deux schémas CloudShop, même commande, processus et dépendance, prédiction | CS-03c/08e équivalence, CS-06 dégradation, captures CS-05 décrites |
+| J1-AM-03 | 09:30–10:00 | Les 12 facteurs (20 min), extraction progressive (10 min) ; liens avec TP | CS-04/08f config, CS-05 version ; ne pas prétendre que les 12 sont tous pratiqués |
+| J1-AM-04 | 10:00–10:45 | Docker/containerd, image/conteneur, pull/run monolithe, inspect/logs/exec, stop/start | CS-01, CS-07d ; CS-02 preuves partielles, arrêt 137/timeout à encadrer |
+| J1-AM-05 | 10:45–11:45 | Build des deux images, réseau/alias, config, évolution indépendante, panne/reprise | CS-03/04/05/06 et CS-08e/f ; temps de build/run partiels |
+| J1-AM-06 | 11:45–12:30 | Registres public/privé, tag/digest/couches, push/pull, synthèse besoin orchestration | CS-07 validé techniquement ; pull avec cache, accès depuis hôte neuf non démontré |
+
+## Production des six ressources
+Créer progressivement le storyboard visuel, script oral français complet synchronisé, guide pédagogique, fiche TP apprenant, corrigé distinct et environnement reproductible. Pour chaque slide/séquence : objectifs, explication technique persane, visuel exact, parole française intégrale, gestes/questions/réponses/transitions, commandes expliquées si utiles, observation attendue vs réelle, dépannage, plan B, durée. Pas de support final avant preuves et gates ; conserver le modèle Ambient IT à inspecter.
+
+## Limite du travail technique immédiat
+Les fonctions centrales ont été exécutées et les preuves sont consignées. La conception peut débuter. CS-08 reste partiel (réseau d'origine conservé, version/panne non rejouées), CS-09 pics et durées create/run manquants, CS-02 preuves partielles ; regrouper à la répétition du scénario réel. Ne pas relancer de tests simplement parce qu'une mesure secondaire manque. Les TP Kubernetes, GitOps, stockage et observabilité des blocs suivants ne sont pas validés. Les tests lourds nécessaires au dimensionnement avant 30/11 restent prioritaires.
+
+## Prochaine unité
+J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire une séquence complète synchronisée aux visuels avec tour de table de quatre stagiaires et contrôle d'accès. Ensuite J1-AM-02 — architecture CloudShop, théorie sans terminal au départ. Ne pas exiger que le formateur lance de nouvelles commandes pour commencer ces deux unités. Ce dossier n'est ni le script complet ni le PPTX final, et les durées ne sont pas mesurées.
