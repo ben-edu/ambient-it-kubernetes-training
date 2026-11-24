@@ -11,6 +11,9 @@ Nous ne faisons **pas** d'abord une série d'études du formateur puis un cours 
 
 Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d'infrastructure. L'audit/nettoyage de la VM actuelle s'effectue **avant la classe**, sans se compter comme un TP de stagiaire. **Le TP du cours commence avec Docker disponible** conformément aux prérequis officiels.
 
+## Application de la conception simultanée — rappel 24/11/2026
+[OBSERVED] Le formateur signale que les longues commandes d'essai sont copiées sans compréhension suffisante et demande lesquelles enseigner. Appliquer la décision du 23/11 ci-dessus : avant chaque manipulation expliquer brièvement en persan pourquoi, l'effet et les options utiles ; distinguer commande essentielle CLASS/TP, commandes de validation et PREP hors cours. Fournir les commandes complètes dans les fiches TP, ne pas exiger leur mémorisation ; distinguer ce que le formateur montre, dit, et ce que les stagiaires exécutent. Exploiter les résultats réels dans une trame française progressive. [PROPOSAL] Formaliser storyboard et fiches initiales par demi-journée validée, à confirmer ; ne pas produire les supports finaux avant preuves et contrôle qualité.
+
 ## Séparation obligatoire : préparation technique ≠ cours donné aux élèves
 - **PREP — hors 21 h, sur notre VM de lab** : désinstaller un ancien K3s, installer Docker Engine, ajouter dépôts APT/GPG, installer k3d, vérifier ressources, préparer des images et un environnement de secours. Ces commandes d'administration ne figurent **PAS** dans le script prononcé devant les stagiaires, ni comme première manipulation du programme.
 - **CLASS — 09:00 le 7 décembre** : saluer, annoncer les objectifs du matin, tour de table court, exemple concret monolithe/microservices, **deux schémas simples tracés ensemble dès 09:15**, puis une question orale, 12-factor, puis seulement Docker et plus tard création du cluster.
