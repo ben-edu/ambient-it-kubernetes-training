@@ -187,7 +187,39 @@ done
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' "$BASE_URL/api/orders?probe=1"
 docker logs --tail 10 cloudshop-monolith-routefix
 ```
-Attendu : 200 HTML pour les deux premières routes, 200 JSON pour health et products, 404 pour inconnue, commande HTTP 200 avec total_cents=5000 et instance du candidat. Conserver ancien monolithe actif ; aucune modification de VPN, tunnel, pare-feu ou tag existant. Retour arrière si nécessaire : `docker stop cloudshop-monolith-routefix` (arrêt du candidat uniquement, ne pas exécuter avant preuve). Attendre sorties avant remplacement. Aucun résultat CS-01d observé à la rédaction.
+Attendu : 200 HTML pour les deux premières routes, 200 JSON pour health et products, 404 pour inconnue, commande HTTP 200 avec total_cents=5000 et instance du candidat. Conserver ancien monolithe actif ; aucune modification de VPN, tunnel, pare-feu ou tag existant. Retour arrière si nécessaire : `docker stop cloudshop-monolith-routefix` (arrêt du candidat uniquement, ne pas exécuter avant preuve). [OBSERVED 24/11] CS-01d EXECUTED_PASS 6/6, voir journal ; durée run non fournie.
+
+### CS-01e — promotion locale contrôlée (PREP hors classe)
+Vérifier les deux conteneurs et tags :
+```bash
+docker ps -a --filter name=cloudshop-monolith
+docker image ls --filter reference='cloudshop-monolith:*'
+```
+Si état conforme aux observations (ancien 508fba4b6736, candidat 057b433f9b8f) et sauvegardes absentes, promotion avec interruption courte prévue :
+```bash
+(
+  set -e
+  test "$(docker inspect --format '{{.Id}}' cloudshop-monolith)" = '508fba4b67365552f85e256094867cd6053b7ca594da28e92639240cf3025859'
+  test "$(docker image inspect --format '{{.Id}}' cloudshop-monolith:1.0-routefix)" = 'sha256:7d02baff8247b8712e083210a929cdf4d19acfdf4cf130caea61b48fefbb18a3'
+  if docker container inspect cloudshop-monolith-before-routefix >/dev/null 2>&1 || docker image inspect cloudshop-monolith:1.0-before-routefix >/dev/null 2>&1; then
+    echo 'Backup name already exists; stop'
+    exit 1
+  fi
+  docker tag cloudshop-monolith:1.0 cloudshop-monolith:1.0-before-routefix
+  docker stop cloudshop-monolith
+  docker rename cloudshop-monolith cloudshop-monolith-before-routefix
+  docker tag cloudshop-monolith:1.0-routefix cloudshop-monolith:1.0
+  time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
+)
+```
+Si succès, vérifier :
+```bash
+docker ps -a --filter name=cloudshop-monolith
+docker inspect --format 'ID={{.Id}} Image={{.Image}} Status={{.State.Status}}' cloudshop-monolith
+curl -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code} | %{content_type}\n' 'http://127.0.0.1:18080/?utm_source=chatgpt.com'
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' 'http://127.0.0.1:18080/api/orders'
+```
+Attendu : nouvelle instance sur 18080, image 7d02baff8247, HTML 200 avec query, commande 5000 centimes 200. Refaire navigateur avec tunnel existant. Aucun push, aucun rm, candidat 18082 conservé jusqu'à confirmation. Si erreur, arrêter et transmettre sorties ; rollback après vérification état : arrêter/renommer nouveau conteneur si créé, restaurer nom ancien conteneur, retagger 1.0-before-routefix en 1.0, docker start ancien. Pas de rollback automatique ni suppression globale. CS-02 stop/start reste distinct. Aucun résultat CS-01e observé à la rédaction.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
