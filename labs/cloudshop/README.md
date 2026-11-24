@@ -1,7 +1,7 @@
 # CloudShop — prototype J1-AM
 
 [DECISION 24/11/2026] Spécification v0.1 approuvée par le formateur. [Référence](../../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
-[PROPOSAL] Prototype PREPARED, premier build monolithe observé, aucun run. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique python:3.12-slim-bookworm ; [OBSERVED 24/11] pull ENV-01 réussi, amd64. [DECISION] Base verrouillée pour le prototype : `python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. Utiliser ce digest complet pour tous les builds ; relever architecture et IDs des images. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
+[PROPOSAL] Prototype PREPARED, premier build et run monolithe observés, API nominale validée ; UI/registre et autres tests à faire. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique python:3.12-slim-bookworm ; [OBSERVED 24/11] pull ENV-01 réussi, amd64. [DECISION] Base verrouillée pour le prototype : `python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. Utiliser ce digest complet pour tous les builds ; relever architecture et IDs des images. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
 
 ## Protocole ENV-01 — une micro-action à la fois
 Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun cluster ; sudo réservé au diagnostic ciblé des ports si nécessaire. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
@@ -114,7 +114,20 @@ curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/h
 curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
 curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
 ```
-Attendre résultats avant CS-02 ; test navigateur et distribution registre restent distincts. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
+[OBSERVED] CS-01a validé API nominale, voir journal.
+
+[CS-01b] Sur ENV-01 (lecture seule hors requêtes HTTP) :
+```bash
+docker ps --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' cloudshop-monolith
+curl --fail --max-time 5 -sS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:18080/
+```
+Depuis le poste client, utiliser la connexion SSH autorisée habituelle :
+```bash
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 ben@<hote-SSH-ENV01>
+```
+Remplacer le nom d'hôte et garder les options SSH habituelles si nécessaire. Garder le tunnel ouvert, navigateur http://127.0.0.1:28080, Clavier quantité 2, Commander ; attendre preuve UI expurgée. Fermer le tunnel avec Ctrl+C après essai. Aucun port public. Stats instantanées, pas pic. Attendre résultats avant CS-02 ; distribution registre reste distincte. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
 ```bash
 time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
 curl --fail --max-time 5 http://127.0.0.1:18080/health

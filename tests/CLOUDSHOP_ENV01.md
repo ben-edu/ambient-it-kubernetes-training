@@ -5,7 +5,7 @@
 | ID | Statut | Preuve |
 |---|---|---|
 | PREP-00 | EXECUTED_PASS | 24/11 : collision 18080 corrigée, deux ports libres après contrôle ; historique ci-dessous |
-| CS-01 | PREPARED | Aucune |
+| CS-01 | PREPARED | CS-01a HTTP local réussi ; navigateur et distribution image à vérifier |
 | CS-02 | PREPARED | Aucune |
 | CS-03 | PREPARED | Aucune |
 | CS-04 | PREPARED | Aucune |
@@ -72,3 +72,14 @@ curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/a
 curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
 ```
 Attendu : conteneur Up, /health 200, 3 produits, commande P01 x 2 total_cents=5000 et HTTP 200. Écriture : conteneur local, port loopback uniquement ; retour arrière docker stop cloudshop-monolith (suppression seulement après accord). En cas d'erreur de démarrage, fournir logs et ps, ne pas supprimer ni relancer à l'aveugle. CS-01 reste PREPARED jusqu'aux preuves complètes.
+
+## CS-01a — premier run local et API (24/11/2026)
+[OBSERVED] ENV-01 : précontrôle docker ps -a vide et ss sans listener sur 18080. `time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0` retourne ID 508fba4b67365552f85e256094867cd6053b7ca594da28e92639240cf3025859, real 1.177 s, user/sys 0.012 s chacun (durée de commande, pas temps exact de disponibilité). Image précédemment inspectée 60d4bfb40756. Trois curls : GET /health HTTP 200 {status:ok,component:monolithe} ; GET /api/products HTTP 200 P01 Clavier 2500, P02 Souris 1500, P03 Casque 4000 centimes ; POST /api/orders P01 quantité 2 HTTP 200, total_cents=5000, order_version=1.0, order_instance=508fba4b6736, message « Commande simulée acceptée ». CS-01a EXECUTED_PASS pour exécution et API nominales ; CS-01 global PREPARED (UI et distribution à valider). Aucun ps/logs après run, aucune mesure RAM/CPU ni capture navigateur fournis. Conteneur laissé en fonctionnement selon dernières réponses ; aucune persistance revendiquée.
+[PROPOSAL] CS-01b : relever ps/logs, stats instantanées (pas pic) et GET / sur VM :
+```bash
+docker ps --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' cloudshop-monolith
+curl --fail --max-time 5 -sS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:18080/
+```
+Puis depuis le poste client, tunnel SSH via chemin d'accès déjà autorisé : `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 ben@<hote-SSH-ENV01>` (remplacer hôte, conserver options/port/jump habituels), laisser ouvert, navigateur http://127.0.0.1:28080 ; choisir Clavier, quantité 2, Commander. Capture expurgée du résultat, sans données privées. Port 28080 local choisi pour éviter collision avec 18080 sur poste client ; aucun changement firewall ni publication externe. Ctrl+C ferme le tunnel. CS-10 partiel seulement (accès monolithe), aucun test de stop/start avant preuve. Si accès SSH direct indisponible, préciser chemin autorisé sans secret ; pas d'ouverture publique.
