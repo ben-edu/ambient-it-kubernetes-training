@@ -262,6 +262,32 @@ docker image inspect cloudshop-catalogue:1.0 cloudshop-commandes:1.0 --format 'T
 ```
 Ne pas écraser de tag existant ; si collision transmettre état. Conserver monolithe et sauvegardes. Attendre sorties de build avant réseau et run. Version 1.1 réservée à CS-05. Le digest Python est déjà fixé par défaut dans les Dockerfiles ; pas de variable BASE_IMAGE requise pour ces commandes.
 
+### CS-03b — réseau bridge et lancement des services
+[OBSERVED] Les deux images 1.0 existent, voir journal. Précontrôle :
+```bash
+docker ps -a --filter name=cloudshop
+docker network ls --filter name=cloudshop-lab
+ss -lntH 'sport = :18081'
+```
+Seulement si noms cloudshop-commandes/cloudshop-catalogue absents, réseau cloudshop-lab absent, port 18081 libre :
+```bash
+docker network create --driver bridge --label training.cloudshop=true cloudshop-lab &&
+time docker run -d --name cloudshop-commandes --network cloudshop-lab --network-alias commandes --label training.cloudshop=true cloudshop-commandes:1.0 &&
+time docker run -d --name cloudshop-catalogue --network cloudshop-lab --label training.cloudshop=true -p 127.0.0.1:18081:8080 cloudshop-catalogue:1.0
+```
+Si erreur, ne pas répéter aveuglément les créations ; transmettre état. Si succès :
+```bash
+docker ps --filter name=cloudshop
+docker network inspect cloudshop-lab --format 'Driver={{.Driver}} Containers={{range .Containers}}{{.Name}} {{end}}'
+docker exec cloudshop-catalogue python -c 'import socket; print(socket.gethostbyname("commandes"))'
+docker exec cloudshop-catalogue python -c 'from urllib.request import urlopen; print(urlopen("http://commandes:8080/health",timeout=5).read().decode())'
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+docker logs --tail 5 cloudshop-catalogue
+docker logs --tail 5 cloudshop-commandes
+```
+Attendu : deux conteneurs sur bridge, DNS commandes résolu, health interne OK, info Catalogue et POST HTTP 200, total_cents=5000, instance Commandes distincte de Catalogue ; logs des deux. Le bridge dédié n'est pas une interdiction de sortie Internet ; Commandes n'a pas de publication de port hôte. Aucun changement VPN/pare-feu. Garder monolithe pour comparaison. Attendre preuves avant CS-03c (régression fonctionnelle/UI).
+
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
 time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
