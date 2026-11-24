@@ -408,7 +408,7 @@ time docker start cloudshop-commandes
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
 docker ps --filter name=cloudshop
 ```
-Si démarrage réussi mais première requête échoue, attendre deux secondes et retester une fois ; si échec transmettre état/logs. Attendu POST 200, 5000 centimes, version 1.1, même instance 3112914b58ef ; vérifier navigateur à nouveau. Aucun rm ni changement réseau. CS-06 PREPARED.
+Si démarrage réussi mais première requête échoue, attendre deux secondes et retester une fois ; si échec transmettre état/logs. Attendu POST 200, 5000 centimes, version 1.1, même instance 3112914b58ef ; vérifier navigateur à nouveau. Aucun rm ni changement réseau. [OBSERVED 24/11] Mode dégradé conforme, POST 503 en 21.621 ms ; docker start réussi en 0.673 s. Reprise métier et IDs à confirmer par les commandes de vérification ci-dessus ; ne pas répéter l'arrêt. CS-06 reste ouvert.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
