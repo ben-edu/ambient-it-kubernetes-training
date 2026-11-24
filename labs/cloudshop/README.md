@@ -380,7 +380,35 @@ docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.St
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
 ```
-Attendu : même ID Catalogue, image et configuration Formation Kubernetes ; nouveau conteneur Commandes et image c1fdccc8708d, réponse HTTP 200, total_cents 5000, order_version 1.1, message « Commande simulée acceptée — Merci pour votre commande ». Actualiser navigateur 28081 et commander Clavier x2. Si erreur, inspecter état/logs avant retour arrière : si nouveau conteneur créé, l'arrêter et le renommer sous un nom libre ; renommer ancien conteneur cloudshop-commandes-before-upgrade en cloudshop-commandes et le démarrer, vérifier alias et HTTP. Ne pas supprimer les sauvegardes. CS-05b non exécuté à la rédaction.
+Attendu : même ID Catalogue, image et configuration Formation Kubernetes ; nouveau conteneur Commandes et image c1fdccc8708d, réponse HTTP 200, total_cents 5000, order_version 1.1, message « Commande simulée acceptée — Merci pour votre commande ». Actualiser navigateur 28081 et commander Clavier x2. Si erreur, inspecter état/logs avant retour arrière : si nouveau conteneur créé, l'arrêter et le renommer sous un nom libre ; renommer ancien conteneur cloudshop-commandes-before-upgrade en cloudshop-commandes et le démarrer, vérifier alias et HTTP. Ne pas supprimer les sauvegardes. [OBSERVED 24/11] CS-05b validé technique et UI, voir journal.
+
+### CS-06 — panne isolée puis reprise
+[PREP] Contrôler les IDs actifs :
+```bash
+docker ps --filter name=cloudshop
+docker inspect --format '{{.Name}} ID={{.Id}} State={{.State.Status}}' cloudshop-catalogue cloudshop-commandes
+```
+Si Catalogue d0d399b4fa44 et Commandes 3112914b58ef actifs, [CLASS/TP] arrêter seulement Commandes :
+```bash
+time docker stop cloudshop-commandes
+```
+Actualiser 28081, observer produits, commander Clavier x2 et noter erreur ; 28080 reste disponible. [Validation PREP] :
+```bash
+for path in / /api/products /health; do
+  echo "$path"
+  curl -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code} | %{time_total}s\n' "http://127.0.0.1:18081$path"
+done
+curl -sS --max-time 10 -w '\nHTTP %{http_code} | %{time_total}s\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+docker inspect --format '{{.Name}} ID={{.Id}} State={{.State.Status}} ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}' cloudshop-catalogue cloudshop-commandes
+docker logs --tail 8 cloudshop-catalogue
+```
+Attendu : trois GET 200, POST 503 avec « Service Commandes indisponible », Catalogue running, Commandes exited. Mesurer temps total curl, pas extrapoler timeout socket. Garder la panne le temps de la preuve seulement ; même si résultat inattendu, rétablir Commandes après collecte :
+```bash
+time docker start cloudshop-commandes
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+docker ps --filter name=cloudshop
+```
+Si démarrage réussi mais première requête échoue, attendre deux secondes et retester une fois ; si échec transmettre état/logs. Attendu POST 200, 5000 centimes, version 1.1, même instance 3112914b58ef ; vérifier navigateur à nouveau. Aucun rm ni changement réseau. CS-06 PREPARED.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
