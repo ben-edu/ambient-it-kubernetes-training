@@ -37,3 +37,6 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## J1-AM-05
 [DRAFT] [Microservices](microservices/STORYBOARD.md) 60 min, S22–S28, ressources séparées. 165/210 min conçues, non répétées. Suite J1-AM-06.
+
+## J1-AM-06
+[DRAFT] [Registres](registries/STORYBOARD.md), 45 min, S29–S34. 210/210 minutes conçues en brouillon, ni répétition ni exports finaux. Mesures lourdes et distribution restent ouvertes.

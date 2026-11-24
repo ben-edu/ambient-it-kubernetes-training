@@ -128,3 +128,6 @@ Règles de révision :
 
 ## J1-AM-05 — conception active
 [DRAFT] [Storyboard](day-01/microservices/STORYBOARD.md), [script](day-01/microservices/SCRIPT_FR.md), [guide](day-01/microservices/GUIDE_FA.md), [TP](day-01/microservices/TP_FR.md), [corrigé](day-01/microservices/CORRECTION_FR.md), [PREP](day-01/microservices/PREP_LAB.md). 6 théorie/54 pratique, S22–S28. Pas de nouvelle preuve ni de temps mesuré. Suite registres.
+
+## J1-AM-06 — conception active
+[DRAFT] [Storyboard](day-01/registries/STORYBOARD.md), [script](day-01/registries/SCRIPT_FR.md), [guide](day-01/registries/GUIDE_FA.md), [TP](day-01/registries/TP_FR.md), [corrigé](day-01/registries/CORRECTION_FR.md), [PREP](day-01/registries/PREP_LAB.md). S29–S34, 4 théorie/41 pratique, CS-07 réutilisé. Pas de test nouveau. J1-AM brouillon complet ; priorité essais Kubernetes et dimensionnement, répétition ciblée et modèle officiel ouverts.
