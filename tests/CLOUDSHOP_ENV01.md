@@ -55,3 +55,20 @@ Pour chaque micro-action : date, machine confirmée, révision Git, versions, co
 
 ## PREP-01f — synchronisation du correctif (24/11/2026)
 [OBSERVED] ENV-01 : `git pull --ff-only` via clé dédiée, fast-forward 5597a3c..1d50e72, 7 fichiers modifiés, HEAD `1d50e727042d163f565ae48fb4b638d0ddfdc0ab`, `git status --short` vide, première ligne des trois Dockerfiles = `ARG BASE_IMAGE=python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. PREP-01f EXECUTED_PASS ; durée non mesurée, aucun rebuild/run observé. [PROPOSAL] PREP-01g : depuis labs/cloudshop, `docker tag cloudshop-monolith:1.0 cloudshop-monolith:pre-fix` (tag local de sauvegarde), `time docker build -f Dockerfile.monolith -t cloudshop-monolith:1.0 .`, puis `docker image inspect cloudshop-monolith:1.0 --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'` et `docker image ls --filter reference='cloudshop-monolith:*'`. Attendu : succès sans InvalidDefaultArgInFrom, utilisateur non-root conservé. Aucun push. Retour arrière : retagger pre-fix en 1.0 si nécessaire, après contrôle. Attendre sorties avant run ; aucun CS complet validé.
+
+## PREP-01g — image reconstruite, preuve partielle (24/11/2026)
+[OBSERVED] Sorties inspect et image ls : cloudshop-monolith:1.0 ID sha256:60d4bfb40756c98ace4f34d19be9585e5229f98159d79560b7e943722d5671fd, amd64, Size=185328518 octets, User=10001:10001 ; pre-fix ID c53d1e75f285 (image initiale conservée). Les deux affichent 185 MB disk usage et 45.3 MB content size ; ne pas additionner les couches partagées. Le changement d'ID et la sauvegarde sont constatés. Sortie du build et temps non fournis : disparition de l'avertissement non confirmée, PREP-01g REVALIDATION_REQUIRED pour ces critères lors d'un replay ; pas de rebuild immédiat nécessaire. Aucun run encore observé.
+[PROPOSAL] CS-01a : première exécution locale et tests HTTP, sans prétendre valider le pull de l'image applicative depuis un registre ni le navigateur. Précontrôle nom/port ; si libres :
+```bash
+docker ps -a --filter name=cloudshop-monolith
+ss -lntH 'sport = :18080'
+# Seulement si aucun conteneur homonyme et port libre :
+time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
+sleep 2
+docker ps -a --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
+```
+Attendu : conteneur Up, /health 200, 3 produits, commande P01 x 2 total_cents=5000 et HTTP 200. Écriture : conteneur local, port loopback uniquement ; retour arrière docker stop cloudshop-monolith (suppression seulement après accord). En cas d'erreur de démarrage, fournir logs et ps, ne pas supprimer ni relancer à l'aveugle. CS-01 reste PREPARED jusqu'aux preuves complètes.

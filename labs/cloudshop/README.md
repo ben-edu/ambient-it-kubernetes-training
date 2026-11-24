@@ -98,9 +98,23 @@ time docker build -f Dockerfile.monolith -t cloudshop-monolith:1.0 .
 docker image inspect cloudshop-monolith:1.0 --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'
 docker image ls --filter reference='cloudshop-monolith:*'
 ```
-Vérifier que le tag de sauvegarde est neuf ou pointe déjà vers l'image initiale ; arrêter si tag inattendu ou si la sauvegarde échoue. Retour arrière par retag de pre-fix après contrôle si nécessaire. Attendu : succès sans avertissement InvalidDefaultArgInFrom, utilisateur non-root. Attendre sorties avant run. Aucun rebuild encore exécuté.
+Vérifier que le tag de sauvegarde est neuf ou pointe déjà vers l'image initiale ; arrêter si tag inattendu ou si la sauvegarde échoue. Retour arrière par retag de pre-fix après contrôle si nécessaire. Attendu : succès sans avertissement InvalidDefaultArgInFrom, utilisateur non-root. [OBSERVED] Nouvelle image et sauvegarde confirmées ; sortie build/temps absents, absence avertissement à revalider au replay. Autoriser run de test.
 
 ### CLASS/TP — répétition formateur (CS-01/02)
+[CS-01a] Premier run local, précontrôle nom/port puis health/produits/commande :
+```bash
+docker ps -a --filter name=cloudshop-monolith
+ss -lntH 'sport = :18080'
+# Seulement si aucun conteneur homonyme et port libre :
+time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
+sleep 2
+docker ps -a --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
+curl --fail --max-time 5 -sS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
+```
+Attendre résultats avant CS-02 ; test navigateur et distribution registre restent distincts. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
 ```bash
 time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
 curl --fail --max-time 5 http://127.0.0.1:18080/health
