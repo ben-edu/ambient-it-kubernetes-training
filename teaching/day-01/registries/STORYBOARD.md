@@ -9,4 +9,4 @@
 | S33 | 12:17–12:27 | Défi autonome : Catalogue et Commandes, retrouver état/versions et commande ; TP D |
 | S34 | 12:27–12:30 | Correction active : de la gestion manuelle à l'orchestration, question de transfert |
 [Script FR](SCRIPT_FR.md), [guide FA](GUIDE_FA.md), [TP](TP_FR.md), [corrigé](CORRECTION_FR.md), [PREP](PREP_LAB.md). SVG et aperçu à joindre. Les mesures historiques ne sont pas des résultats stagiaires ; aucune promesse de pull froid ni distribution k3d. Pas de création TLS/registry pendant le cours.
-[DRAFT] Six SVG originaux et [aperçu HTML autonome](../../assets/j1-am-06/preview.html). Rendu final et modèle officiel à contrôler. S34 illustre un besoin, pas une architecture Kubernetes exacte.
+[DRAFT] Six SVG originaux et [aperçu HTML autonome](../../assets/j1-am-06/preview.html). Premier rendu PDF inspecté en planche, six SVG et HTML identiques par SHA Git. Rendu final et modèle officiel à contrôler. S34 illustre un besoin, pas une architecture Kubernetes exacte.

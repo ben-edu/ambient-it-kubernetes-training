@@ -40,3 +40,5 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## J1-AM-06
 [DRAFT] [Registres](registries/STORYBOARD.md), 45 min, S29–S34. 210/210 minutes conçues en brouillon, ni répétition ni exports finaux. Mesures lourdes et distribution restent ouvertes.
+
+[OBSERVED documentaire] Aperçu cumulatif local de 34 slides assemblé, 34 pages 16:9 et signets vérifiés. S29–S34 planche inspectée. Aucun PPTX final, ni approbation visuelle finale, ni répétition. Les sources éditables restent dans teaching/assets et les scripts/TP dans teaching/day-01.

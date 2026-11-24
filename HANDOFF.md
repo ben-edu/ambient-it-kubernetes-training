@@ -138,3 +138,5 @@
 - [Lab alternatives](docs/architecture/LAB_OPTIONS.md)
 - [Test plan](tests/TEST_STRATEGY.md)
 - [Project instructions](handoff/PROJECT_PROMPT.md)
+
+[OBSERVED documentaire 24/11] S29–S34 générées et rendues PDF, planche inspectée, hashes Git des six SVG et HTML identiques aux sources du rendu. Aperçu PDF cumulé local (34 pages, 16:9, signets des six séquences) assemblé à partir des cinq PDF précédents et nouveau, pas un export final ni validation exhaustive de tous les rendus antérieurs. Sources canoniques Git. J1-AM brouillon complet, pas de gate final. Priorité suivante inchangée : dimensionnement et essais Kubernetes ciblés.
