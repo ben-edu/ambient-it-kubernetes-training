@@ -52,3 +52,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 24/11] K3D-02a-check ctr indisponible sur 3 nodes. Mesures post-import 1.6Gi used/6.1Gi available, disque 5.4G used/87G libre. NEXT contrôle API Node.status.images ; pas de réimport ni PASS indépendant.
 
 [OBSERVED 24/11] K3D-02a import et présence via Node.status.images sur trois nodes PASS ; K3D-02b manifeste initial PREPARED, déploiement non exécuté. Aucun dimensionnement final.
+
+[OBSERVED 24/11] K3D-02b PASS déploiement initial et placement sur deux nodes logiques ; K3D-02c Service catalogue et test métier PREPARED. P3/P6 non clôturées.

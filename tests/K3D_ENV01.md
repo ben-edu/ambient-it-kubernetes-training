@@ -224,3 +224,51 @@ YAML
 )
 ```
 Attendu : deux Deployments 1/1, deux Pods Running/Ready, EndpointSlice commandes avec endpoint prêt. En cas d'échec, envoyer erreur et sortie obtenue ; ne pas rejouer le bloc complet, ne pas supprimer le namespace. Rollback éventuel : retirer uniquement les objets de ce manifeste après vérification et accord, conserver cluster et Docker existants. Temps apply et rollout distincts, pas de mesure métier. Ensuite tester DNS/HTTP interne et exposition Catalogue contrôlée, puis scale et placement réel. Aucun PASS nouveau avant sorties.
+
+## K3D-02b — déploiement initial observé (24/11/2026)
+[OBSERVED] Namespace cloudshop, deployments commandes/catalogue et service commandes créés. Apply real 0.233s ; attentes rollout commandes 5.530s et catalogue 0.067s (déjà prêt lors de la seconde attente, pas durée complète de démarrage). Deux deployments 1/1 Ready/Available, pods Running 1/1, zéro restart. Catalogue catalogue-567c68546d-s6njg sur agent-0, IP pod 10.42.1.5 ; Commandes commandes-f6f9f8774-gpr6b sur agent-1, IP pod 10.42.3.5. Service commandes ClusterIP 10.43.125.173:8080, selector app=commandes, EndpointSlice commandes-5z54k avec endpoint 10.42.3.5:8080. Adresses éphémères de lab, pas de config fixe. K3D-02b EXECUTED_PASS (déploiement et placement observé sur deux nœuds logiques distincts), pas encore de preuve DNS ou métier ni HA. Pas de Service catalogue à cette étape.
+
+## K3D-02c — Services et trafic interne (NEXT)
+[PREPARED] Créer uniquement Service ClusterIP catalogue par kubectl expose, équivalent fonctionnel au [manifeste](../labs/day-01/kubernetes/cloudshop-catalogue-service.yaml), puis tester depuis le pod Catalogue via Python stdlib déjà disponible : DNS commandes, health Commandes sur autre node, catalogue produits, POST métier via Service catalogue, logs des deux services. Python est un outil de validation PREP, pas un exercice de programmation. Aucun port publié, aucune installation. Le test n'est pas une preuve de l'accès navigateur ni de load balancing entre replicas. 
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  kubectl -n cloudshop expose deployment catalogue \
+    --type=ClusterIP --port=8080 --target-port=8080
+
+  kubectl -n cloudshop get svc,endpointslices
+
+  kubectl -n cloudshop exec -i deployment/catalogue -- python - <<'PY'
+import socket
+import urllib.request
+import json
+
+print("DNS commandes:", socket.gethostbyname("commandes"))
+for url in (
+    "http://commandes:8080/health",
+    "http://catalogue:8080/api/products"
+):
+    with urllib.request.urlopen(url, timeout=5) as r:
+        print(url, "HTTP", r.status, r.read().decode())
+
+request = urllib.request.Request(
+    "http://catalogue:8080/api/orders",
+    data=b'{"product_id":"P01","quantity":2}',
+    headers={"Content-Type":"application/json"},
+    method="POST"
+)
+with urllib.request.urlopen(request, timeout=5) as r:
+    result = json.load(r)
+    print("ORDER HTTP", r.status, json.dumps(result, ensure_ascii=False))
+    assert r.status == 200 and result["total_cents"] == 5000
+    assert result["order_version"] == "1.0"
+PY
+
+  kubectl -n cloudshop logs deployment/catalogue --tail=5
+  kubectl -n cloudshop logs deployment/commandes --tail=5
+)
+```
+Attendu : deux Services et endpoints, DNS commandes résout ClusterIP, HTTP 200 health/produits/commande, 3 produits, total_cents=5000, version 1.0, instance Commandes correspondant au pod courant, logs POST sur les deux. Si erreur, ne pas rejouer expose (service possiblement créé) ; transmettre sortie, diagnostiquer l'étape précise. Suite : port-forward catalogue loopback 18083 et accès client, scale et récupération pod. Aucune suppression ni mesure de pic à cette étape.
