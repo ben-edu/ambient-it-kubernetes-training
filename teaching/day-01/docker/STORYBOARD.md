@@ -9,3 +9,5 @@
 | S20 | 10:23–10:35 | Diagnostic : ps, logs, exec, inspect ; objets observés | TP D |
 | S21 | 10:35–10:45 | Cycle running → exited → running, même ID ; requête indisponible puis reprise | TP E, correction et transition |
 [Script](SCRIPT_FR.md), [guide FA](GUIDE_FA.md), [TP apprenant](TP_FR.md), [corrigé distinct](CORRECTION_FR.md), [préparation lab](PREP_LAB.md), [aperçu](../../assets/j1-am-04/preview.html). Temps non mesurés. Le public pull Python est réellement observé sur ENV-01 ; la distribution CloudShop vers VM neuve reste ouverte, la voie de secours est une image préchargée/chargée et ne constitue pas un pull. CS-02 preuves complémentaires ouvertes : ne pas afficher la panne monolithe comme observée. Ne pas arrêter ENV-01 actif pour la rédaction. 
+
+[DRAFT] Six SVG originaux et aperçu autonome générés ; PDF de revue rendu et planche inspectée, espacement S19 corrigé. Aucun PPTX final, modèle officiel et revue formateur ouverts.
