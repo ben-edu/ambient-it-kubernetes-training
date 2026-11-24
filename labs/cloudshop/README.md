@@ -88,7 +88,17 @@ git rev-parse HEAD
 git status --short
 head -n 1 labs/cloudshop/Dockerfile.{monolith,catalogue,commandes}
 ```
-Attendre validation. Rebuild ultérieur : conserver le tag de l'image initiale sous un tag de sauvegarde local, puis reconstruire monolithe:1.0 sans --build-arg (aucune publication), relever durée/ID et absence d'avertissement avant run. Aucun rebuild encore exécuté. Voir journal.
+[OBSERVED] PREP-01f validé, checkout 1d50e727042d163f565ae48fb4b638d0ddfdc0ab, voir journal.
+
+[PREP-01g] Rebuild de contrôle (aucune publication) :
+```bash
+cd ~/ambient-it-kubernetes-training/labs/cloudshop
+docker tag cloudshop-monolith:1.0 cloudshop-monolith:pre-fix
+time docker build -f Dockerfile.monolith -t cloudshop-monolith:1.0 .
+docker image inspect cloudshop-monolith:1.0 --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'
+docker image ls --filter reference='cloudshop-monolith:*'
+```
+Vérifier que le tag de sauvegarde est neuf ou pointe déjà vers l'image initiale ; arrêter si tag inattendu ou si la sauvegarde échoue. Retour arrière par retag de pre-fix après contrôle si nécessaire. Attendu : succès sans avertissement InvalidDefaultArgInFrom, utilisateur non-root. Attendre sorties avant run. Aucun rebuild encore exécuté.
 
 ### CLASS/TP — répétition formateur (CS-01/02)
 ```bash
