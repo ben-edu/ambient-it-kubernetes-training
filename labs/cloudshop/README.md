@@ -512,6 +512,42 @@ curl --cacert "$HOME/.cloudshop-registry/ca.crt" --max-time 10 -sS --user clouds
 ```
 Attendu : conteneur Up, port loopback 15000, TLS validé, 401 sans identifiant, 200 avec authentification interactive. Le dernier curl demande le mot de passe ; ne pas le communiquer. En cas de problème transmettre les erreurs et état, sans clés ni hashes. Pas de -k. La CA installée est limitée au registre ; pas de modification de confiance système globale. Ensuite CS-07d docker login/tag/push/pull avec contrôle digest ; pas encore exécuté. Registre non joignable directement par les nodes k3d via leur loopback.
 
+### CS-07d — publication et récupération du monolithe
+[OBSERVED] CS-07c TLS et refus/autorisation 401/200 confirmés. [PREP] Vérifier état et absence de collisions :
+```bash
+docker ps --filter name=cloudshop-registry
+docker image ls --filter reference='cloudshop-monolith:1.0'
+docker image ls --filter reference='127.0.0.1:15000/*'
+test ! -e "$HOME/.cloudshop-registry/docker-client" && echo CLIENT_CONFIG_FREE
+```
+Si registre actif, source monolithe présente, aucun tag cible et CLIENT_CONFIG_FREE, exécuter :
+```bash
+(
+  set -e
+  umask 077
+  export DOCKER_CONFIG="$HOME/.cloudshop-registry/docker-client"
+  mkdir "$DOCKER_CONFIG"
+  REGISTRY=127.0.0.1:15000
+  SOURCE=cloudshop-monolith:1.0
+  TARGET="$REGISTRY/$SOURCE"
+  test "$(docker image inspect --format '{{.Id}}' "$SOURCE" | cut -c1-19)" = sha256:7d02baff8247
+  if docker image inspect "$TARGET" >/dev/null 2>&1; then
+    echo 'Target tag already exists; stop'
+    exit 1
+  fi
+  docker login "$REGISTRY" --username cloudshop
+  trap 'docker logout "$REGISTRY" >/dev/null 2>&1 || true' EXIT
+  docker tag "$SOURCE" "$TARGET"
+  time docker push "$TARGET"
+  docker image rm "$TARGET"
+  time docker pull "$TARGET"
+  docker image inspect "$SOURCE" "$TARGET" --format 'Tags={{.RepoTags}} ID={{.Id}} Digests={{.RepoDigests}}'
+  docker logout "$REGISTRY"
+  trap - EXIT
+)
+```
+CLASS/TP : login, tag, push, pull, logout sont les commandes essentielles ; les contrôles, config CLI isolée, time, trap et retrait ciblé de tag servent au protocole de répétition. Saisir le mot de passe uniquement au prompt. Le retrait du tag qualifié ne supprime pas le tag source ni les couches utilisées. Attendu : push/pull réussis, même ID local, digest distant identique dans sorties push/pull ; logout. Pull avec cache ne démontre pas un téléchargement complet depuis un hôte neuf. En cas d'échec, transmettre l'erreur expurgée ; ne pas rejouer aveuglément le bloc (dossier/tag possiblement créés). Ne jamais afficher le fichier config.json. Aucun changement conteneurs ou production. Ensuite préparer les autres images et distribution k3d distincte.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
