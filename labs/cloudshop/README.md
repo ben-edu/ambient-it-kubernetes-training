@@ -576,6 +576,20 @@ CLASS/TP : login, tag, push, pull, logout sont les commandes essentielles ; les 
 ```
 Attendu : trois push avec digests, quatre références registry (monolithe, catalogue et deux versions commandes). Aucun retrait de tag nécessaire ; vérifier absence de collision avant de commencer, ne pas rejouer en cas d'échec. Logout et aucune valeur secrète dans les sorties. Les commandes répétitives sont PREP ; une publication complète a déjà été démontrée pour le TP. La distribution k3d n'est pas validée par cette opération.
 
+### CS-09a — mesure instantanée et inventaire avant reset (PREP)
+[OBSERVED] CS-07e publication des quatre images terminée, digests et durées dans journal. Avant toute mutation, relever :
+```bash
+nproc
+free -h
+df -h /
+docker system df
+docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}' cloudshop-monolith cloudshop-catalogue cloudshop-commandes cloudshop-registry cloudshop-monolith-routefix
+docker ps -a --filter label=training.cloudshop=true --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+docker network ls --filter label=training.cloudshop=true
+docker volume ls --filter label=training.cloudshop=true
+```
+Commandes en lecture seule. docker system df = agrégats de tout le moteur, docker stats = échantillon ponctuel ciblé, pas un pic. Candidat routefix et registre sont des surcoûts PREP séparés, pas le minimum applicatif. Inventaire inclut anciens conteneurs et volume registre ; garder toutes les ressources jusqu'à proposition de reset explicite. Les mesures de replay et du cluster/observabilité restent à faire ; aucune demande de dimensionnement VM fondée sur ces seuls chiffres.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
