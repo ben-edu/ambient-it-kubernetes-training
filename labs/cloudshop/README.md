@@ -632,6 +632,36 @@ docker network inspect cloudshop-lab --format 'ID={{.Id}} Endpoints={{len .Conta
 ```
 Si les sauvegardes référencent cloudshop-lab, ne pas supprimer ce réseau ni modifier les sauvegardes ; proposer réseau de replay distinct. Si aucune référence et label conforme, retrait/recréation ciblés dans le périmètre approuvé. Attendre sorties avant mutation. Aucun nouveau stop/rm. Le reset complet et le replay ne sont pas encore validés.
 
+### CS-08d — reconstruction depuis images préparées (PREP)
+[OBSERVED] CS-08c confirme références des deux sauvegardes au réseau cloudshop-lab. Préserver réseau original et sauvegardes ; utiliser un bridge neuf cloudshop-replay. Ce choix ne démontre pas la suppression du réseau original. Contrôles avant mutation et reconstruction sur ENV-01 :
+```bash
+(
+  set -e
+  for name in cloudshop-monolith cloudshop-catalogue cloudshop-commandes; do
+    if docker container inspect "$name" >/dev/null 2>&1; then
+      echo "Container exists: $name"
+      exit 1
+    fi
+  done
+  if docker network inspect cloudshop-replay >/dev/null 2>&1; then
+    echo "Replay network already exists"
+    exit 1
+  fi
+  test -z "$(ss -lntH 'sport = :18080 or sport = :18081')"
+  test "$(docker image inspect -f '{{slice .Id 7 19}}' cloudshop-monolith:1.0)" = 7d02baff8247
+  test "$(docker image inspect -f '{{slice .Id 7 19}}' cloudshop-catalogue:1.0)" = ae52b6767306
+  test "$(docker image inspect -f '{{slice .Id 7 19}}' cloudshop-commandes:1.0)" = 071ef0b65449
+
+  time docker network create --driver bridge --label training.cloudshop=true cloudshop-replay
+  time docker run -d --pull=never --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
+  time docker run -d --pull=never --name cloudshop-commandes --network cloudshop-replay --network-alias commandes --label training.cloudshop=true cloudshop-commandes:1.0
+  time docker run -d --pull=never --name cloudshop-catalogue --network cloudshop-replay --label training.cloudshop=true -p 127.0.0.1:18081:8080 cloudshop-catalogue:1.0
+  docker ps --filter label=training.cloudshop=true
+  docker network inspect cloudshop-replay --format '{{range .Containers}}{{println .Name .IPv4Address}}{{end}}'
+)
+``
+Attendu : registry et trois nouveaux conteneurs actifs, deux endpoints sur cloudshop-replay, aucun changement sur sauvegardes/ancien réseau. Repartir des versions 1.0, config Catalogue par défaut ; pas de candidat routefix ni rebuild. Les temps de commandes ne prouvent pas la disponibilité HTTP. Si erreur, ne pas rejouer aveuglément. Vérifier ensuite équivalence A/B, cas invalides, config, upgrade et panne/reprise, mesures ciblées. CS-08d non exécuté à la rédaction.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
