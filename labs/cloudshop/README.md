@@ -598,6 +598,9 @@ docker network inspect cloudshop-lab --format '{{range .Containers}}{{println .N
 ```
 Proposition à valider avant écriture : préserver registre/volume/fichiers TLS/CA, images et trois sauvegardes arrêtées ; reset ciblé des conteneurs applicatifs actifs et réseau selon membres constatés, puis replay chronométré. Si réseau encore requis par sauvegardes, conserver ou utiliser réseau de replay isolé après accord ; noter si reset réseau non démontré. Aucun rm/prune/arrêt à cette étape. Ne pas corriger l'application ni modifier tags déjà publiés sur simple hypothèse.
 
+### CS-08b — périmètre de reset proposé, en attente d'accord
+[OBSERVED 24/11] Trois sauvegardes Exit=137/OOM=false/StopSignal vide ; deux endpoints actifs cloudshop-lab (Commandes et Catalogue), pas de preuve de la cause exacte du signal. [PROPOSAL] Après accord explicite, contrôler IDs/labels, arrêter et supprimer uniquement cloudshop-monolith, cloudshop-catalogue, cloudshop-commandes, cloudshop-monolith-routefix ; conserver les trois sauvegardes arrêtées, registre, volume, CA/TLS et toutes les images/tags. Retirer/recréer uniquement cloudshop-lab si aucune référence restante ; si références de sauvegardes ou échec, ne pas forcer ni déconnecter les sauvegardes, proposer autre réseau de replay. Mesurer stop/reset/recréation, rejouer et compléter preuves. Aucun ordre de mutation avant accord, aucun prune ni suppression de volume. CS-08 global ouvert.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
