@@ -623,6 +623,15 @@ Proposition à valider avant écriture : préserver registre/volume/fichiers TLS
 ```
 Contrôles sur toutes les cibles avant mutation. Le stop est volontaire, rm sans -f/-v retire seulement les quatre conteneurs et leurs couches inscriptibles ; reconstruction possible depuis images préservées. Aucun stockage applicatif persistant prévu, mounts absents exigés. Attendu : registry actif et trois sauvegardes arrêtées, réseau avec 0 endpoint. Si état divergent/erreur, ne pas rejouer aveuglément. Réseau non modifié : vérifier références des sauvegardes avant suite. Aucun prune ni suppression de volume. CS-08 global ouvert, pas de preuve d'exécution à ce stade.
 
+### CS-08c — vérifier les références réseau avant replay (PREP)
+[OBSERVED] CS-08b suppression ciblée réussie, stop 13.790 s, rm 1.016 s, registry et trois sauvegardes préservés, zéro endpoint actif. Lecture seule :
+```bash
+docker inspect --format '{{.Name}} Mode={{.HostConfig.NetworkMode}} Networks={{range $name, $net := .NetworkSettings.Networks}}{{$name}}={{$net.NetworkID}} {{end}}' cloudshop-catalogue-before-config cloudshop-commandes-before-upgrade cloudshop-monolith-before-routefix
+
+docker network inspect cloudshop-lab --format 'ID={{.Id}} Endpoints={{len .Containers}} Label={{index .Labels "training.cloudshop"}}'
+```
+Si les sauvegardes référencent cloudshop-lab, ne pas supprimer ce réseau ni modifier les sauvegardes ; proposer réseau de replay distinct. Si aucune référence et label conforme, retrait/recréation ciblés dans le périmètre approuvé. Attendre sorties avant mutation. Aucun nouveau stop/rm. Le reset complet et le replay ne sont pas encore validés.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
