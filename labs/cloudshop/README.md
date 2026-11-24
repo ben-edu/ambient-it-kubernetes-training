@@ -685,6 +685,28 @@ Attendu : registry et trois nouveaux conteneurs actifs, deux endpoints sur cloud
 ```
 Attendu pour chaque port : GET 200, catalogue trois produits, message par défaut, POST nominal 200/5000/version 1.0 ; instance de réponse monolithe 8ad0126f92ef ou Commandes b6fb14828a02 selon architecture ; POST P99 404, quantité 0 et booléenne 400 ; DNS commandes 172.19.0.2, health interne ok. Comparer sorties, curl time_total n'est pas un benchmark ; stats ponctuelles pas un pic. Exécution non observée. Aucun arrêt ni suppression à cette étape.
 
+### CS-08f — replay configuration externe Catalogue (PREP)
+[OBSERVED] CS-08e 14/14 HTTP et DNS conformes, stats consignées. Le TP CLASS correspondant utilise docker stop/rename/run -e et inspect ; les contrôles, noms de sauvegarde et chronométrages relèvent de PREP. Rejouer avec réseau cloudshop-replay, sans modifier les sauvegardes précédentes ni l'image. Exécuter le bloc une seule fois, sans recopier le prompt :
+```bash
+(
+  set -e
+  test "$(docker inspect --type container -f '{{slice .Id 0 12}} {{index .Config.Labels "training.cloudshop"}} {{.State.Status}} {{len .Mounts}}' cloudshop-catalogue)" = '83cfd4437853 true running 0'
+  test "$(docker image inspect -f '{{.Id}}' cloudshop-catalogue:1.0)" = 'sha256:ae52b6767306d29aef90201619f0dc1cdae6d67a4edf624b27a2b757884fe54e'
+  if docker container inspect cloudshop-catalogue-replay-before-config >/dev/null 2>&1; then
+    echo 'Backup name already exists'
+    exit 1
+  fi
+  time docker stop cloudshop-catalogue
+  docker inspect -f 'Exit={{.State.ExitCode}} OOM={{.State.OOMKilled}}' cloudshop-catalogue
+  docker rename cloudshop-catalogue cloudshop-catalogue-replay-before-config
+  time docker run -d --pull=never --name cloudshop-catalogue --network cloudshop-replay --label training.cloudshop=true -p 127.0.0.1:18081:8080 -e SHOP_MESSAGE='Formation Kubernetes' cloudshop-catalogue:1.0
+  docker inspect -f '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-catalogue-replay-before-config cloudshop-commandes
+  curl -sS --max-time 5 -w '\nHTTP %{http_code} time=%{time_total}s\n' http://127.0.0.1:18081/info
+  curl -sS --max-time 5 -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' -w '\nHTTP %{http_code} time=%{time_total}s\n' http://127.0.0.1:18081/api/orders
+)
+```
+Attendu : même image Catalogue, nouvelle instance, message Formation Kubernetes, commandes 1.0 instance b6fb14828a02 inchangée, HTTP 200/5000. Mesurer stop/run (pas disponibilité métier), relever Exit/OOM. Si échec, transmettre état ; rollback par arrêt/renommage de la nouvelle instance pour libérer le nom, puis restauration du nom et redémarrage de la sauvegarde de replay, après contrôle. Aucun rm ni changement sur registry. Non exécuté à la rédaction.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
