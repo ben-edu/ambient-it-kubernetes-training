@@ -1,7 +1,7 @@
 # CloudShop — prototype J1-AM
 
 [DECISION 24/11/2026] Spécification v0.1 approuvée par le formateur. [Référence](../../docs/architecture/CLOUDSHOP_J1_AM_SPEC.md).
-[PROPOSAL] Prototype PREPARED, non exécuté. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique python:3.12-slim-bookworm ; [OBSERVED 24/11] pull ENV-01 réussi, amd64. [DECISION] Base verrouillée pour le prototype : `python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. Utiliser ce digest complet pour tous les builds ; relever architecture et IDs des images. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
+[PROPOSAL] Prototype PREPARED, premier build monolithe observé, aucun run. Python 3.12 slim Bookworm + bibliothèque standard, pas de pip. Trois Dockerfiles distincts, le Catalogue ne contient pas le calcul de Commandes en variante distribuée. Les étudiants n'écrivent pas le code Python. Base publique python:3.12-slim-bookworm ; [OBSERVED 24/11] pull ENV-01 réussi, amd64. [DECISION] Base verrouillée pour le prototype : `python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df`. Utiliser ce digest complet pour tous les builds ; relever architecture et IDs des images. Les versions applicatives locales ne sont pas publiées ni déclarées immuables avant validation. L'image Commandes 1.1 change le message via un argument de build inscrit dans un fichier, non via configuration d'exécution.
 
 ## Protocole ENV-01 — une micro-action à la fois
 Voir [journal](../../tests/CLOUDSHOP_ENV01.md). Ne pas exécuter l'ensemble en bloc. Après chaque étape, transmettre les sorties au formateur, vérifier et arrêter en cas d'écart. Aucune production, aucun cluster ; sudo réservé au diagnostic ciblé des ports si nécessaire. Sauvegarde lab déclarée précédemment ; vérifier environnement avant modification.
@@ -77,6 +77,18 @@ else
 fi
 ```
 Écriture : cache/images Docker uniquement. Ne pas écraser un tag existant sans vérification. Digest de base verrouillé ci-dessus et dans le journal ; conserver les IDs et mesures des images construites. Pull du monolithe en classe : registre lab autorisé à préparer ; une archive docker save/load contrôlée est un fallback distinct de pull. Le registre privé authentifié et son test refus/autorisation restent OPEN (pas de publication sur compte réel). Le pull public de la base est testé séparément.
+
+[PREP-01f] Après premier build réussi avec avertissement InvalidDefaultArgInFrom, les trois Dockerfiles ont été corrigés avec BASE_IMAGE par défaut = digest fixé. Synchroniser la source sans écraser les modifications locales :
+```bash
+cd ~/ambient-it-kubernetes-training
+ git status --short
+# Si arbre propre uniquement :
+git -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" pull --ff-only
+git rev-parse HEAD
+git status --short
+head -n 1 labs/cloudshop/Dockerfile.{monolith,catalogue,commandes}
+```
+Attendre validation. Rebuild ultérieur : conserver le tag de l'image initiale sous un tag de sauvegarde local, puis reconstruire monolithe:1.0 sans --build-arg (aucune publication), relever durée/ID et absence d'avertissement avant run. Aucun rebuild encore exécuté. Voir journal.
 
 ### CLASS/TP — répétition formateur (CS-01/02)
 ```bash
