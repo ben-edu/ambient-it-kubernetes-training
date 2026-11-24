@@ -104,3 +104,22 @@ Attendu : deployments système disponibles, jobs terminés, trois nodes Ready, m
 )
 ```
 Attendu : les deux références 1.0 visibles sur chacun des trois nœuds, durée de commande et empreinte hôte relevées. Si import ou contrôle échoue, transmettre sorties et ne pas répéter aveuglément ; vérifier chaque ligne image/tag, ne pas supprimer d'images. K3D-02a non exécuté. Ensuite créer namespace dédié et déployer avec imagePullPolicy Never pour vérifier indépendance du registry et DNS Service commandes. Import ne démontre pas accès registry Kubernetes ni readiness applicative.
+
+## K3D-02a — import observé, contrôle incomplet (24/11/2026)
+[OBSERVED] IDs Docker hôte conformes : Catalogue sha256:ae52b6767306d29aef90201619f0dc1cdae6d67a4edf624b27a2b757884fe54e, Commandes sha256:071ef0b65449afbea62e02e30350257970a3815f4503b690a1dceb6393cb1496. Le bloc effectivement transmis dans le chat faisait inspect sans assertion d'égalité, contrairement au protocole initial ; égalité confirmée par lecture des sorties. k3d crée tools node, sauvegarde 2 images, importe le tarball vers server-0 et agents 0/1, rapporte suppression du tarball et tools node, puis Successfully imported 2 image(s) into 1 cluster(s). real 58.143s, user .039s, sys .038s. Import déclaré réussi par k3d ; vérification indépendante interrompue sur server-0 avec « No help topic for 'crictl' ». Les autres nœuds et free/df n'ont pas fourni de sorties (set -e). Cause précise de l'indisponibilité crictl non établie. K3D-02a import réussi selon outil, contrôle global REVALIDATION_REQUIRED. Aucun réimport, aucun déploiement. 
+
+## K3D-02a-check — vérification corrigée (NEXT)
+[PREPARED] Lecture seule, remplacer le contrôle crictl par k3s ctr -n k8s.io images list (documentation officielle https://docs.k3s.io/add-ons/import-images et https://docs.k3s.io/cli). La boucle sans set -e permet de relever les trois nœuds et ressources même en cas d'erreur ; inspecter chaque sortie, ne pas déduire un succès du seul retour au prompt. Ne pas installer crictl ni réimporter. 
+```bash
+for node in k3d-cloudshop-k8s-server-0 \
+  k3d-cloudshop-k8s-agent-0 \
+  k3d-cloudshop-k8s-agent-1; do
+  echo "=== $node ==="
+  docker exec "$node" k3s ctr -n k8s.io images list \
+    | grep -E 'cloudshop-(catalogue|commandes)'
+done
+
+free -h
+df -h /
+```
+Attendu : références 1.0 Catalogue et Commandes pour chacun des trois nodes, puis RAM/disque. Si ctr échoue, transmettre erreur exacte ; diagnostic ciblé, pas de modification. Les digests manifestes ctr ne sont pas nécessairement les IDs locaux Docker. Suite : déploiement seulement après preuve.

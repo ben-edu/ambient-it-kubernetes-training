@@ -46,3 +46,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 24/11] K3D-01a création/3 Ready PASS, 69.589s, RAM 1.2Gi used / 6.5Gi available ; pods système ContainerCreating, stabilisation ouverte. NEXT K3D-01b lecture seule. P3/P6 non clôturées.
 
 [OBSERVED 24/11] K3D-01b PASS disponibilité système et metrics-server, 3 Ready, 4 deployments 1/1, ServiceLB 3/3, 2 jobs Complete. 1.6Gi used/6.1Gi available, 88G libre. K3D-02a import des images PREPARED ; P3/P6 non clôturées.
+
+[OBSERVED 24/11] K3D-02a import k3d réussi selon sortie, 58.143s, vérification crictl échouée ; contrôle corrigé ctr PREPARED. Aucun déploiement ni mesure post-import observés.
