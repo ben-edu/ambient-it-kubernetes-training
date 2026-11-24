@@ -31,3 +31,6 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## J1-AM-03
 [DRAFT] [Séquence complète](factors/STORYBOARD.md) 30 min, 12 facteurs et extraction. 60/210 minutes conçues, non répétées. S01–S08 acceptées pour poursuivre seulement, qualité à améliorer. Suite Docker.
+
+## J1-AM-04
+[DRAFT] [Premier TP Docker](docker/STORYBOARD.md), S16–S21, script FR, guide FA, fiche apprenant, corrigé privé et préparation laboratoire. 105/210 min conçues, non répétées. Aucun test nouveau. Suite J1-AM-05.

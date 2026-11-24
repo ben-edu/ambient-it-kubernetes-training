@@ -122,3 +122,6 @@ Règles de révision :
 
 ## J1-AM-03 — conception active (24/11)
 [DECISION] Accord de poursuite malgré réserves visuelles sur S01–S08. [DRAFT] [Storyboard](day-01/factors/STORYBOARD.md), [script FR](day-01/factors/SCRIPT_FR.md), [guide FA](day-01/factors/GUIDE_FA.md), [repères](day-01/factors/REPERE_APPRENANT.md), [correction](day-01/factors/CORRECTION_FR.md). 7 slides S09–S15, 20 min facteurs et 10 min extraction. Pas de terminal. Temps/gates non validés. Suite J1-AM-04.
+
+## J1-AM-04 — conception active
+[DRAFT] [Storyboard](day-01/docker/STORYBOARD.md), [script FR](day-01/docker/SCRIPT_FR.md), [guide FA](day-01/docker/GUIDE_FA.md), [TP](day-01/docker/TP_FR.md), [correction](day-01/docker/CORRECTION_FR.md), [PREP](day-01/docker/PREP_LAB.md). 10:00–10:45, 9 min théorie / 36 min TP ; preuve de distribution sur VM neuve, accès et CS-02 à compléter, aucune réussite nouvelle. Laisser monolithe en marche pour J1-AM-05.
