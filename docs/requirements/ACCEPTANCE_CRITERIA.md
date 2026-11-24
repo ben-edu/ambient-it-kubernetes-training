@@ -35,3 +35,6 @@ Seulement quand les tests PASS documentés, supports finalisés, accès prestata
 
 ## Gate de maîtrise du formateur — décision 24/11/2026
 Indépendant du gate technique : vérifier couverture du script oral français complet par slide/séquence, explications persanes, actions et visuels synchronisés, commandes utiles expliquées, interactions, réponses attendues, correction, plan B, transitions et temps. Répétition du déroulé par le formateur et approbation explicite ; des phrases isolées ou des sorties de commandes ne suffisent pas. Pas de validation présumée. Voir PROJECT_RULES.md.
+
+## Gate de livraison — décision 24/11/2026
+Appliquer les tests de [DELIVERY_ARCHITECTURE](../pedagogy/DELIVERY_ARCHITECTURE.md) : HTML offline file://, séparation physique des packs, cohérence des IDs, ZIP et manifest, ouverture et rendu des exports, test poste cible. Tous ouverts.

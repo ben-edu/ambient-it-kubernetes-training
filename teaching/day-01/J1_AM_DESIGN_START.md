@@ -22,3 +22,6 @@ Les fonctions centrales ont été exécutées et les preuves sont consignées. L
 
 ## Prochaine unité (historique de lancement)
 J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire une séquence complète synchronisée aux visuels avec tour de table de quatre stagiaires et contrôle d'accès. Ensuite J1-AM-02 — architecture CloudShop, théorie sans terminal au départ. Ne pas exiger que le formateur lance de nouvelles commandes pour commencer ces deux unités. Ce dossier n'est ni le script complet ni le PPTX final, et les durées ne sont pas mesurées.
+
+## Unité J1-AM-02 conçue en brouillon
+[DRAFT] [Storyboard S04–S08](architecture/STORYBOARD.md), [script](architecture/SCRIPT_FR.md), [guide](architecture/GUIDE_FA.md), [repères](architecture/REPERE_APPRENANT.md), [correction](architecture/CORRECTION_FR.md). Cinq SVG. 30/210 min conçues en brouillon (pas répétées). [DECISION] [Architecture de livraison](../../docs/pedagogy/DELIVERY_ARCHITECTURE.md) approuvée. Suite J1-AM-03.

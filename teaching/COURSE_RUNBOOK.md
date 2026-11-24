@@ -113,3 +113,6 @@ Règles de révision :
 
 ## Mise au point sur la VM de conception
 [OBSERVED/USER-STATED] ENV-01 est un lab jetable avec backup déclaré disponible, K3s mono-nœud actuellement actif, **Docker et k3d absents**. Le formateur autorise la réaffectation du lab pour k3d. Étape technique suivante : désinstaller **K3s du lab seulement**, en sachant que le script détruit les données locales du cluster ; ensuite installer Docker depuis les paquets officiels, puis k3d, vérifier les versions, créer un cluster multi-nœud. Ce nettoyage est **préparation d'environnement**, pas une section facturée comme cours aux apprenants.
+
+## Conception active J1-AM-02 (24/11)
+[DRAFT] [Architecture : storyboard](day-01/architecture/STORYBOARD.md), [script FR](day-01/architecture/SCRIPT_FR.md), [guide FA](day-01/architecture/GUIDE_FA.md), [repères](day-01/architecture/REPERE_APPRENANT.md), [correction](day-01/architecture/CORRECTION_FR.md). S04–S08, 09:15–09:30, sans terminal. Preuves CS-05/06/08e, limites explicites, pas de durée mesurée. [DECISION] [Formats et cockpit](../docs/pedagogy/DELIVERY_ARCHITECTURE.md) approuvés. J1-AM-03 à concevoir ensuite.

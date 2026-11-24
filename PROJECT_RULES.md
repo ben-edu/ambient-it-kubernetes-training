@@ -66,3 +66,6 @@ Un extrait de deux lignes, une phrase illustrative ou le texte de la slide ne co
 - Explications d'accompagnement à l'utilisateur en persan clair ; éviter de mélanger sans structure le texte de droite à gauche et les noms techniques.
 - Ne pas envoyer d'email ni signer de contrat sans confirmation explicite.
 - Les dates/promesses externes doivent être conservatrices, vérifiées et ancrées dans un test.
+
+## Livraison approuvée le 24/11/2026
+Appliquer [DELIVERY_ARCHITECTURE](docs/pedagogy/DELIVERY_ARCHITECTURE.md) : trois packs séparés + ZIP formateur complet, PPTX par jour, HTML hors ligne et PDF, sources Git, IDs stables, exports cohérents, séparation physique des corrigés et secrets. Ne pas déclarer cockpit ou exports prêts avant tests. La validation finale reste distincte de l'accord sur l'architecture.
