@@ -123,3 +123,15 @@ free -h
 df -h /
 ```
 Attendu : références 1.0 Catalogue et Commandes pour chacun des trois nodes, puis RAM/disque. Si ctr échoue, transmettre erreur exacte ; diagnostic ciblé, pas de modification. Les digests manifestes ctr ne sont pas nécessairement les IDs locaux Docker. Suite : déploiement seulement après preuve.
+
+## K3D-02a-check — seconde inspection échouée (24/11/2026)
+[OBSERVED] Les trois nœuds server-0, agent-0 et agent-1 répondent « No help topic for 'ctr' » à k3s ctr. Les deux variantes de sous-commande proposées sont incompatibles avec le binaire présent dans les nœuds ; cause exacte non démontrée. Pas de réimport ni mutation. free : 7.8Gi total, 1.6Gi used, 2.4Gi free, 4.0Gi buff/cache, 6.1Gi available, swap 0. df : 97G total, 5.4G used, 87G avail, 6%. Différence arrondie ~0.5G used depuis K3D-01b ; pas attribution exacte au seul import. Import rapporté réussi (58.143s), présence indépendante toujours non prouvée. 
+
+## K3D-02a-api — contrôle via Kubernetes (NEXT)
+[PREPARED] Remplacer les sous-commandes internes non fonctionnelles par lecture de Node.status.images (liste d'images rapportée par kubelet), sans modifier ni installer quoi que ce soit. Références : https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/node-v1/ et https://pkg.go.dev/k8s.io/kubernetes/pkg/kubelet/nodestatus. 
+```bash
+kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" get nodes \
+  -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{range .status.images[*]}{.names}{"\n"}{end}{end}' \
+  | grep -E '^(k3d-cloudshop-k8s-)|cloudshop-(catalogue|commandes)'
+```
+Attendu : noms des 3 nœuds et références Catalogue/Commandes 1.0 rapportées sous chacun. Une absence dans la liste n'est pas une preuve d'absence du cache (limites de nombre de noms/images et délai de mise à jour). Si contrôle incomplet, ne pas prolonger les vérifications auxiliaires : proposer une vérification fonctionnelle par pods ciblés avec imagePullPolicy Never sur les nœuds concernés, sans réimport automatique. Ne déclarer PASS qu'avec preuves ; déploiement applicatif après examen. Aucun état de classe validé.
