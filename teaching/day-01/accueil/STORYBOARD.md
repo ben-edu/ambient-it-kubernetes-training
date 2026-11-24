@@ -19,3 +19,5 @@ Maquettes vectorielles SVG originales, texte français, 1280×720 16:9, palette 
 Les six ressources de la demi-journée ne sont pas achevées. Critères : audio/écran repérés, 4 réponses ou absence notée, objectifs reformulables, accès connu, transition à 09:15. Gate technique accès et gate maîtrise formateur non validés, répétition et approbation nécessaires.
 
 [DECISION] Maquettes v0.1 rejetées pour manque d'illustrations. v0.2 remplace les huit fichiers actifs ; geste et paroles inchangés, pointer les objets plutôt que lire les labels. Gate de validation utilisateur ouvert.
+
+[DRAFT] v0.2.1 : corrections de lisibilité après premier rendu, mêmes IDs, messages, script et temps. Aperçu PDF/planche pour revue ; approbation ouverte.

@@ -12,3 +12,5 @@
 [Script FR](SCRIPT_FR.md) minuté ; [guide FA](GUIDE_FA.md) ; [repères apprenant](REPERE_APPRENANT.md) ; [correction réservée](CORRECTION_FR.md). Les TP de vérification viennent J1-AM-04/05, pas ici. SVG originaux éditables, 1280×720, maquettes sans logo, pas captures. Contraste et modèle SRC-03 à valider. S07 présente observations CS-05/06 clairement étiquetées et prédiction d'arrêt monolithe (CS-02 preuves partielles), pas de capture inventée. Révélation orale/dessin ou animation à définir après inspection du modèle. Durées non répétées.
 
 [DECISION] Maquettes v0.1 rejetées. v0.2 : les pictogrammes portent le sens, limites d'architecture et flèches conservées. S07 illustre seulement les faits CS-05/06 ; prédiction de panne monolithe reste orale. S08 garde le comparatif oral complet, pas besoin de tout écrire sur la slide. Gate visuel ouvert ; durée inchangée.
+
+[DRAFT] v0.2.1 : corrections de lisibilité après premier rendu, mêmes IDs, messages, script et temps. Aperçu PDF/planche pour revue ; approbation ouverte.
