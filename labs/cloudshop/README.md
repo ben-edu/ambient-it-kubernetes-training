@@ -548,6 +548,34 @@ Si registre actif, source monolithe présente, aucun tag cible et CLIENT_CONFIG_
 ```
 CLASS/TP : login, tag, push, pull, logout sont les commandes essentielles ; les contrôles, config CLI isolée, time, trap et retrait ciblé de tag servent au protocole de répétition. Saisir le mot de passe uniquement au prompt. Le retrait du tag qualifié ne supprime pas le tag source ni les couches utilisées. Attendu : push/pull réussis, même ID local, digest distant identique dans sorties push/pull ; logout. Pull avec cache ne démontre pas un téléchargement complet depuis un hôte neuf. En cas d'échec, transmettre l'erreur expurgée ; ne pas rejouer aveuglément le bloc (dossier/tag possiblement créés). Ne jamais afficher le fichier config.json. Aucun changement conteneurs ou production. Ensuite préparer les autres images et distribution k3d distincte.
 
+### CS-07e — publication des images microservices (PREP)
+[OBSERVED] CS-07d validé, push/pull du monolithe, digest identique, logout. Préparer les trois autres images dans le même registre de lab, sans arrêter de conteneur. Ne pas publier en dehors de ENV-01. Réutiliser le dossier CLI dédié existant et saisir le mot de passe au prompt :
+```bash
+(
+  set -e
+  umask 077
+  export DOCKER_CONFIG="$HOME/.cloudshop-registry/docker-client"
+  REGISTRY=127.0.0.1:15000
+  for image in cloudshop-catalogue:1.0 cloudshop-commandes:1.0 cloudshop-commandes:1.1; do
+    docker image inspect "$image" --format 'Tags={{.RepoTags}} ID={{.Id}}'
+    if docker image inspect "$REGISTRY/$image" >/dev/null 2>&1; then
+      echo "Target exists: $REGISTRY/$image"
+      exit 1
+    fi
+  done
+  docker login "$REGISTRY" --username cloudshop
+  trap 'docker logout "$REGISTRY" >/dev/null 2>&1 || true' EXIT
+  for image in cloudshop-catalogue:1.0 cloudshop-commandes:1.0 cloudshop-commandes:1.1; do
+    docker tag "$image" "$REGISTRY/$image"
+    time docker push "$REGISTRY/$image"
+  done
+  docker image ls --filter reference='127.0.0.1:15000/*'
+  docker logout "$REGISTRY"
+  trap - EXIT
+)
+```
+Attendu : trois push avec digests, quatre références registry (monolithe, catalogue et deux versions commandes). Aucun retrait de tag nécessaire ; vérifier absence de collision avant de commencer, ne pas rejouer en cas d'échec. Logout et aucune valeur secrète dans les sorties. Les commandes répétitives sont PREP ; une publication complète a déjà été démontrée pour le TP. La distribution k3d n'est pas validée par cette opération.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
