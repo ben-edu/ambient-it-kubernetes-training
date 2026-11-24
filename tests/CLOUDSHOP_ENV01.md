@@ -5,7 +5,7 @@
 | ID | Statut | Preuve |
 |---|---|---|
 | PREP-00 | EXECUTED_PASS | 24/11 : collision 18080 corrigée, deux ports libres après contrôle ; historique ci-dessous |
-| CS-01 | PREPARED | CS-01a HTTP local réussi ; navigateur et distribution image à vérifier |
+| CS-01 | PREPARED | CS-01a/b API et UI nominales validées ; régression query string et distribution image ouvertes |
 | CS-02 | PREPARED | Aucune |
 | CS-03 | PREPARED | Aucune |
 | CS-04 | PREPARED | Aucune |
@@ -95,3 +95,26 @@ Puis depuis le poste client, tunnel SSH via chemin d'accès déjà autorisé : `
 
 ### CS-01b — URL nue affichée (24/11/2026)
 [OBSERVED — déclaration utilisateur] Après saisie de l'URL nue, la page boutique est visible dans le navigateur Windows. Le formateur a sélectionné Clavier, quantité 2, puis cliqué sur Commander. Le contenu de la réponse de commande n'a pas encore été communiqué ; capture et mesures non reçues. Le contournement de la query string fonctionne pour l'affichage ; correctif Git non encore déployé. [NEXT] Fournir capture expurgée du résultat (attendu : confirmation simulée 50,00 EUR, version 1.0), puis sur ENV-01 : `docker ps --filter name=cloudshop-monolith`, `docker stats --no-stream cloudshop-monolith`, `docker logs --tail 15 cloudshop-monolith`, `curl -sS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:18080/`. Garder conteneur et tunnel actifs. CS-01b non clôturé, CS-10 transport et affichage monolithe partiellement vérifiés, aucun CS complet validé. Ensuite synchronisation et régression correctif selon protocole.
+
+### CS-01b — confirmation navigateur et mesures (24/11/2026)
+[OBSERVED] Capture fournie dans le chat (image(1).png, binaire non archivé dans Git) : CloudShop, trois produits Clavier 25 EUR, Souris 15 EUR, Casque 40 EUR, Clavier sélectionné, quantité 2, « Commande simulée acceptée — 50,00 € », architecture monolithe, Catalogue et dernière réponse Commandes 1.0 / 508fba4b6736, aucun paiement ni commande enregistrée. UI nominale via tunnel Windows validée. [OBSERVED] docker ps : conteneur 508fba4b6736 Up 18 min, image cloudshop-monolith:1.0, python catalogue.py, publication 127.0.0.1:18080->8080/tcp. docker stats --no-stream : CPU 0.01 %, RAM 15.66 MiB / 7.755 GiB (0.20 %), NET I/O 13.1 kB / 17.3 kB, BLOCK I/O 0 B / 0 B, PIDS 1. Échantillon ponctuel sans charge contrôlée, non pic ni dimensionnement. docker logs : démarrage monolithe 1.0, GET /health 200 0.14 ms, /info 200 0.11 ms, /api/products 200 0.20 ms, POST /api/orders 200 0.18 ms, GET / 200 0.24 ms ; anciennes réponses GET / 404 (0.10/0.14/0.13 ms, logs sans query) et favicon.ico 404 0.14 ms ; ne pas attribuer individuellement les 404 à une query sans preuve. Dernier curl / HTTP 200. Durées internes applicatives, non latence réseau. CS-01b EXECUTED_PASS sur URL nue, échec query conservé ; CS-01 global PREPARED (distribution et régression), CS-10 monolithe vérifié, variante services à tester. Capture à archiver séparément ultérieurement, aucune prétention de fichier image Git. 
+[PROPOSAL] CS-01c : synchroniser correctif d8aa4d23e70854e4828c82b820b9b15ed24585ce (fast-forward, arbre propre), puis construire candidat local distinct sans toucher au conteneur actif. Commandes :
+```bash
+cd ~/ambient-it-kubernetes-training
+git status --short
+# Si arbre propre uniquement :
+git -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" pull --ff-only
+git rev-parse HEAD
+git status --short
+git merge-base --is-ancestor d8aa4d23e70854e4828c82b820b9b15ed24585ce HEAD && echo ROUTE_FIX_PRESENT
+```
+Uniquement après succès et ROUTE_FIX_PRESENT :
+```bash
+cd ~/ambient-it-kubernetes-training/labs/cloudshop
+if docker image inspect cloudshop-monolith:1.0-routefix >/dev/null 2>&1; then
+  echo 'Candidate tag already exists; stop'
+else
+  time docker build --progress=plain -f Dockerfile.monolith -t cloudshop-monolith:1.0-routefix . && docker image inspect cloudshop-monolith:1.0-routefix --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'
+fi
+```
+Attendre sortie build complète (temps, avertissements, ID) avant démarrage de candidat ; aucun tag existant écrasé, aucun stop/push. Si échec, conserver monolithe actuel ; rollback non nécessaire pour le service actif. Prévoir test candidat sur port loopback libre distinct, puis remplacement contrôlé après régression. 

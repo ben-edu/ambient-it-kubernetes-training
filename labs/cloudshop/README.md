@@ -127,7 +127,7 @@ Depuis le poste client, utiliser la connexion SSH autorisée habituelle :
 ```bash
 ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 ben@<hote-SSH-ENV01>
 ```
-Exécuter sur le poste qui héberge le navigateur (PowerShell sur Windows), pas dans la session SSH de la VM. Port 2282 indiqué pour ENV-01 ; adapter au port réel des autres VM. Remplacer le nom d'hôte et garder les options/chemin SSH habituels si nécessaire. Première tentative depuis ENV-01 sur port 22 refusée ; [OBSERVED 24/11] tunnel Windows sur 2282 confirmé par Test-NetConnection et curl.exe /health HTTP 200. Le terminal sans invite après authentification est normal avec -N. [OBSERVED] Capture navigateur avec /?utm_source=chatgpt.com renvoie Route inconnue (comparaison du chemin complet dans ancienne image). Correctif central route_path rédigé, non exécuté. Saisir URL nue manuellement pour finir la preuve initiale. Avant validation définitive, synchroniser le correctif, construire un tag candidat distinct, remplacer le conteneur avec rollback préservé, vérifier / et /?utm_source=chatgpt.com (HTML 200), /health?probe=1 et /api/products?probe=1 (200), POST /api/orders?probe=1 (P01 x2 = 5000, 200), /inconnue?probe=1 (404). Régression en microservices à CS-03. Ne pas modifier VPN ni pare-feu. Rendu et commande navigateur restent à vérifier. Garder le tunnel ouvert, navigateur http://127.0.0.1:28080, Clavier quantité 2, Commander ; attendre preuve UI expurgée. Fermer le tunnel avec Ctrl+C après essai. Aucun port public. Stats instantanées, pas pic. Attendre résultats avant CS-02 ; distribution registre reste distincte. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
+Exécuter sur le poste qui héberge le navigateur (PowerShell sur Windows), pas dans la session SSH de la VM. Port 2282 indiqué pour ENV-01 ; adapter au port réel des autres VM. Remplacer le nom d'hôte et garder les options/chemin SSH habituels si nécessaire. Première tentative depuis ENV-01 sur port 22 refusée ; [OBSERVED 24/11] tunnel Windows sur 2282 confirmé par Test-NetConnection et curl.exe /health HTTP 200. Le terminal sans invite après authentification est normal avec -N. [OBSERVED] Capture navigateur avec /?utm_source=chatgpt.com renvoie Route inconnue (comparaison du chemin complet dans ancienne image). Correctif central route_path rédigé, non exécuté. Saisir URL nue manuellement pour finir la preuve initiale. Avant validation définitive, synchroniser le correctif, construire un tag candidat distinct, remplacer le conteneur avec rollback préservé, vérifier / et /?utm_source=chatgpt.com (HTML 200), /health?probe=1 et /api/products?probe=1 (200), POST /api/orders?probe=1 (P01 x2 = 5000, 200), /inconnue?probe=1 (404). Régression en microservices à CS-03. Ne pas modifier VPN ni pare-feu. [OBSERVED 24/11] Rendu et commande navigateur sur URL nue confirmés par capture, 50 EUR, même instance Catalogue/Commandes ; stats 15.66 MiB et 0.01 % CPU, voir journal. Garder le tunnel ouvert, navigateur http://127.0.0.1:28080, Clavier quantité 2, Commander ; attendre preuve UI expurgée. Fermer le tunnel avec Ctrl+C après essai. Aucun port public. Stats instantanées, pas pic. Attendre résultats avant CS-02 ; distribution registre reste distincte. Retour arrière : arrêt ciblé du conteneur. Les commandes suivantes constituent la séquence complète de référence, ne pas répéter docker run sur un nom existant :
 ```bash
 time docker run -d --name cloudshop-monolith --label training.cloudshop=true -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
 curl --fail --max-time 5 http://127.0.0.1:18080/health
@@ -143,6 +143,27 @@ docker start cloudshop-monolith
 curl --fail --max-time 5 http://127.0.0.1:18080/health
 ```
 Attendu : 3 produits, total_cents 5000, arrêt = échec de connexion (attendu), reprise 200 après démarrage. Réessayer manuellement après quelques secondes si démarrage en cours. Navigateur via tunnel SSH existant et autorisé, forwarding local 18080 vers 127.0.0.1:18080 de la VM ; aucune ouverture publique.
+
+### CS-01c — préparation du correctif de routage
+```bash
+cd ~/ambient-it-kubernetes-training
+git status --short
+# Si arbre propre uniquement :
+git -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" pull --ff-only
+git rev-parse HEAD
+git status --short
+git merge-base --is-ancestor d8aa4d23e70854e4828c82b820b9b15ed24585ce HEAD && echo ROUTE_FIX_PRESENT
+```
+Après succès et ROUTE_FIX_PRESENT seulement :
+```bash
+cd ~/ambient-it-kubernetes-training/labs/cloudshop
+if docker image inspect cloudshop-monolith:1.0-routefix >/dev/null 2>&1; then
+  echo 'Candidate tag already exists; stop'
+else
+  time docker build --progress=plain -f Dockerfile.monolith -t cloudshop-monolith:1.0-routefix . && docker image inspect cloudshop-monolith:1.0-routefix --format 'ID={{.Id}} Architecture={{.Architecture}} Size={{.Size}} User={{.Config.User}}'
+fi
+```
+Ne pas arrêter le conteneur actif ; attendre preuve de build avant test sur port loopback distinct et remplacement contrôlé. Correctif non validé. 
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
