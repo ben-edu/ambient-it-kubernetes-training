@@ -25,3 +25,6 @@ Collect baseline, peak, CPU load, `kubectl top`, image download times, free disk
 
 ## Requests after measurements
 OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed internal ports, snapshots/rebuild, possible guest-node virtualisation. Confirm Ambient IT can actually allocate the requested resources.
+
+## Premières observations Kubernetes — ENV-01, 24/11/2026
+[OBSERVED] Hôte 2 vCPU/7.8 GiB : avant cluster 622 MiB used, 7.1 GiB available, disque 3.1G used ; quatre conteneurs Docker existants. Après création k3d 1 server + 2 agents (69.589 s), trois Ready, 1.2 GiB used, 6.5 GiB available, disque 3.6G used, swap 0. Les cinq pods système étaient encore ContainerCreating. Mesures instantanées et arrondies, ni repos stabilisé ni pic. Aucune taille VM validée ; ne pas additionner métriques de nœuds logiques comme machines indépendantes. [Journal](../../tests/K3D_ENV01.md).

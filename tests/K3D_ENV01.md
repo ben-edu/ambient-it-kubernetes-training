@@ -62,3 +62,19 @@ Attendu (non observé) : ENV-01 identifiée par l'opérateur, K3s natif inactif,
 )
 ```
 Attendu : 3 nœuds Ready (si encore NotReady attendre et diagnostiquer), pods système observés, temps de création réel, empreinte RAM/disque après création. Le temps de commande ne constitue pas preuve que toutes les charges système sont Ready. API et kubeconfig secrets non transmis. Si échec, arrêter et fournir erreur/état ; aucun retry aveugle ni delete/prune. Suppression ciblée du seul cluster cloudshop-k8s possible après inspection/accord (k3d cluster delete cloudshop-k8s), pas de restauration testée. K3D-01 PREPARED, aucun résultat. Suite : vérifier état et métriques puis import CloudShop, déploiement et accès contrôlé.
+
+## K3D-01a — création observée (24/11/2026)
+[OBSERVED] k3d annonce Cluster 'cloudshop-k8s' created successfully, real 1m9.589s, user 0.153s, sys 0.065s ; cluster list 1/1 server, 2/2 agents, loadbalancer true. kubectl avec kubeconfig dédié répond : server-0 Ready control-plane, agents 0 et 1 Ready, v1.35.5+k3s1, OS K3s, kernel 6.1.0-52-amd64, containerd 2.2.3-k3s1. Ages 10–16 s. Nœuds logiques conteneurisés sur une seule VM. Les cinq pods système visibles (CoreDNS, local-path-provisioner, metrics-server et deux jobs helm-install-traefik) sont tous 0/1 ContainerCreating ; aucun statut de disponibilité des services système établi. Mémoire hôte 7.8 GiB total, 1.2 GiB used, 6.5 GiB available, swap 0 ; racine 97G/3.6G used/89G avail (4%). Comparer baseline 622 MiB used, 7.1 GiB available, 3.1G disque used ; différence approximative seulement (arrondis, activité de démarrage et cache). [STATUS] K3D-01a EXECUTED_PASS pour création, accès API et trois nodes Ready uniquement. K3D-01 global en cours : stabilisation système et empreinte au repos non démontrées ; pas de pic, ni mesure de reset, ni preuve post-création des quatre conteneurs historiques. Ne pas recréer le cluster.
+
+## K3D-01b — disponibilité système et empreinte (NEXT)
+[PREPARED] Lecture seule avec kubeconfig dédié, vérifier deployments disponibles, jobs d'installation terminés, pods système et métriques, état des conteneurs hôte et ressources. Un Job Completed est normal ; ne pas exiger Ready pour ses pods terminés. Si top nodes échoue, transmettre l'erreur, ne pas installer un autre metrics-server. Les métriques par node logique ne sont pas des mesures de capacité physique indépendantes ; ne pas les additionner pour dimensionner la VM. 
+```bash
+kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" get deployments,daemonsets,jobs,pods -n kube-system -o wide
+kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" get nodes
+kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" top nodes
+docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}'
+free -h
+df -h /
+```
+Attendu : deployments système disponibles, jobs terminés, trois nodes Ready, métriques accessibles ou cause d'indisponibilité identifiée. Si ContainerCreating/Pending persiste, diagnostic ciblé des événements et du pod concerné. Une seule vérification après démarrage ; poursuivre import CloudShop si état sain. Aucun changement ni suppression, pas de charge lourde.
