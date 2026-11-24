@@ -25,3 +25,6 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## Unité J1-AM-02 conçue en brouillon
 [DRAFT] [Storyboard S04–S08](architecture/STORYBOARD.md), [script](architecture/SCRIPT_FR.md), [guide](architecture/GUIDE_FA.md), [repères](architecture/REPERE_APPRENANT.md), [correction](architecture/CORRECTION_FR.md). Cinq SVG. 30/210 min conçues en brouillon (pas répétées). [DECISION] [Architecture de livraison](../../docs/pedagogy/DELIVERY_ARCHITECTURE.md) approuvée. Suite J1-AM-03.
+
+## Revue visuelle (24/11)
+[OBSERVED] v0.1 rejetée ; v0.2 S01–S08 proposée avec illustrations dominantes. Les 30 minutes conçues restent en brouillon, non approuvées visuellement. Revue avant J1-AM-03.

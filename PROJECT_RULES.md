@@ -69,3 +69,6 @@ Un extrait de deux lignes, une phrase illustrative ou le texte de la slide ne co
 
 ## Livraison approuvée le 24/11/2026
 Appliquer [DELIVERY_ARCHITECTURE](docs/pedagogy/DELIVERY_ARCHITECTURE.md) : trois packs séparés + ZIP formateur complet, PPTX par jour, HTML hors ligne et PDF, sources Git, IDs stables, exports cohérents, séparation physique des corrigés et secrets. Ne pas déclarer cockpit ou exports prêts avant tests. La validation finale reste distincte de l'accord sur l'architecture.
+
+## Correction du langage visuel — 24/11/2026
+[DECISION] Le formateur refuse S01–S08 v0.1 et exige des illustrations/symboles compréhensibles directement, non des listes ou rectangles textuels. Appliquer VISUAL_DESIGN_SYSTEM v0.2, gate de revue visuelle avant nouvelle séquence ; ne pas confondre changement de couleur avec changement de composition. Conserver le script complet, la fidélité technique et la séparation théorie/TP.

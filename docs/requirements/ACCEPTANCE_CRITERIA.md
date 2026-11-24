@@ -38,3 +38,6 @@ Indépendant du gate technique : vérifier couverture du script oral français c
 
 ## Gate de livraison — décision 24/11/2026
 Appliquer les tests de [DELIVERY_ARCHITECTURE](../pedagogy/DELIVERY_ARCHITECTURE.md) : HTML offline file://, séparation physique des packs, cohérence des IDs, ZIP et manifest, ouverture et rendu des exports, test poste cible. Tous ouverts.
+
+## Gate visuel renforcé — 24/11/2026
+S01–S08 v0.1 rejetées. Exiger objets reconnaissables, image dominante utile, relation lisible sans paragraphe, texte limité à labels/titre, cohérence avec preuve et script ; inspection du rendu, puis validation explicite de l'échantillon v0.2 avant J1-AM-03. Le modèle officiel reste à inspecter. Pas de validation présumée.

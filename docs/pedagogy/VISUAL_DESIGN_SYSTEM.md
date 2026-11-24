@@ -1,4 +1,4 @@
-# Design system pédagogique — v0.1
+# Design system pédagogique — v0.2
 
 [DECISION 2026-11-24] Visuels utiles obligatoires sur les trois jours, théorie ET TP. Palette/gabarits proposés, à valider. Inspecter Ambient_IT_Template_2025.pptx avant production ; ne pas republier l'original sans droit.
 
@@ -14,3 +14,6 @@ TP : objectif, diagramme état initial, prédiction, commande exacte copiable/ci
 
 ## Gate visuel
 Avant production en série : faire accepter au formateur un échantillon (concept, architecture, commande/TP, résultat) adapté au modèle officiel. Après production : rendre toutes les slides en images et inspecter chacune (contraste, taille, alignement, débordements, exactitude flèches/labels, cohérence), PDF statique, synchronisation du script, guides TP et captures. Corriger puis recontrôler. Aucune approbation présumée. Aucun asset ou slide final créé à cette étape.
+
+## Renforcement visuel — décision du formateur, 24/11/2026
+[OBSERVED] Le formateur rejette les maquettes S01–S08 v0.1 : trop de mots dans des rectangles, pas assez d'images et symboles qui communiquent directement avec l'esprit de l'apprenant. [DECISION] Ne pas poursuivre J1-AM-03 avant correction et revue du nouvel échantillon. La règle préexistante 70/30 indicative est renforcée : chaque slide conceptuelle doit avoir une illustration dominante, concrète et porteuse de sens, pas une grille de texte déguisée en schéma. Représenter les acteurs et objets par des images ou pictogrammes reconnaissables (client, boutique, clavier, panier, serveur, paquet, cluster), rendre les frontières et flux visuellement explicites ; réserver les phrases développées au script FR/guide FA. Préférer analogie visuelle fidèle, diagramme illustré, capture authentique annotée, progression avant/après. Interdire pictogrammes purement décoratifs, boîtes de texte seules, faux screenshots et surcharge de légendes. Sur les slides TP, commandes lisibles et preuve réelle restent nécessaires ; ne pas forcer une image sans rôle. Test de lecture : en 5 secondes, un lecteur doit identifier l'objet et la relation principale sans lire un paragraphe ; si échec, reconcevoir. Gate d'acceptation utilisateur obligatoire avant série. [DRAFT] S01–S08 v0.2 remplacent les maquettes rejetées, SVG originaux éditables, script/temps conservés ; conformité modèle officiel et acceptation restent ouvertes. Aucun statut de réussite pédagogique modifié. Source de génération : teaching/assets/visual-v02.mjs.
