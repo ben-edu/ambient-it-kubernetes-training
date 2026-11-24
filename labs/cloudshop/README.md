@@ -662,6 +662,29 @@ Si les sauvegardes référencent cloudshop-lab, ne pas supprimer ce réseau ni m
 ``
 Attendu : registry et trois nouveaux conteneurs actifs, deux endpoints sur cloudshop-replay, aucun changement sur sauvegardes/ancien réseau. Repartir des versions 1.0, config Catalogue par défaut ; pas de candidat routefix ni rebuild. Les temps de commandes ne prouvent pas la disponibilité HTTP. Si erreur, ne pas rejouer aveuglément. Vérifier ensuite équivalence A/B, cas invalides, config, upgrade et panne/reprise, mesures ciblées. CS-08d non exécuté à la rédaction.
 
+### CS-08e — équivalence fonctionnelle après reconstruction (PREP)
+[OBSERVED] CS-08d nouveaux IDs et endpoints, 3 conteneurs 1.0 actifs ; registry inchangé. Temps create/run non transmis. Tests de validation (pas de stockage de commandes) :
+```bash
+(
+  set -e
+  for port in 18080 18081; do
+    echo "=== PORT $port ==="
+    base="http://127.0.0.1:$port"
+    for path in /health /info '/api/products?probe=1'; do
+      echo "GET $path"
+      curl -sS --max-time 5 -w '\nHTTP %{http_code} time=%{time_total}s\n' "$base$path"
+    done
+    for payload in '{"product_id":"P01","quantity":2}' '{"product_id":"P99","quantity":2}' '{"product_id":"P01","quantity":0}' '{"product_id":"P01","quantity":true}'; do
+      echo "POST $payload"
+      curl -sS --max-time 5 -H 'Content-Type: application/json' -d "$payload" -w '\nHTTP %{http_code} time=%{time_total}s\n' "$base/api/orders?probe=1"
+    done
+  done
+  docker exec cloudshop-catalogue python -c 'import socket,urllib.request; print("DNS:",socket.gethostbyname("commandes")); print(urllib.request.urlopen("http://commandes:8080/health",timeout=3).read().decode())'
+  docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}' cloudshop-monolith cloudshop-catalogue cloudshop-commandes cloudshop-registry
+)
+```
+Attendu pour chaque port : GET 200, catalogue trois produits, message par défaut, POST nominal 200/5000/version 1.0 ; instance de réponse monolithe 8ad0126f92ef ou Commandes b6fb14828a02 selon architecture ; POST P99 404, quantité 0 et booléenne 400 ; DNS commandes 172.19.0.2, health interne ok. Comparer sorties, curl time_total n'est pas un benchmark ; stats ponctuelles pas un pic. Exécution non observée. Aucun arrêt ni suppression à cette étape.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
