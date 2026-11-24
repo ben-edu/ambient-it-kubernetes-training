@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
         print(json.dumps({"component": self.server.component, "version": VERSION, "instance": INSTANCE,
-            "method": self.command, "path": self.path.split("?")[0], "status": status,
+            "method": self.command, "path": self.route_path, "status": status,
             "duration_ms": round((time.monotonic()-self.started)*1000, 2)}, ensure_ascii=False), flush=True)
     def body(self):
         try:
@@ -43,10 +43,12 @@ class Handler(BaseHTTPRequestHandler):
         self.dispatch()
     def dispatch(self):
         self.started = time.monotonic()
+        # Routing uses the path only, not optional query parameters.
+        self.route_path = self.path.partition("?")[0]
         try:
-            if self.command == "GET" and self.path == "/health":
+            if self.command == "GET" and self.route_path == "/health":
                 self.send(200, {"status":"ok", "component":self.server.component})
-            elif self.command == "GET" and self.path == "/info":
+            elif self.command == "GET" and self.route_path == "/info":
                 self.send(200, self.server.info)
             else:
                 self.server.route(self)

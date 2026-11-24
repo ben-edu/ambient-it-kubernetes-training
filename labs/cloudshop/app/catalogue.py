@@ -22,11 +22,11 @@ else:
     from orders_logic import calculate
 
 def route(h):
-    if h.command == "GET" and h.path == "/":
+    if h.command == "GET" and h.route_path == "/":
         return h.send(200, Path(__file__).with_name("index.html").read_text(), "text/html")
-    if h.command == "GET" and h.path == "/api/products":
+    if h.command == "GET" and h.route_path == "/api/products":
         return h.send(200, PRODUCTS)
-    if h.command == "POST" and h.path == "/api/orders":
+    if h.command == "POST" and h.route_path == "/api/orders":
         body = h.body()
         pid = body.get("product_id")
         if not isinstance(pid,str):
