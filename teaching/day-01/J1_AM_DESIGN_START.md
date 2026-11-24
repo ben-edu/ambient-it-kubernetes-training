@@ -34,3 +34,6 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## J1-AM-04
 [DRAFT] [Premier TP Docker](docker/STORYBOARD.md), S16–S21, script FR, guide FA, fiche apprenant, corrigé privé et préparation laboratoire. 105/210 min conçues, non répétées. Aucun test nouveau. Suite J1-AM-05.
+
+## J1-AM-05
+[DRAFT] [Microservices](microservices/STORYBOARD.md) 60 min, S22–S28, ressources séparées. 165/210 min conçues, non répétées. Suite J1-AM-06.

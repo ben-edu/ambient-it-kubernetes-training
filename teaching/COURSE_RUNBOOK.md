@@ -125,3 +125,6 @@ Règles de révision :
 
 ## J1-AM-04 — conception active
 [DRAFT] [Storyboard](day-01/docker/STORYBOARD.md), [script FR](day-01/docker/SCRIPT_FR.md), [guide FA](day-01/docker/GUIDE_FA.md), [TP](day-01/docker/TP_FR.md), [correction](day-01/docker/CORRECTION_FR.md), [PREP](day-01/docker/PREP_LAB.md). 10:00–10:45, 9 min théorie / 36 min TP ; preuve de distribution sur VM neuve, accès et CS-02 à compléter, aucune réussite nouvelle. Laisser monolithe en marche pour J1-AM-05.
+
+## J1-AM-05 — conception active
+[DRAFT] [Storyboard](day-01/microservices/STORYBOARD.md), [script](day-01/microservices/SCRIPT_FR.md), [guide](day-01/microservices/GUIDE_FA.md), [TP](day-01/microservices/TP_FR.md), [corrigé](day-01/microservices/CORRECTION_FR.md), [PREP](day-01/microservices/PREP_LAB.md). 6 théorie/54 pratique, S22–S28. Pas de nouvelle preuve ni de temps mesuré. Suite registres.
