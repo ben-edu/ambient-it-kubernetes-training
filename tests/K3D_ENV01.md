@@ -78,3 +78,29 @@ free -h
 df -h /
 ```
 Attendu : deployments système disponibles, jobs terminés, trois nodes Ready, métriques accessibles ou cause d'indisponibilité identifiée. Si ContainerCreating/Pending persiste, diagnostic ciblé des événements et du pod concerné. Une seule vérification après démarrage ; poursuivre import CloudShop si état sain. Aucun changement ni suppression, pas de charge lourde.
+
+## K3D-01b — disponibilité système observée (24/11/2026)
+[OBSERVED] Les 3 nodes Ready vers âge 4m36–4m42 ; les 4 deployments kube-system coredns, local-path-provisioner, metrics-server, traefik disponibles 1/1, respectivement images coredns:1.14.3, local-path-provisioner:v0.0.36, metrics-server:v0.8.1, traefik:3.6.13 (images rancher selon sorties). DaemonSet svclb-traefik 3/3, klipper-lb:v0.4.17 ; jobs Helm Traefik et CRD Complete 1/1, durées 79s et 28s ; leurs pods Completed 0/1 normal, tous les autres pods Running/Ready, zéro restart observé. kubectl top nodes répond : agent-0 13m/191Mi, agent-1 11m/188Mi, server-0 46m/725Mi. Docker stats instantanés : serverlb 0.00%/6.238MiB, agent-1 0.95%/188.6MiB, agent-0 1.37%/190.8MiB, server-0 3.78%/725.4MiB ; limites affichées identiques 7.755GiB (hôte partagé, non allocations indépendantes). Quatre conteneurs historiques Up, mêmes publications, mémoire Catalogue 16.31, Commandes 14.06, monolithe 15.16, registry 21.39 MiB. serverlb API 127.0.0.1:16443->6443. Hôte RAM 7.8Gi total, 1.6Gi used, 6.1Gi available, swap 0 ; disque 97G total, 4.9G used, 88G avail, 6%. K3D-01b EXECUTED_PASS, K3D-01 création et disponibilité système constatées. État faiblement chargé à un instant, pas pic ni reset/recréation ni test de charge. Différence arrondie vs baseline ~1GiB RAM utilisée, ~1.8G disque utilisé. P3/P6 restent ouverts. 
+
+## K3D-02a — distribution locale des images (NEXT)
+[PREPARED] Choix de conception : démarrer microservices Catalogue/Commandes 1.0, garder monolithe Docker pour comparaison. Importer les deux images déjà validées depuis Docker hôte dans les magasins containerd des trois nœuds k3d, sans exposer le registry loopback ni utiliser des identifiants. Commandes 1.1 importée plus tard au besoin du test d'upgrade. Ne pas confondre import d'image et déploiement, ni test de pull depuis registre par le runtime. Vérifier IDs source exacts avant import ; aucun changement des conteneurs Docker existants. Documentation : https://k3d.io/stable/usage/commands/k3d_image_import/ et https://docs.k3s.io/cli. 
+```bash
+(
+  set -e
+  test -z "${DOCKER_HOST:-}"
+  test "$(docker context inspect "$(docker context show)" --format '{{.Endpoints.docker.Host}}')" = "unix:///var/run/docker.sock"
+  test "$(docker image inspect -f '{{.Id}}' cloudshop-catalogue:1.0)" = "sha256:ae52b6767306d29aef90201619f0dc1cdae6d67a4edf624b27a2b757884fe54e"
+  test "$(docker image inspect -f '{{.Id}}' cloudshop-commandes:1.0)" = "sha256:071ef0b65449afbea62e02e30350257970a3815f4503b690a1dceb6393cb1496"
+
+  time k3d image import -c cloudshop-k8s \
+    cloudshop-catalogue:1.0 cloudshop-commandes:1.0
+
+  for node in k3d-cloudshop-k8s-server-0 k3d-cloudshop-k8s-agent-0 k3d-cloudshop-k8s-agent-1; do
+    echo "=== $node ==="
+    docker exec "$node" k3s crictl images | grep -E 'cloudshop-(catalogue|commandes)'
+  done
+  free -h
+  df -h /
+)
+```
+Attendu : les deux références 1.0 visibles sur chacun des trois nœuds, durée de commande et empreinte hôte relevées. Si import ou contrôle échoue, transmettre sorties et ne pas répéter aveuglément ; vérifier chaque ligne image/tag, ne pas supprimer d'images. K3D-02a non exécuté. Ensuite créer namespace dédié et déployer avec imagePullPolicy Never pour vérifier indépendance du registry et DNS Service commandes. Import ne démontre pas accès registry Kubernetes ni readiness applicative.

@@ -28,3 +28,5 @@ OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed i
 
 ## Premières observations Kubernetes — ENV-01, 24/11/2026
 [OBSERVED] Hôte 2 vCPU/7.8 GiB : avant cluster 622 MiB used, 7.1 GiB available, disque 3.1G used ; quatre conteneurs Docker existants. Après création k3d 1 server + 2 agents (69.589 s), trois Ready, 1.2 GiB used, 6.5 GiB available, disque 3.6G used, swap 0. Les cinq pods système étaient encore ContainerCreating. Mesures instantanées et arrondies, ni repos stabilisé ni pic. Aucune taille VM validée ; ne pas additionner métriques de nœuds logiques comme machines indépendantes. [Journal](../../tests/K3D_ENV01.md).
+
+[OBSERVED 24/11] K3D-01b après ~4m40 d'âge nodes : tous composants système attendus disponibles, top nodes server 725Mi/46m, agents 191Mi/13m et 188Mi/11m ; Docker stats serverlb 6.238MiB, server 725.4, agents 190.8/188.6 MiB. Hôte 1.6GiB used/6.1GiB available, swap 0, disque 4.9G used/88G avail. Delta approximatif baseline ~1GiB RAM et ~1.8G disque ; instantané faible charge, ni pic ni mesure isolée des seuls composants. Les quatre conteneurs Docker précédents sont toujours actifs. Pas de dimensionnement final.
