@@ -408,7 +408,7 @@ time docker start cloudshop-commandes
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
 docker ps --filter name=cloudshop
 ```
-Si démarrage réussi mais première requête échoue, attendre deux secondes et retester une fois ; si échec transmettre état/logs. Attendu POST 200, 5000 centimes, version 1.1, même instance 3112914b58ef ; vérifier navigateur à nouveau. Aucun rm ni changement réseau. [OBSERVED 24/11] Mode dégradé conforme, POST 503 en 21.621 ms ; docker start réussi en 0.673 s. Reprise métier et IDs à confirmer par les commandes de vérification ci-dessus ; ne pas répéter l'arrêt. CS-06 reste ouvert.
+Si démarrage réussi mais première requête échoue, attendre deux secondes et retester une fois ; si échec transmettre état/logs. Attendu POST 200, 5000 centimes, version 1.1, même instance 3112914b58ef ; vérifier navigateur à nouveau. Aucun rm ni changement réseau. [OBSERVED 24/11] Mode dégradé conforme, POST 503 en 21.621 ms ; docker start réussi en 0.673 s. Reprise métier et IDs à confirmer par les commandes de vérification ci-dessus ; ne pas répéter l'arrêt. [OBSERVED] Reprise POST 200, même instance Commandes 1.1, Catalogue non redémarré ; CS-06 critères techniques validés.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
@@ -423,6 +423,26 @@ curl --fail --max-time 5 http://127.0.0.1:18081/api/products
 curl --fail --max-time 5 -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
 ```
 Comparer aussi entrées invalides P99 (404), quantité 0 ou true (400) en A/B. Mesurer le timeout en panne. Recréer Catalogue seul avec -e SHOP_MESSAGE='Formation Kubernetes' et mêmes arguments ; comparer image ID avant/après. Ensuite enregistrer ID du conteneur Catalogue et remplacer uniquement Commandes par 1.1 (même nom, alias, réseau, label) ; vérifier nouveau message et total inchangé. Arrêter Commandes, tester page/produits/health 200, commande 503, puis redémarrer et vérifier succès. Les commandes détaillées seront reprises une par une au moment des micro-tests. Pas de retry automatique dans l'application. Timeout socket 2 s ; mesurer le délai total (DNS/OS peuvent affecter la borne).
+
+### CS-07a — préparation registre privé local (PREP)
+[PROPOSAL] Distribution 3, port loopback 15000, TLS avec CA de lab et htpasswd bcrypt ; pas de modification de daemon.json, pas de service de production. Références : https://distribution.github.io/distribution/about/deploying/ ; https://docs.docker.com/engine/security/certificates/. Le registre local isolé n'est pas encore authentifié ni directement utilisable depuis les nœuds k3d. Déploiement et tests autorisation/refus/push/pull à définir après précontrôle. Aucun secret dans Git. Sur ENV-01 :
+```bash
+docker ps -a --filter name=cloudshop-registry
+docker volume ls --filter name=cloudshop-registry
+ss -lntH 'sport = :15000'
+command -v openssl
+command -v htpasswd || echo 'htpasswd absent'
+df -h /
+docker image ls registry
+test ! -e "$HOME/.cloudshop-registry" && echo REGISTRY_DIR_FREE
+test ! -e /etc/docker/certs.d/127.0.0.1:15000 && echo REGISTRY_CERT_DIR_FREE
+```
+Si pas de collision et image registry:3 absente, télécharger :
+```bash
+time docker pull registry:3
+docker image inspect registry:3 --format 'ID={{.Id}} Digests={{.RepoDigests}} Architecture={{.Architecture}} Size={{.Size}}'
+```
+Si image présente, ne pas écraser le tag : inspect seulement. Attendre sorties, fixer le digest, préparer TLS et authentification dans un dossier hors dépôt. Pull public déjà testé avec Python ; cette préparation est hors classe. Les manipulations tag/push/pull sont CLASS/TP après préparation du registre.
 
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
