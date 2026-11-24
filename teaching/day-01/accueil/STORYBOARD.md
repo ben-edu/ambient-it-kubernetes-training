@@ -1,0 +1,19 @@
+# J1-AM-01 — accueil : storyboard v0.1
+[PROPOSAL / DRAFT 24/11/2026] 7 décembre 2026, 09:00–09:15 (TIMETABLE v0.5). Séquence d'accueil, pas de TP technique. Quatre stagiaires prévus selon SRC-07, niveau et accès réels inconnus. Les horaires internes sont des propositions non répétées. Sources : [runbook](../../COURSE_RUNBOOK.md), [TIMETABLE](../../TIMETABLE.json), [stratégie](../../../docs/pedagogy/STRATEGY.md), [registre des sources](../../../docs/mission/SOURCE_REGISTER.md). J1-01/J1-03 sont annoncés, pas encore enseignés ni validés. 
+
+| Slide | Horaire | Message | Visuel | Actions et progression |
+|---|---|---|---|---|
+| J1-AM-01-S01 | 09:00–09:03 | Une application, trois jours, des compétences concrètes | [Maquette](../../assets/j1-am-01/S01.svg) : parcours Application → Conteneurs → Kubernetes | Accueil, présentation courte, vérifier audio/écran ; montrer les 3 étapes de gauche à droite. Aucun terminal. |
+| J1-AM-01-S02 | 09:03–09:08 | Partir du niveau et des attentes des stagiaires | [Maquette](../../assets/j1-am-01/S02.svg) : 3 questions numérotées | Chaque stagiaire dispose de 45 s ; noter en privé expériences/attentes sans données sensibles. Reformuler en 1 min. |
+| J1-AM-01-S03 | 09:08–09:15 | Comprendre → manipuler → vérifier → expliquer | [Maquette](../../assets/j1-am-01/S03.svg) : parcours du matin et méthode | Annoncer objectifs ; pointer les étapes, vérifier accès via chat, question de compréhension et transition au monolithe. |
+
+## Exigences visuelles
+Maquettes vectorielles SVG originales, texte français, 1280×720 16:9, palette provisoire du design system, sans logo inventé. SVG statiques lisibles sans animation ; révélation éventuelle dans PPTX à définir après inspection SRC-03. Les maquettes représentent des concepts, jamais une capture de résultat réel. Pas de PPTX final ni de prétention à respecter le modèle Ambient IT avant inspection de l'original. Alt : S01 trois étapes d'un parcours, S02 trois questions de tour de table, S03 objectifs du matin et cycle de travail. Provenance : création interne projet, v0.1, aucune image externe.
+
+## Ressources associées
+- [Script oral intégral synchronisé](SCRIPT_FR.md)
+- [Guide et préparation du formateur en persan](GUIDE_FA.md)
+- [Repères apprenant](REPERE_APPRENANT.md) (support d'accueil, pas fiche TP)
+- Correction/questions et plan B : GUIDE_FA, section réservée au formateur ; corrigé TP distinct à produire dès le premier TP.
+- Environnement : [CloudShop](../../../labs/cloudshop/README.md), aucun lancement requis pour cette séquence ; accès stagiaires [OPEN].
+Les six ressources de la demi-journée ne sont pas achevées. Critères : audio/écran repérés, 4 réponses ou absence notée, objectifs reformulables, accès connu, transition à 09:15. Gate technique accès et gate maîtrise formateur non validés, répétition et approbation nécessaires.

@@ -17,5 +17,8 @@ Créer progressivement le storyboard visuel, script oral français complet synch
 ## Limite du travail technique immédiat
 Les fonctions centrales ont été exécutées et les preuves sont consignées. La conception peut débuter. CS-08 reste partiel (réseau d'origine conservé, version/panne non rejouées), CS-09 pics et durées create/run manquants, CS-02 preuves partielles ; regrouper à la répétition du scénario réel. Ne pas relancer de tests simplement parce qu'une mesure secondaire manque. Les TP Kubernetes, GitOps, stockage et observabilité des blocs suivants ne sont pas validés. Les tests lourds nécessaires au dimensionnement avant 30/11 restent prioritaires.
 
-## Prochaine unité
+## Unité J1-AM-01 conçue en brouillon
+[OBSERVED documentaire] [Storyboard](accueil/STORYBOARD.md), [script intégral FR](accueil/SCRIPT_FR.md), [guide FA](accueil/GUIDE_FA.md), [repères apprenant](accueil/REPERE_APPRENANT.md), trois SVG dans teaching/assets/j1-am-01. Aucun PPTX final ni validation de classe. Revue formateur puis J1-AM-02. Timing canonique inchangé. Pour cette unité d'accueil sans TP, le corrigé et lab ne sont pas des exercices artificiels ; ils seront produits au premier TP.
+
+## Prochaine unité (historique de lancement)
 J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire une séquence complète synchronisée aux visuels avec tour de table de quatre stagiaires et contrôle d'accès. Ensuite J1-AM-02 — architecture CloudShop, théorie sans terminal au départ. Ne pas exiger que le formateur lance de nouvelles commandes pour commencer ces deux unités. Ce dossier n'est ni le script complet ni le PPTX final, et les durées ne sont pas mesurées.

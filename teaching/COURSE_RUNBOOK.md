@@ -52,7 +52,10 @@ Le premier point de départ en classe est **l'accueil à 09:00**, pas un audit d
 | J3 matin, 09:00 | « Nous allons rendre des données persistantes, étudier les StatefulSets et installer une base de données ; ensuite nous introduirons logs, métriques et traces. » | J3-01..06 |
 | J3 après-midi, 13:30 | « Nous allons déployer la collecte de logs et de métriques, découvrir la collecte de traces, visualiser les résultats avec Grafana, diagnostiquer un problème et terminer par le QCM. » | J3-07..12 |
 
-## Ouverture de cours — script oral simple et exploitable, 09:00
+## Ouverture de cours — scénario actif J1-AM-01 (brouillon 24/11)
+[DRAFT] [Storyboard et maquettes](day-01/accueil/STORYBOARD.md), [script intégral français](day-01/accueil/SCRIPT_FR.md), [guide persan](day-01/accueil/GUIDE_FA.md), [repères apprenant](day-01/accueil/REPERE_APPRENANT.md). Trois slides, 09:00–09:03, 09:03–09:08, 09:08–09:15. Aucun TP ni commande technique. Accès, durée et maîtrise non validés. Maquettes provisoires non adaptées au SRC-03 avant inspection. Le texte ci-dessous est historique et remplacé pour la répétition par SCRIPT_FR.
+
+## Ancienne ouverture de cours — notes provisoires
 **09:00–09:03 — saluer, se présenter brièvement**
 > « Bonjour à tous, bienvenue à cette formation Kubernetes. Je suis votre formateur. Pendant ces trois jours, nous allons construire et faire évoluer une petite application avec Docker et Kubernetes. »
 
