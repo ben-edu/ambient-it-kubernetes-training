@@ -444,6 +444,42 @@ docker image inspect registry:3 --format 'ID={{.Id}} Digests={{.RepoDigests}} Ar
 ```
 Si image présente, ne pas écraser le tag : inspect seulement. Attendre sorties, fixer le digest, préparer TLS et authentification dans un dossier hors dépôt. Pull public déjà testé avec Python ; cette préparation est hors classe. Les manipulations tag/push/pull sont CLASS/TP après préparation du registre.
 
+### CS-07b — fichiers TLS et authentification (PREP)
+[OBSERVED] registry:3 téléchargée, digest sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c, à utiliser pour le lancement. Précontrôles non communiqués. Si htpasswd absent, installer uniquement apache2-utils sur ENV-01 (`sudo apt-get install --no-install-recommends apache2-utils` ; actualiser index si nécessaire). Sur Bash, contrôles intégrés avant toute création :
+```bash
+(
+  set -e
+  umask 077
+  command -v openssl
+  command -v htpasswd
+  test -z "$(docker ps -aq --filter name=cloudshop-registry)"
+  test -z "$(docker volume ls -q --filter name=cloudshop-registry)"
+  test -z "$(ss -lntH 'sport = :15000')"
+  test ! -e /etc/docker/certs.d/127.0.0.1:15000
+  mkdir "$HOME/.cloudshop-registry"
+  cd "$HOME/.cloudshop-registry"
+  mkdir tls auth
+
+  openssl req -x509 -newkey rsa:3072 -nodes -sha256 -days 90 \
+    -keyout ca.key -out ca.crt -subj '/CN=CloudShop Lab CA' \
+    -addext 'basicConstraints=critical,CA:TRUE' \
+    -addext 'keyUsage=critical,keyCertSign,cRLSign'
+
+  openssl req -new -newkey rsa:2048 -nodes \
+    -keyout tls/registry.key -out registry.csr -subj '/CN=127.0.0.1'
+
+  openssl x509 -req -in registry.csr -CA ca.crt -CAkey ca.key \
+    -CAcreateserial -out tls/registry.crt -days 30 -sha256 \
+    -extfile <(printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:127.0.0.1\n')
+
+  htpasswd -Bc auth/htpasswd cloudshop
+
+  openssl verify -CAfile ca.crt -verify_ip 127.0.0.1 tls/registry.crt
+  echo REGISTRY_SECURITY_FILES_READY
+)
+```
+Choisir un mot de passe fictif unique, saisir localement au prompt htpasswd, ne pas communiquer ni afficher les fichiers secrets. En cas d'erreur ne pas rejouer le bloc sur dossier partiellement créé ; transmettre uniquement erreur expurgée. Attendu tls/registry.crt: OK et REGISTRY_SECURITY_FILES_READY. CA durée 90 jours, certificat 30 jours (lab), CA privée hors montage TLS. Étape suivante : installer CA dédiée /etc/docker/certs.d/127.0.0.1:15000/ca.crt et lancer registre par digest, port loopback, authentification et tests réseau ; non exécuté. Sources officielles https://distribution.github.io/distribution/about/deploying/ et https://distribution.github.io/distribution/about/configuration/ et https://docs.docker.com/engine/security/certificates/.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
