@@ -272,3 +272,22 @@ PY
 )
 ```
 Attendu : deux Services et endpoints, DNS commandes résout ClusterIP, HTTP 200 health/produits/commande, 3 produits, total_cents=5000, version 1.0, instance Commandes correspondant au pod courant, logs POST sur les deux. Si erreur, ne pas rejouer expose (service possiblement créé) ; transmettre sortie, diagnostiquer l'étape précise. Suite : port-forward catalogue loopback 18083 et accès client, scale et récupération pod. Aucune suppression ni mesure de pic à cette étape.
+
+## K3D-02c — trafic interne et commande observés (24/11/2026)
+[OBSERVED] Service catalogue exposé en ClusterIP 10.43.169.176:8080, EndpointSlice catalogue-j8nr8 -> 10.42.1.5. Service commandes inchangé 10.43.125.173:8080, EndpointSlice commandes-5z54k -> 10.42.3.5. DNS commandes résout exactement 10.43.125.173. GET commandes /health HTTP 200, GET catalogue /api/products HTTP 200 (P01 Clavier 2500, P02 Souris 1500, P03 Casque 4000 centimes), POST catalogue /api/orders HTTP 200, P01 quantité 2 total_cents 5000, order_version 1.0, order_instance commandes-f6f9f8774-gpr6b, message Commande simulée acceptée. Logs Catalogue instance catalogue-567c68546d-s6njg GET /api/products 200 0.12ms et POST /api/orders 200 38.02ms ; Commandes POST /internal/orders 200 0.23ms ; probes santé 200. Durées applicatives ponctuelles, pas benchmark ni mesure isolée de latence réseau. K3D-02c EXECUTED_PASS : DNS, service et trafic métier inter-nœuds logiques. Aucun accès navigateur/port-forward ni scaling encore observés. 
+
+## K3D-03 — accès contrôlé depuis Windows (NEXT)
+[PREPARED] Pas de NodePort ni exposition publique. Garder Service catalogue ClusterIP. Sur terminal SSH ENV-01, vérifier port local 18083 et démarrer au premier plan :
+```bash
+ss -lntH 'sport = :18083'
+kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" -n cloudshop port-forward --address 127.0.0.1 service/catalogue 18083:8080
+```
+Si port occupé, ne pas lancer port-forward et signaler. Attendu Forwarding from 127.0.0.1:18083 -> 8080. Garder terminal ouvert. Sur Windows PowerShell distinct, utiliser le même hôte SSH ENV-01 et le port 2282 déjà observé dans CS-01b, remplacer le placeholder par l'adresse réellement utilisée (ne pas publier IP privée dans Git) :
+```powershell
+ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28083:127.0.0.1:18083 ben@HOTE_SSH_ENV01
+```
+Laisser ouvert ; sur autre PowerShell :
+```powershell
+curl.exe -sS -i http://127.0.0.1:28083/health
+```
+Puis saisir manuellement http://127.0.0.1:28083/ dans navigateur et commander Clavier x2. Attendu HTTP 200 et 50 EUR, deux instances Pod distinctes, version 1.0. Communiquer sortie et capture recadrée sans informations privées. Le port-forward vers Service sélectionne un Pod, ne démontre pas la répartition entre replicas. Ce chemin d'accès est temporaire ; Ctrl+C dans les deux terminaux dédiés pour arrêter les tunnels seulement, pas les workloads. Ne pas changer firewall/VPN/HAProxy. Si erreur, transmettre celle-ci sans rejouer création de Service. Après preuve, scale et auto-réparation, mesurer ressources. Aucun PASS anticipé.

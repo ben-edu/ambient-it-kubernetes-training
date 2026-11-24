@@ -54,3 +54,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 24/11] K3D-02a import et présence via Node.status.images sur trois nodes PASS ; K3D-02b manifeste initial PREPARED, déploiement non exécuté. Aucun dimensionnement final.
 
 [OBSERVED 24/11] K3D-02b PASS déploiement initial et placement sur deux nodes logiques ; K3D-02c Service catalogue et test métier PREPARED. P3/P6 non clôturées.
+
+[OBSERVED 24/11] K3D-02c PASS DNS/Service/commande métier inter-nœuds, deux logs confirmés. K3D-03 accès contrôlé navigateur PREPARED. Aucun test de scaling ni dimensionnement final.
