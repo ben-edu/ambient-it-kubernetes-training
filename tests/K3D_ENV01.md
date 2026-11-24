@@ -135,3 +135,92 @@ kubectl --kubeconfig "$HOME/.cloudshop-kubeconfig" get nodes \
   | grep -E '^(k3d-cloudshop-k8s-)|cloudshop-(catalogue|commandes)'
 ```
 Attendu : noms des 3 nœuds et références Catalogue/Commandes 1.0 rapportées sous chacun. Une absence dans la liste n'est pas une preuve d'absence du cache (limites de nombre de noms/images et délai de mise à jour). Si contrôle incomplet, ne pas prolonger les vérifications auxiliaires : proposer une vérification fonctionnelle par pods ciblés avec imagePullPolicy Never sur les nœuds concernés, sans réimport automatique. Ne déclarer PASS qu'avec preuves ; déploiement applicatif après examen. Aucun état de classe validé.
+
+## K3D-02a-api — présence des images confirmée (24/11/2026)
+[OBSERVED] Node.status.images retourne docker.io/library/cloudshop-catalogue:1.0 et docker.io/library/cloudshop-commandes:1.0 pour agent-0, agent-1 et server-0. Six références observées, import 58.143s déjà constaté. K3D-02a EXECUTED_PASS pour import et présence déclarée par kubelet sur les trois nœuds ; les échecs crictl/ctr restent historisés, cause exacte inconnue. Pas de preuve d'exécution ni d'égalité des digests distants par cette lecture. Aucun réimport nécessaire.
+
+## K3D-02b — premier déploiement (NEXT)
+[PREPARED] Deux Deployments 1 replica chacun, Service interne ClusterIP commandes:8080, namespace neuf cloudshop. Artefact [cloudshop-initial.yaml](../labs/day-01/kubernetes/cloudshop-initial.yaml) préparé à partir des routes et valeurs réelles de CloudShop. Images entièrement qualifiées selon Node.status.images et imagePullPolicy Never ; readinessProbe /health locale (ne teste pas la commande métier). Pas de port hôte, pas de Service Catalogue à cette étape, aucun accès externe. Pas d'affinité imposée ni de limite de ressources arbitraire ; placement réel à observer, distribution multi-node non garantie, requests/limits et charge à étudier ensuite. Choix PREP pour reproductibilité, ne préjuge pas des commandes pédagogiques impératives de J1 ni du TP YAML J2. Créer namespace uniquement si absent (create échoue si existant), kubeconfig isolé et endpoint vérifié avant écriture. Le bloc utilise le contenu exact du manifeste versionné, pas de synchronisation Git requise sur VM.
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  kubectl create namespace cloudshop
+  time kubectl apply -f - <<'YAML'
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: commandes
+  namespace: cloudshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: commandes
+  template:
+    metadata:
+      labels:
+        app: commandes
+    spec:
+      containers:
+        - name: commandes
+          image: docker.io/library/cloudshop-commandes:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: commandes
+  namespace: cloudshop
+spec:
+  type: ClusterIP
+  selector:
+    app: commandes
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalogue
+  namespace: cloudshop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalogue
+  template:
+    metadata:
+      labels:
+        app: catalogue
+    spec:
+      containers:
+        - name: catalogue
+          image: docker.io/library/cloudshop-catalogue:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ORDERS_URL
+              value: http://commandes:8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+YAML
+  time kubectl -n cloudshop rollout status deployment/commandes --timeout=120s
+  time kubectl -n cloudshop rollout status deployment/catalogue --timeout=120s
+  kubectl -n cloudshop get deployments,pods,services -o wide
+  kubectl -n cloudshop get endpointslices -l kubernetes.io/service-name=commandes
+)
+```
+Attendu : deux Deployments 1/1, deux Pods Running/Ready, EndpointSlice commandes avec endpoint prêt. En cas d'échec, envoyer erreur et sortie obtenue ; ne pas rejouer le bloc complet, ne pas supprimer le namespace. Rollback éventuel : retirer uniquement les objets de ce manifeste après vérification et accord, conserver cluster et Docker existants. Temps apply et rollout distincts, pas de mesure métier. Ensuite tester DNS/HTTP interne et exposition Catalogue contrôlée, puis scale et placement réel. Aucun PASS nouveau avant sorties.
