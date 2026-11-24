@@ -40,3 +40,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 4. Ne pas dimensionner ni demander les 5 VM avant des mesures réelles ; P1 reste partiellement ouvert pour ENV-02 et les méthodes de reset.
 
 [PREPARED 24/11] [K3D_ENV01](tests/K3D_ENV01.md) : prochaine micro-action K3D-00, lecture seule. Tests Kubernetes et capacité non exécutés ; J1-AM brouillon complet, ressources VM non fixées.
+
+[OBSERVED 24/11 18:30:59] K3D-00 PASS lecture seule, ressources et absence cluster confirmées ; [K3D-01](tests/K3D_ENV01.md) PREPARED, création et mesures à exécuter. Aucun dimensionnement final.
