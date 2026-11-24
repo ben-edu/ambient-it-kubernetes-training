@@ -480,6 +480,38 @@ Si image présente, ne pas écraser le tag : inspect seulement. Attendre sorties
 ```
 Choisir un mot de passe fictif unique, saisir localement au prompt htpasswd, ne pas communiquer ni afficher les fichiers secrets. En cas d'erreur ne pas rejouer le bloc sur dossier partiellement créé ; transmettre uniquement erreur expurgée. Attendu tls/registry.crt: OK et REGISTRY_SECURITY_FILES_READY. CA durée 90 jours, certificat 30 jours (lab), CA privée hors montage TLS. Étape suivante : installer CA dédiée /etc/docker/certs.d/127.0.0.1:15000/ca.crt et lancer registre par digest, port loopback, authentification et tests réseau ; non exécuté. Sources officielles https://distribution.github.io/distribution/about/deploying/ et https://distribution.github.io/distribution/about/configuration/ et https://docs.docker.com/engine/security/certificates/.
 
+### CS-07c — démarrage et accès privé (PREP)
+[OBSERVED] CS-07b fichiers générés et certificat validé. Sur ENV-01 uniquement, contrôler collisions et installer CA dédiée puis lancer :
+```bash
+(
+  set -e
+  test -z "$(docker ps -aq --filter name=cloudshop-registry)"
+  test -z "$(docker volume ls -q --filter name=cloudshop-registry)"
+  test -z "$(ss -lntH 'sport = :15000')"
+  test ! -e /etc/docker/certs.d/127.0.0.1:15000
+  sudo install -D -m 0644 "$HOME/.cloudshop-registry/ca.crt" /etc/docker/certs.d/127.0.0.1:15000/ca.crt
+  docker volume create --label training.cloudshop=true cloudshop-registry-data
+  time docker run -d --name cloudshop-registry --label training.cloudshop=true \
+    -p 127.0.0.1:15000:5000 \
+    --mount type=volume,source=cloudshop-registry-data,target=/var/lib/registry \
+    --mount "type=bind,source=$HOME/.cloudshop-registry/tls,target=/certs,readonly" \
+    --mount "type=bind,source=$HOME/.cloudshop-registry/auth,target=/auth,readonly" \
+    -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/registry.crt \
+    -e REGISTRY_HTTP_TLS_KEY=/certs/registry.key \
+    -e REGISTRY_AUTH=htpasswd \
+    -e REGISTRY_AUTH_HTPASSWD_REALM='CloudShop Lab' \
+    -e REGISTRY_AUTH_HTPASSWD_PATH=/auth/htpasswd \
+    registry@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c
+)
+```
+Aucune modification de daemon.json, aucun redémarrage Docker. Les fichiers privés restent hors Git, seule la CA publique est copiée dans certs.d, pas de clé CA dans le conteneur. Le volume est dédié au registre. Si erreur, ne pas répéter le bloc : inspecter l'état et conserver les ressources.
+```bash
+docker ps -a --filter name=cloudshop-registry
+curl --cacert "$HOME/.cloudshop-registry/ca.crt" --max-time 5 -sS -w '\nHTTP %{http_code}\n' https://127.0.0.1:15000/v2/
+curl --cacert "$HOME/.cloudshop-registry/ca.crt" --max-time 10 -sS --user cloudshop -w '\nHTTP %{http_code}\n' https://127.0.0.1:15000/v2/
+```
+Attendu : conteneur Up, port loopback 15000, TLS validé, 401 sans identifiant, 200 avec authentification interactive. Le dernier curl demande le mot de passe ; ne pas le communiquer. En cas de problème transmettre les erreurs et état, sans clés ni hashes. Pas de -k. La CA installée est limitée au registre ; pas de modification de confiance système globale. Ensuite CS-07d docker login/tag/push/pull avec contrôle digest ; pas encore exécuté. Registre non joignable directement par les nodes k3d via leur loopback.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
