@@ -590,6 +590,14 @@ docker volume ls --filter label=training.cloudshop=true
 ```
 Commandes en lecture seule. docker system df = agrégats de tout le moteur, docker stats = échantillon ponctuel ciblé, pas un pic. Candidat routefix et registre sont des surcoûts PREP séparés, pas le minimum applicatif. Inventaire inclut anciens conteneurs et volume registre ; garder toutes les ressources jusqu'à proposition de reset explicite. Les mesures de replay et du cluster/observabilité restent à faire ; aucune demande de dimensionnement VM fondée sur ces seuls chiffres.
 
+### CS-08a — contrôle avant accord de reset (PREP)
+[OBSERVED] CS-09a inventaire et stats ponctuelles consignés. Trois sauvegardes Exited(137) ; ne pas assimiler à OOM sans preuve. Code Python PID1 sans traitement SIGTERM explicite ; hypothèse de stop forcé à contrôler. Lecture seule :
+```bash
+docker inspect --format '{{.Name}} ID={{.Id}} State={{.State.Status}} Exit={{.State.ExitCode}} OOM={{.State.OOMKilled}} StopSignal={{.Config.StopSignal}} Label={{index .Config.Labels "training.cloudshop"}}' cloudshop-monolith-before-routefix cloudshop-catalogue-before-config cloudshop-commandes-before-upgrade cloudshop-monolith cloudshop-catalogue cloudshop-commandes cloudshop-monolith-routefix
+docker network inspect cloudshop-lab --format '{{range .Containers}}{{println .Name .IPv4Address}}{{end}}'
+```
+Proposition à valider avant écriture : préserver registre/volume/fichiers TLS/CA, images et trois sauvegardes arrêtées ; reset ciblé des conteneurs applicatifs actifs et réseau selon membres constatés, puis replay chronométré. Si réseau encore requis par sauvegardes, conserver ou utiliser réseau de replay isolé après accord ; noter si reset réseau non démontré. Aucun rm/prune/arrêt à cette étape. Ne pas corriger l'application ni modifier tags déjà publiés sur simple hypothèse.
+
 ### Mesures et reset (CS-08/09)
 Avant/pendant/après : free -h, df -h /, docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}', docker image ls, time, docker inspect ciblé. Échantillons instantanés ≠ pic ; enregistrer fréquence et charge de mesure lors du replay. Ne pas extrapoler J3. Reset seulement après accord, confirmer les labels par inspect :
 ```bash
