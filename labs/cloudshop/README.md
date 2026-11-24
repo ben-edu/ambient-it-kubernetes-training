@@ -359,7 +359,28 @@ Explication : -f sélectionne le Dockerfile, --build-arg transmet la version à 
 docker image inspect cloudshop-commandes:1.0 cloudshop-commandes:1.1 --format 'Tags={{.RepoTags}} ID={{.Id}} Size={{.Size}} User={{.Config.User}}'
 docker run --rm --entrypoint cat cloudshop-commandes:1.1 /app/VERSION
 ```
-Le dernier run est un conteneur éphémère de contrôle, sans réseau publié, supprimé par --rm ; il lit le fichier VERSION sans lancer le serveur. Attendu : IDs d'images distincts, VERSION 1.1. Aucun arrêt de service. [OBSERVED 24/11] Tags distincts présents, 1.1 ID c1fdccc8708d, temps et VERSION non fournis ; vérifier VERSION avant CS-05b. Message v1.1 complet : « Commande simulée acceptée — Merci pour votre commande ». Le remplacement d'un seul conteneur n'est pas une mise à jour sans interruption garantie.
+Le dernier run est un conteneur éphémère de contrôle, sans réseau publié, supprimé par --rm ; il lit le fichier VERSION sans lancer le serveur. Attendu : IDs d'images distincts, VERSION 1.1. Aucun arrêt de service. [OBSERVED 24/11] Tags distincts présents, 1.1 ID c1fdccc8708d, temps de build non fourni ; /app/VERSION=1.1 confirmé par conteneur éphémère. Message v1.1 complet : « Commande simulée acceptée — Merci pour votre commande ». Le remplacement d'un seul conteneur n'est pas une mise à jour sans interruption garantie.
+
+### CS-05b — remplacement indépendant de Commandes
+[PREP] Vérifier état initial :
+```bash
+docker ps -a --filter name=cloudshop-commandes
+docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-commandes
+docker image ls --filter reference='cloudshop-commandes:*'
+```
+Continuer seulement si Catalogue d0d399b4fa44 et Commandes dd9d0c0ee7b8 actifs, image 1.1 c1fdccc8708d présente, nom cloudshop-commandes-before-upgrade absent. [CLASS/TP] Arrêter et remplacer uniquement Commandes :
+```bash
+time docker stop cloudshop-commandes &&
+docker rename cloudshop-commandes cloudshop-commandes-before-upgrade &&
+time docker run -d --name cloudshop-commandes --network cloudshop-lab --network-alias commandes --label training.cloudshop=true cloudshop-commandes:1.1
+```
+L'ancien conteneur est conservé pour retour arrière. time relève les durées des commandes, pas la durée exacte de panne. Le même alias DNS permet à Catalogue de conserver son URL interne. Pas de publication de port. Ne pas continuer si une commande échoue ; transmettre l'état. [Validation PREP] :
+```bash
+docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-commandes cloudshop-commandes-before-upgrade
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+```
+Attendu : même ID Catalogue, image et configuration Formation Kubernetes ; nouveau conteneur Commandes et image c1fdccc8708d, réponse HTTP 200, total_cents 5000, order_version 1.1, message « Commande simulée acceptée — Merci pour votre commande ». Actualiser navigateur 28081 et commander Clavier x2. Si erreur, inspecter état/logs avant retour arrière : si nouveau conteneur créé, l'arrêter et le renommer sous un nom libre ; renommer ancien conteneur cloudshop-commandes-before-upgrade en cloudshop-commandes et le démarrer, vérifier alias et HTTP. Ne pas supprimer les sauvegardes. CS-05b non exécuté à la rédaction.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
