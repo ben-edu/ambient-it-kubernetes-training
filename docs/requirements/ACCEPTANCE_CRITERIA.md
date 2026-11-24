@@ -41,3 +41,5 @@ Appliquer les tests de [DELIVERY_ARCHITECTURE](../pedagogy/DELIVERY_ARCHITECTURE
 
 ## Gate visuel renforcé — 24/11/2026
 S01–S08 v0.1 rejetées. Exiger objets reconnaissables, image dominante utile, relation lisible sans paragraphe, texte limité à labels/titre, cohérence avec preuve et script ; inspection du rendu, puis validation explicite de l'échantillon v0.2 avant J1-AM-03. Le modèle officiel reste à inspecter. Pas de validation présumée.
+
+[DECISION 24/11] Accord global de poursuite S01–S08 v0.2.1 après consultation, réserve esthétique explicite ; gate de production finale et modèle officiel restent ouverts. Ne pas imposer nouvel arrêt pour la même revue, mais maintenir contrôle visuel de chaque livraison.

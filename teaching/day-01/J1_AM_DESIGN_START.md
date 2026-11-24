@@ -28,3 +28,6 @@ J1-AM-01 — accueil, 15 min. Reprendre script provisoire du runbook, en faire u
 
 ## Revue visuelle (24/11)
 [OBSERVED] v0.1 rejetée ; v0.2 S01–S08 proposée avec illustrations dominantes. Les 30 minutes conçues restent en brouillon, non approuvées visuellement. Revue avant J1-AM-03.
+
+## J1-AM-03
+[DRAFT] [Séquence complète](factors/STORYBOARD.md) 30 min, 12 facteurs et extraction. 60/210 minutes conçues, non répétées. S01–S08 acceptées pour poursuivre seulement, qualité à améliorer. Suite Docker.

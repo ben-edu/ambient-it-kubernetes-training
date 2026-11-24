@@ -119,3 +119,6 @@ Règles de révision :
 
 ## Revue visuelle prioritaire — 24/11
 [OBSERVED] Le formateur refuse les maquettes v0.1, trop textuelles. [DRAFT] S01–S08 v0.2 refondues avec pictogrammes concrets et scènes CloudShop ; [design renforcé](../docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Ne pas poursuivre J1-AM-03 avant acceptation de cet échantillon. Aucun changement de contenu technique, script ou temps ; modèle officiel reste à inspecter.
+
+## J1-AM-03 — conception active (24/11)
+[DECISION] Accord de poursuite malgré réserves visuelles sur S01–S08. [DRAFT] [Storyboard](day-01/factors/STORYBOARD.md), [script FR](day-01/factors/SCRIPT_FR.md), [guide FA](day-01/factors/GUIDE_FA.md), [repères](day-01/factors/REPERE_APPRENANT.md), [correction](day-01/factors/CORRECTION_FR.md). 7 slides S09–S15, 20 min facteurs et 10 min extraction. Pas de terminal. Temps/gates non validés. Suite J1-AM-04.
