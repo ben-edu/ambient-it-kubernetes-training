@@ -359,7 +359,7 @@ Explication : -f sélectionne le Dockerfile, --build-arg transmet la version à 
 docker image inspect cloudshop-commandes:1.0 cloudshop-commandes:1.1 --format 'Tags={{.RepoTags}} ID={{.Id}} Size={{.Size}} User={{.Config.User}}'
 docker run --rm --entrypoint cat cloudshop-commandes:1.1 /app/VERSION
 ```
-Le dernier run est un conteneur éphémère de contrôle, sans réseau publié, supprimé par --rm ; il lit le fichier VERSION sans lancer le serveur. Attendu : IDs d'images distincts, VERSION 1.1. Aucun arrêt de service. Attendre sorties avant CS-05b. Message v1.1 complet : « Commande simulée acceptée — Merci pour votre commande ». Le remplacement d'un seul conteneur n'est pas une mise à jour sans interruption garantie.
+Le dernier run est un conteneur éphémère de contrôle, sans réseau publié, supprimé par --rm ; il lit le fichier VERSION sans lancer le serveur. Attendu : IDs d'images distincts, VERSION 1.1. Aucun arrêt de service. [OBSERVED 24/11] Tags distincts présents, 1.1 ID c1fdccc8708d, temps et VERSION non fournis ; vérifier VERSION avant CS-05b. Message v1.1 complet : « Commande simulée acceptée — Merci pour votre commande ». Le remplacement d'un seul conteneur n'est pas une mise à jour sans interruption garantie.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash

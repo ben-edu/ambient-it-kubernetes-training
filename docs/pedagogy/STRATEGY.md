@@ -28,6 +28,9 @@ J1-AM : accueil, trois notions (monolithe/microservices, les 12 facteurs officie
 
 Les six catégories sont obligatoires à l'échelle du cours, indexées pour chaque demi-journée avec réutilisation des ressources communes. Ne jamais réduire la livraison à PPTX + script. QCM, support numérique, Digiforma et obligations du guide conservés.
 
+## Niveau de détail obligatoire des ressources
+[DECISION 24/11/2026] Appliquer l'[exigence de conception détaillée](../../PROJECT_RULES.md) : script oral français intégral par séquence/slide, préparation persane du formateur, déroulé précis des actions et interactions, explication des commandes, diagnostic, transitions et temps. Les phrases provisoires du chat ne sont pas des scripts livrables. Double gate technique et pédagogique distinct ; répétition et approbation explicite.
+
 ## Réalisation
 Stratégie approuvée → spécification/architecture CloudShop → scénario et prototype minimal → exécution réelle/mesures/correction/répétition → storyboard visuel et script → six ressources → contrôle qualité → répétition générale/livraison. Itérer scénario et laboratoire dès le début ; pas de PPTX final avant preuves des TP associés. Anticiper tests lourds J3 pour dimensionnement et échéance 30/11. Roadmap P0–P10 conservée.
 Chaque notion/TP : pourquoi, quoi, comment, vérification, diagnostic. Démo guidée avant autonomie ; prédire → manipuler → observer → expliquer → vérifier. Une idée nouvelle à la fois. PREP distinct de CLASS ; aucun PASS sans preuves réelles, mesurer durée/CPU/RAM/disque et reset, répéter état propre. Temps provisoires, pauses et émargement à cadrer ; pas de pratique fictive.

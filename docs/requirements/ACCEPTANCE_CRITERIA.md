@@ -32,3 +32,6 @@ Seulement quand les tests PASS documentés, supports finalisés, accès prestata
 - Les six ressources de [STRATEGY](../pedagogy/STRATEGY.md) sont présentes, indexées et cohérentes par demi-journée : PPTX, script oral avec IDs slides, guide pédagogique, TP apprenant, corrigé séparé, environnement reproductible.
 - [VISUAL_DESIGN_SYSTEM](../pedagogy/VISUAL_DESIGN_SYSTEM.md) appliqué en théorie et TP ; échantillon approuvé avant production en série ; inspection de chaque slide rendue et des guides, provenance/licences, contraste, exactitude et cohérence, aucune fausse capture.
 - Formateur approuve explicitement la version finale après répétition ; la production d'un fichier ne suffit pas.
+
+## Gate de maîtrise du formateur — décision 24/11/2026
+Indépendant du gate technique : vérifier couverture du script oral français complet par slide/séquence, explications persanes, actions et visuels synchronisés, commandes utiles expliquées, interactions, réponses attendues, correction, plan B, transitions et temps. Répétition du déroulé par le formateur et approbation explicite ; des phrases isolées ou des sorties de commandes ne suffisent pas. Pas de validation présumée. Voir PROJECT_RULES.md.

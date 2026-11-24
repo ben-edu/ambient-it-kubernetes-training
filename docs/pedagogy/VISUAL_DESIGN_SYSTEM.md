@@ -9,7 +9,7 @@
 - Même Catalogue de l'architecture à Docker, Kubernetes, mises à jour et observabilité. Révélation progressive si utile ; alternative statique PDF. Ne pas présenter maquette/simulation comme capture réelle. Bibliothèque teaching/assets : SVG éditables, exports PNG, provenance/licence/version, texte alternatif ; logos officiels et images externes avec droits vérifiés.
 
 ## Storyboard / TP
-Chaque slide : ID, ID officiel, objectif, message, composition/visuel, source, progression, phrase orale, question, lien TP et preuve si résultat testé. Réutiliser le langage visuel dans les guides.
+Chaque slide : ID, ID officiel, objectif, message, composition/visuel, source, progression, renvoi au script oral français intégral synchronisé (pas une phrase isolée), gestes, question et réponse attendue, transition, lien TP et preuve si résultat testé. Réutiliser le langage visuel dans les guides.
 TP : objectif, diagramme état initial, prédiction, commande exacte copiable/cible/effet, diagramme état attendu, preuve réelle annotée, analyse et diagnostic/reset. Corrigé séparé ; distinguer attendu, simulation et constaté.
 
 ## Gate visuel

@@ -3,6 +3,14 @@
 ## Décision applicable dès le 24/11/2026
 [STRATEGY](docs/pedagogy/STRATEGY.md) et [VISUAL_DESIGN_SYSTEM](docs/pedagogy/VISUAL_DESIGN_SYSTEM.md) obligatoires : CloudShop fil rouge, unité demi-journée ; J1-AM trois thèmes théoriques visuels puis cinq thèmes Docker intégrés, pas de terminal avant TP hors contrôle accès. Cycles courts à l'intérieur des TP et autres séquences, non un TP par notion. Six ressources distinctes obligatoires, storyboard, échantillon visuel validé, contrôle de chaque slide rendue. Cette décision prime les formulations antérieures incompatibles sans modifier le syllabus.
 
+## Exigence impérative de conception détaillée — décision du formateur du 24/11/2026
+Un extrait de deux lignes, une phrase illustrative ou le texte de la slide ne constitue jamais un script oral complet. Les explications courtes pendant les essais sont des notes provisoires, non des ressources livrables. Pour chaque demi-journée, concevoir chaque séquence et chaque slide dans l'ordre réel de classe, avec IDs canoniques et temps prévus (puis mesurés en répétition).
+- Préparation du formateur en persan : compréhension du mécanisme, prérequis, pourquoi/quoi/comment, limites, interprétation des sorties, erreurs fréquentes et réponses aux questions.
+- Script oral français intégral, naturel, de niveau linguistique accessible au formateur : introduction, explication progressive, exemples concrets, transitions, questions exactes, réponses attendues et reformulations. Pas de résumé elliptique à compléter au dernier moment ; contenu proportionné au temps et au rôle de chaque slide.
+- Mise en scène synchronisée : ce qui est dit, montré, dessiné, révélé, cliqué ou exécuté, avec identifiants des slides et visuels, actions du formateur et des apprenants distinctes, pauses, prédictions et vérifications.
+- Démonstrations/TP : état initial, commandes essentielles exactes et options expliquées, commandes PREP et validation séparées, résultats attendus et constatés distingués, erreurs/dépannage, plan B, critères de réussite et correction séparée.
+- Double gate indépendant : validation technique réelle du lab ET capacité du formateur à expliquer et conduire chaque séquence en français lors d'une répétition. Aucun support final accepté sur la base d'un test technique seul ; aucun script validé parce qu'une courte phrase figure dans le chat. Relecture et approbation explicites du formateur. Les six ressources, le syllabus et le timing canonique restent obligatoires.
+
 ## Source of truth et provenance
 1. **GitHub privé est le référentiel de travail**. Les chats sont des interfaces, pas des archives fiables. Chaque décision durable va dans un fichier.
 2. **Sources officielles externes restent les références contractuelles** ; le dépôt contient une interprétation/traçabilité et peut nécessiter une relecture des pièces originales. Ne pas modifier le programme contractuel.
