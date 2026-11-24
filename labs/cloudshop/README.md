@@ -165,6 +165,30 @@ fi
 ```
 Ne pas arrêter le conteneur actif ; attendre preuve de build avant test sur port loopback distinct et remplacement contrôlé. Correctif non validé. 
 
+### CS-01d — régression HTTP du candidat (PREP hors classe)
+[OBSERVED] Build candidat réussi (11.208 s), ID 7d02baff8247 ; voir journal. Sur ENV-01, vérifier le nom et le port :
+```bash
+docker ps -a --filter name=cloudshop-monolith-routefix
+ss -lntH 'sport = :18082'
+```
+Si aucun conteneur homonyme et port libre :
+```bash
+time docker run -d --name cloudshop-monolith-routefix --label training.cloudshop=true -p 127.0.0.1:18082:8080 cloudshop-monolith:1.0-routefix
+sleep 2
+docker ps --filter name=cloudshop-monolith
+```
+Puis tester, sans `--fail` pour observer également le 404 attendu :
+```bash
+BASE_URL=http://127.0.0.1:18082
+for route in '/' '/?utm_source=chatgpt.com' '/health?probe=1' '/api/products?probe=1' '/inconnue?probe=1'; do
+  printf '%s ' "$route"
+  curl -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code} | %{content_type}\n' "$BASE_URL$route"
+done
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' "$BASE_URL/api/orders?probe=1"
+docker logs --tail 10 cloudshop-monolith-routefix
+```
+Attendu : 200 HTML pour les deux premières routes, 200 JSON pour health et products, 404 pour inconnue, commande HTTP 200 avec total_cents=5000 et instance du candidat. Conserver ancien monolithe actif ; aucune modification de VPN, tunnel, pare-feu ou tag existant. Retour arrière si nécessaire : `docker stop cloudshop-monolith-routefix` (arrêt du candidat uniquement, ne pas exécuter avant preuve). Attendre sorties avant remplacement. Aucun résultat CS-01d observé à la rédaction.
+
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
 time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
