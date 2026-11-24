@@ -243,6 +243,25 @@ docker inspect --format 'ID={{.Id}} Image={{.Image}} Status={{.State.Status}}' c
 ```
 Le curl après stop doit échouer avec HTTP 000 (pas un statut HTTP serveur) ; continuer au start. Si stop échoue, interrompre et transmettre erreur. Si start réussit mais app pas encore prête, vérifier logs et retester après quelques secondes. Attendu : 200 après reprise, total 5000 centimes, même ID avant/après. Comparer exit code et OOMKilled ; ne pas déduire OOM de 137 seul. Aucun autre conteneur arrêté ou supprimé. Rétablissement par docker start du principal si nécessaire. Attendre preuves avant CS-03.
  
+### CS-03a — précontrôle et build des deux services 1.0
+[OBSERVED] CS-01f/CS-02 déclarés conformes par le formateur, sorties absentes ; revalidation requise pour clôture et mesures. Ne pas bloquer CS-03. Sur ENV-01 :
+```bash
+cd ~/ambient-it-kubernetes-training/labs/cloudshop
+git status --short
+git merge-base --is-ancestor d8aa4d23e70854e4828c82b820b9b15ed24585ce HEAD && echo ROUTE_FIX_PRESENT
+docker ps -a --filter name=cloudshop
+docker network ls --filter name=cloudshop-lab
+docker image ls --filter reference='cloudshop-catalogue:*' --filter reference='cloudshop-commandes:*'
+ss -lntH 'sport = :18081'
+```
+Si arbre propre, ROUTE_FIX_PRESENT, aucun conteneur cible Catalogue/Commandes, réseau cloudshop-lab absent, port 18081 libre et tags 1.0 absents :
+```bash
+time docker build --progress=plain -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 . &&
+time docker build --progress=plain -f Dockerfile.commandes -t cloudshop-commandes:1.0 . &&
+docker image inspect cloudshop-catalogue:1.0 cloudshop-commandes:1.0 --format 'Tags={{.RepoTags}} ID={{.Id}} Size={{.Size}} User={{.Config.User}} Architecture={{.Architecture}}'
+```
+Ne pas écraser de tag existant ; si collision transmettre état. Conserver monolithe et sauvegardes. Attendre sorties de build avant réseau et run. Version 1.1 réservée à CS-05. Le digest Python est déjà fixé par défaut dans les Dockerfiles ; pas de variable BASE_IMAGE requise pour ces commandes.
+
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
 time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
