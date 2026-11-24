@@ -307,7 +307,40 @@ Sur Windows, ouvrir un second PowerShell et garder le premier tunnel actif :
 ```powershell
 ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28081:127.0.0.1:18081 ben@<hote-SSH-ENV01>
 ```
-Même hôte et chemin SSH autorisés que pour 28080. URL manuelle http://127.0.0.1:28081/ ; choisir Clavier x2, Commander, capture expurgée : microservices, Catalogue 39b4ad91ef5a, Commandes dd9d0c0ee7b8, 50 EUR. Aucun changement VPN/pare-feu. Garder les deux tunnels pour comparaison ; attendre preuve avant CS-04.
+Même hôte et chemin SSH autorisés que pour 28080. URL manuelle http://127.0.0.1:28081/ ; choisir Clavier x2, Commander, capture expurgée : microservices, Catalogue 39b4ad91ef5a, Commandes dd9d0c0ee7b8, 50 EUR. Aucun changement VPN/pare-feu. Garder les deux tunnels pour comparaison. [OBSERVED — déclaration utilisateur] Tunnel 28080 rétabli, deux boutiques accessibles ; preuves A/B, POST interne, stats et capture commande B encore ouvertes, à compléter au replay ; progression CS-04 autorisée sans clôturer CS-03.
+
+### CS-04 — configuration externe sans rebuild
+Avant changement :
+```bash
+docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-commandes
+curl -sS --max-time 5 http://127.0.0.1:18081/info
+echo
+docker stats --no-stream cloudshop-monolith cloudshop-catalogue cloudshop-commandes
+```
+Si état conforme et services actifs, recréer uniquement Catalogue ; interruption courte volontaire :
+```bash
+(
+  set -e
+  test "$(docker inspect --format '{{.Id}}' cloudshop-catalogue | cut -c1-12)" = 39b4ad91ef5a
+  test "$(docker inspect --format '{{.Id}}' cloudshop-commandes | cut -c1-12)" = dd9d0c0ee7b8
+  test "$(docker image inspect --format '{{.Id}}' cloudshop-catalogue:1.0)" = sha256:ae52b6767306d29aef90201619f0dc1cdae6d67a4edf624b27a2b757884fe54e
+  if docker container inspect cloudshop-catalogue-before-config >/dev/null 2>&1; then
+    echo 'Backup name already exists; stop'
+    exit 1
+  fi
+  time docker stop cloudshop-catalogue
+  docker rename cloudshop-catalogue cloudshop-catalogue-before-config
+  time docker run -d --name cloudshop-catalogue --network cloudshop-lab --label training.cloudshop=true -p 127.0.0.1:18081:8080 -e SHOP_MESSAGE='Formation Kubernetes' cloudshop-catalogue:1.0
+)
+```
+Après démarrage :
+```bash
+docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-catalogue-before-config cloudshop-commandes
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
+docker logs --tail 5 cloudshop-catalogue
+```
+Attendu : image Catalogue inchangée ae52b6767306, nouvel ID conteneur, Commandes inchangé dd9d0c0ee7b8, /info shop_message=Formation Kubernetes et POST 200 total 5000. Actualiser navigateur 28081, commander Clavier x2 et capture ; monolithe 28080 inchangé. En cas d'erreur transmettre état avant rollback ; ancien Catalogue conservé, aucun rm. CS-04 non exécuté à la rédaction.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
