@@ -340,7 +340,26 @@ curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18081/api/orders
 docker logs --tail 5 cloudshop-catalogue
 ```
-Attendu : image Catalogue inchangée ae52b6767306, nouvel ID conteneur, Commandes inchangé dd9d0c0ee7b8, /info shop_message=Formation Kubernetes et POST 200 total 5000. Actualiser navigateur 28081, commander Clavier x2 et capture ; monolithe 28080 inchangé. En cas d'erreur transmettre état avant rollback ; ancien Catalogue conservé, aucun rm. CS-04 non exécuté à la rédaction.
+Attendu : image Catalogue inchangée ae52b6767306, nouvel ID conteneur, Commandes inchangé dd9d0c0ee7b8, /info shop_message=Formation Kubernetes et POST 200 total 5000. Actualiser navigateur 28081, commander Clavier x2 et capture ; monolithe 28080 inchangé. En cas d'erreur transmettre état avant rollback ; ancien Catalogue conservé, aucun rm. [OBSERVED 24/11] CS-04 critères techniques validés ; capture et mesures à relever.
+
+### CS-05a — préparer une version indépendante
+Objectif CLASS/TP : distinguer configuration au lancement (docker run -e, CS-04) et création d'une version d'image (docker build --build-arg). Le code métier est fourni. Le formateur demande : peut-on changer Commandes sans reconstruire ni recréer Catalogue ? Précontrôle PREP :
+```bash
+cd ~/ambient-it-kubernetes-training/labs/cloudshop
+docker ps -a --filter name=cloudshop-commandes
+docker image ls --filter reference='cloudshop-commandes:*'
+docker inspect --format '{{.Name}} ID={{.Id}} Image={{.Image}} State={{.State.Status}}' cloudshop-catalogue cloudshop-commandes
+```
+Si services conformes, tag 1.1 absent :
+```bash
+time docker build --progress=plain -f Dockerfile.commandes --build-arg APP_VERSION=1.1 -t cloudshop-commandes:1.1 .
+```
+Explication : -f sélectionne le Dockerfile, --build-arg transmet la version à la construction, -t nomme l'image, . est le contexte. --progress=plain et time servent aux mesures PREP. Contrôler :
+```bash
+docker image inspect cloudshop-commandes:1.0 cloudshop-commandes:1.1 --format 'Tags={{.RepoTags}} ID={{.Id}} Size={{.Size}} User={{.Config.User}}'
+docker run --rm --entrypoint cat cloudshop-commandes:1.1 /app/VERSION
+```
+Le dernier run est un conteneur éphémère de contrôle, sans réseau publié, supprimé par --rm ; il lit le fichier VERSION sans lancer le serveur. Attendu : IDs d'images distincts, VERSION 1.1. Aucun arrêt de service. Attendre sorties avant CS-05b. Message v1.1 complet : « Commande simulée acceptée — Merci pour votre commande ». Le remplacement d'un seul conteneur n'est pas une mise à jour sans interruption garantie.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
