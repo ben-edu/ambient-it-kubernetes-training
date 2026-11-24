@@ -219,8 +219,30 @@ docker inspect --format 'ID={{.Id}} Image={{.Image}} Status={{.State.Status}}' c
 curl -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code} | %{content_type}\n' 'http://127.0.0.1:18080/?utm_source=chatgpt.com'
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' 'http://127.0.0.1:18080/api/orders'
 ```
-Attendu : nouvelle instance sur 18080, image 7d02baff8247, HTML 200 avec query, commande 5000 centimes 200. Refaire navigateur avec tunnel existant. Aucun push, aucun rm, candidat 18082 conservé jusqu'à confirmation. Si erreur, arrêter et transmettre sorties ; rollback après vérification état : arrêter/renommer nouveau conteneur si créé, restaurer nom ancien conteneur, retagger 1.0-before-routefix en 1.0, docker start ancien. Pas de rollback automatique ni suppression globale. CS-02 stop/start reste distinct. Aucun résultat CS-01e observé à la rédaction.
+Attendu : nouvelle instance sur 18080, image 7d02baff8247, HTML 200 avec query, commande 5000 centimes 200. Refaire navigateur avec tunnel existant. Aucun push, aucun rm, candidat 18082 conservé jusqu'à confirmation. Si erreur, arrêter et transmettre sorties ; rollback après vérification état : arrêter/renommer nouveau conteneur si créé, restaurer nom ancien conteneur, retagger 1.0-before-routefix en 1.0, docker start ancien. Pas de rollback automatique ni suppression globale. CS-02 stop/start reste distinct. [OBSERVED] Promotion HTTP réussie, voir journal ; navigateur final à confirmer, ancien Exited 137 à diagnostiquer.
 
+### CS-01f / CS-02 — navigateur final et cycle de vie
+Confirmer dans le navigateur Windows, via tunnel existant, http://127.0.0.1:28080/?utm_source=chatgpt.com ; Clavier x2, confirmation 50 EUR, instance 560ffe69779f. Puis sur ENV-01 :
+```bash
+docker inspect --format 'ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}} FinishedAt={{.State.FinishedAt}}' cloudshop-monolith-before-routefix
+docker ps --filter name=cloudshop-monolith
+docker logs --tail 10 cloudshop-monolith
+docker exec cloudshop-monolith cat /app/VERSION
+docker exec cloudshop-monolith id
+```
+Si UI correcte et monolithe actif, stop/start contrôlé du seul conteneur principal (interruption volontaire), avec mesure :
+```bash
+time docker stop cloudshop-monolith
+docker inspect --format 'Status={{.State.Status}} ExitCode={{.State.ExitCode}} OOMKilled={{.State.OOMKilled}}' cloudshop-monolith
+curl -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:18080/
+time docker start cloudshop-monolith
+sleep 2
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d '{"product_id":"P01","quantity":2}' http://127.0.0.1:18080/api/orders
+docker inspect --format 'ID={{.Id}} Image={{.Image}} Status={{.State.Status}}' cloudshop-monolith
+```
+Le curl après stop doit échouer avec HTTP 000 (pas un statut HTTP serveur) ; continuer au start. Si stop échoue, interrompre et transmettre erreur. Si start réussit mais app pas encore prête, vérifier logs et retester après quelques secondes. Attendu : 200 après reprise, total 5000 centimes, même ID avant/après. Comparer exit code et OOMKilled ; ne pas déduire OOM de 137 seul. Aucun autre conteneur arrêté ou supprimé. Rétablissement par docker start du principal si nécessaire. Attendre preuves avant CS-03.
+ 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
 time docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
