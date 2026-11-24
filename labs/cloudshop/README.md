@@ -286,7 +286,28 @@ curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/j
 docker logs --tail 5 cloudshop-catalogue
 docker logs --tail 5 cloudshop-commandes
 ```
-Attendu : deux conteneurs sur bridge, DNS commandes résolu, health interne OK, info Catalogue et POST HTTP 200, total_cents=5000, instance Commandes distincte de Catalogue ; logs des deux. Le bridge dédié n'est pas une interdiction de sortie Internet ; Commandes n'a pas de publication de port hôte. Aucun changement VPN/pare-feu. Garder monolithe pour comparaison. Attendre preuves avant CS-03c (régression fonctionnelle/UI).
+Attendu : deux conteneurs sur bridge, DNS commandes résolu, health interne OK, info Catalogue et POST HTTP 200, total_cents=5000, instance Commandes distincte de Catalogue ; logs des deux. Le bridge dédié n'est pas une interdiction de sortie Internet ; Commandes n'a pas de publication de port hôte. Aucun changement VPN/pare-feu. Garder monolithe pour comparaison. [OBSERVED 24/11] CS-03b réseau/DNS/HTTP/commande nominale validés, voir journal.
+
+### CS-03c — équivalence A/B et accès navigateur
+Sur ENV-01, comparer 18080 et 18081 :
+```bash
+for port in 18080 18081; do
+  echo "=== PORT $port ==="
+  curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' "http://127.0.0.1:$port/api/products?probe=1"
+  for payload in '{"product_id":"P01","quantity":2}' '{"product_id":"P99","quantity":2}' '{"product_id":"P01","quantity":0}' '{"product_id":"P01","quantity":true}'; do
+    echo "$payload"
+    curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json' -d "$payload" "http://127.0.0.1:$port/api/orders?probe=1"
+  done
+done
+docker exec cloudshop-catalogue python -c 'from urllib.request import Request,urlopen; import json; r=Request("http://commandes:8080/internal/orders?probe=1",data=json.dumps({"product":{"id":"P01","name":"Clavier","price_cents":2500},"quantity":2}).encode(),headers={"Content-Type":"application/json"},method="POST"); s=urlopen(r,timeout=5); print(s.status,s.read().decode())'
+docker stats --no-stream cloudshop-monolith cloudshop-catalogue cloudshop-commandes
+```
+Attendu pour chaque architecture : produits identiques, P01 x2 = 5000 centimes HTTP 200, P99 HTTP 404, quantités 0 et true HTTP 400 ; instances attendues différentes entre Catalogue et Commandes en B. POST interne avec query HTTP 200. Stats ponctuelles, pas capacité maximale.
+Sur Windows, ouvrir un second PowerShell et garder le premier tunnel actif :
+```powershell
+ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28081:127.0.0.1:18081 ben@<hote-SSH-ENV01>
+```
+Même hôte et chemin SSH autorisés que pour 28080. URL manuelle http://127.0.0.1:28081/ ; choisir Clavier x2, Commander, capture expurgée : microservices, Catalogue 39b4ad91ef5a, Commandes dd9d0c0ee7b8, 50 EUR. Aucun changement VPN/pare-feu. Garder les deux tunnels pour comparaison ; attendre preuve avant CS-04.
 
 ### CLASS/TP — répétition formateur (CS-03..06)
 ```bash
