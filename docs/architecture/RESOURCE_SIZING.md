@@ -10,6 +10,14 @@
 
 Alternative student footprint 4 vCPU / 8 GiB / 80 GB may be possible if advanced tools are staged and not run simultaneously; measuring is mandatory. Virtual CPU allocations are **not** physical core counts.
 
+## Point de décision du 25/11/2026 — demande à Aurélia [PROPOSAL]
+- Conserver l'option **4 VM stagiaires + 1 VM formateur** et le tableau ci-dessus pour la **demande initiale** ; cette proposition ne prétend ni à un benchmark final ni à une validation fournisseur. Demande reçue d'Aurélia GOOLJAR pour les 5 spécifications.
+- Choix proposé : 4 × (4 vCPU / 12 Gio / 100 Go SSD) et 1 × (8 vCPU / 24 Gio / 160 Go SSD) = **24 vCPU alloués, 72 Gio RAM, 560 Go SSD**. Debian 12 amd64, SSH/sudo, Docker/kubectl/k3d, Internet sortant, snapshots/reset et accès distant.
+- Les TP Kubernetes k3d multi-nœuds **ne requièrent pas Proxmox par apprenant** ; chaque VM suffit. Par contre, trois nœuds k3d sur une VM ne démontrent pas trois hôtes de panne indépendants. Une démo littérale « plusieurs VM » peut nécessiter 2–3 guests ponctuels ; demander **la faisabilité en option**, sans bloquer les 5 VM.
+- Variante Proxmox uniquement si environnement bare-metal existant, déjà administrable et doté de capacité suffisante ; **un Proxmox lui-même virtualisé exige nested KVM autorisé**, ainsi qu'accès réseau/bridge et privilèges. Ne pas exiger de Proxmox juste par commodité.
+- [OBSERVED] Un cluster k3d 1 server + 2 agents a été créé sur ENV-01 2 vCPU / 7.8 Gio, 3 nœuds Ready en 69.589 s, ressources hôte modestes à faible charge après stabilisation. Ce résultat ne valide PAS les stacks lourdes J2/J3 et 4 apprenants simultanés.
+- Justification, preuve, conditions de déploiement : [VM_REQUEST_2026-11-25.md](VM_REQUEST_2026-11-25.md).
+
 ## Test matrix before request
 1. PERF-01: clean Linux + Docker + K3s/k3d startup footprint.
 2. PERF-02: demo application with 3 replicas, internal service and load.
