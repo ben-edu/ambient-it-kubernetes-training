@@ -116,6 +116,14 @@
 ## Ancienne micro-action (historique, remplacée par NEXT ci-dessus)
 **[CLASS J1-AM-02 — 09:15–09:25]** Refaire oralement le tout début en **moins de 10 min**, avec une application de réservation connue : (1) deux fonctions dans une boîte monolithe ; (2) ces fonctions réparties dans deux services ; (3) une question sur la modification de la réservation. **Aucun Python, terminal ou exercice autonome.** Si cette version est comprise, poursuivre J1-AM-03 à 09:25 (12-factor) en micro-unités, puis les TP Docker vers 10:00. Ne pas ajouter de complexité inutile.
 
+
+## Coordination infrastructure — demande d'Aurélia, 25/11/2026
+- [SOURCE] L'utilisatrice Aurélia GOOLJAR d'Ambient IT a relancé le formateur sur la **configuration des 5 VM** proposées le 23/11, pour la session des 7–9 décembre.
+- [PROPOSAL] **Répondre maintenant avec 5 VM** : 4 étudiants × 4 vCPU/12 Gio RAM/100 Go SSD, 1 enseignant × 8 vCPU/24 Gio/160 Go ; alloués 24 vCPU, 72 Gio RAM et 560 Go SSD. Debian 12 amd64, SSH/sudo, Docker/k3d/kubectl, sorties HTTPS/DNS/registries, snapshots et accès. Aucun mail envoyé sans confirmation explicite.
+- [PROPOSAL] Possibilité **non bloquante** de 2–3 VM de démonstration supplémentaires si l'atelier littéral sur plusieurs machines indépendantes est retenu ; le cluster k3d 3 nœuds dans un hôte **ne vaut pas 3 VM physiques**. Proxmox uniquement comme variante si **bare metal déjà disponible**, capacité/réseau/accès autorisés ; Proxmox dans une VM demanderait virtualisation imbriquée.
+- [OBSERVED] Les essais du 24/11 attestent déjà un cluster k3d 1 server + 2 agents, trois nœuds Ready, durée 69.589 s et métriques au repos sur 2 vCPU/7.8 Gio, **mais ni workload observabilité complète ni quatre simultanés ne sont validés**. Chiffres proposés = hypothèse prudente, non devis technique garanti.
+- [NEXT] Faire valider la stratégie de réservation par le formateur, puis transmettre ou lui faire transmettre le courriel préparé. [Fiche de demande et raisonnement](docs/architecture/VM_REQUEST_2026-11-25.md), [dimensionnement](docs/architecture/RESOURCE_SIZING.md).
+
 ## Risques prioritaires
 1. Volume officiel sur trois jours, y compris GitOps, bases de données distribuées, Fluentd, Prometheus, Grafana, OpenTelemetry Operator.
 2. Topologie insuffisante pour illustrer réelle tolérance à la panne de nœud / réplication de base.
