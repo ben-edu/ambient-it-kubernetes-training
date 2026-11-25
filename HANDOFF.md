@@ -148,3 +148,9 @@
 - [Project instructions](handoff/PROJECT_PROMPT.md)
 
 [OBSERVED documentaire 24/11] S29–S34 générées et rendues PDF, planche inspectée, hashes Git des six SVG et HTML identiques aux sources du rendu. Aperçu PDF cumulé local (34 pages, 16:9, signets des six séquences) assemblé à partir des cinq PDF précédents et nouveau, pas un export final ni validation exhaustive de tous les rendus antérieurs. Sources canoniques Git. J1-AM brouillon complet, pas de gate final. Priorité suivante inchangée : dimensionnement et essais Kubernetes ciblés.
+
+## Rectificatif de demande infrastructure à Aurélia (25/11/2026)
+- [DECISION] Le formateur souhaite demander **d'abord** des droits d'administration déléguée **sur un pool de VM de Proxmox existant chez Ambient IT** (s'il existe), plutôt qu'un hôte Proxmox dédié ou nécessairement cinq VM figées.
+- [PROPOSAL] Droits limités au pool : création/clone/configuration/console/snapshots/rollback, template Debian 12, réseau/stockage, quotas de ressources. **Pas de root sur le serveur**, pas d'accès global ; les 5 VM (4 apprenants + 1 formateur) restent la base logique et la solution de repli.
+- [PROPOSAL] 24 vCPU alloués / 72 Gio / 560 Go = quota de départ à discuter, non benchmarking final. Poser la question à Aurélia, sans présumer de l'existence d'un Proxmox. [Rectificatif](docs/architecture/PROXMOX_DELEGATED_POOL_2026-11-25.md).
+- [OBSERVED] Le brouillon de courriel à Aurélia est **non envoyé**. Précédente recommandation cinq VM comme premier choix **remplacée**.
