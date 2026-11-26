@@ -406,3 +406,36 @@ Attendu : deux pods Ready sur agents distincts, deux PVC Bound distincts, pg_is_
 )
 ```
 Attendu : composants Argo CD disponibles, services internes seulement, CloudShop/DB préservés, temps et ressources. En cas d'échec arrêter et diagnostiquer sans suppression ou relance aveugle ; ne pas montrer les secrets. Métriques instantanées, pas de pic. Rollback via snapshot déclaré (restauration non testée), aucune restauration sans accord. P4/P5/P6 ouverts.
+
+
+## ADV-03a — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03a EXECUTED_PASS installation/disponibilité : apply+rollouts 161.231s ; sept Pods Argo CD Ready 1/1 Running, zéro restart, répartis sur trois nodes ; neuf Services ClusterIP dont controller headless, aucune exposition externe observée. CloudShop quatre Pods et PostgreSQL deux Pods Ready, mêmes noms/IP, zéro restart. top Argo partiel : application-controller 12m/24Mi, applicationset 1m/24Mi, notifications 1m/24Mi, repo-server 1m/25Mi, server 1m/43Mi (140Mi/16m pour cinq Pods seulement, Dex/Redis absents du relevé). PostgreSQL Primary 15m/34Mi, Standby 15m/15Mi. Hôte 2.3Gi used/5.5Gi available, swap 974Mi total/1Mi used, disque 12G used/81G avail ; vmstat idle 97/95/81%, wa 1/0/9%, si/so 0 (première ligne moyenne boot). Delta arrondi vs ADV-02d 0.4Gi RAM/4G disque, non isolé, aucun pic. SHA manifeste et image version effective non inclus dans extrait ; v3.6.3 était la cible du protocole, non vérifiée. Pas de GitOps ni sync démontrés.
+
+## ADV-03b — dépôt GitOps isolé et accès lecture seule (NEXT)
+[PREPARED] ADV-03b : créer dépôt GitHub privé de démonstration distinct ben-edu/cloudshop-gitops-lab (nom proposé), sans données formateur, et Deploy Key Ed25519 dédiée en lecture seule. Le formateur crée dépôt avec README et ajoute uniquement clé publique via Settings > Deploy keys, Allow write access désactivé ; aucun secret transmis ni ancienne clé réutilisée. Le dépôt principal reste référentiel canonique des manifests/protocole ; dépôt démo est cible GitOps jetable. Connecteur GitHub ne fournit pas création de dépôt/Deploy Key dans les actions disponibles. Relever images Argo et état DB en lecture seule, générer clé locale uniquement si absente, vérifier accès SSH par ls-remote avec StrictHostKeyChecking=yes (known_hosts déjà vérifié PREP-01b, sinon arrêter). Pas de Secret Argo ni Application avant preuve. Références https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/ et https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/.
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  kubectl -n argocd get deployment argocd-server \
+    -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+
+  kubectl -n cloudshop-db exec pg-primary-0 -- psql -X -U postgres -d cloudshop -c "SELECT application_name,state,sync_state FROM pg_stat_replication;"
+
+  umask 077
+  mkdir -p "$HOME/.ssh"
+  key="$HOME/.ssh/cloudshop_argocd_lab"
+  if [ ! -e "$key" ] && [ ! -e "$key.pub" ]; then
+    ssh-keygen -t ed25519 -N '' -C 'cloudshop-argocd-lab-readonly' -f "$key"
+  fi
+  test -f "$key" && test -f "$key.pub"
+  cat "$key.pub"
+)
+```
+Créer le dépôt privé avec README (main), ajouter la clé publique seulement, puis vérifier :
+```bash
+GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_argocd_lab -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/heads/main
+```
+Attendu : image Argo et état DB relevés, ls-remote retourne SHA et refs/heads/main ; ne pas envoyer clé privée ni afficher Secret. Si échec, diagnostic sans désactiver vérification hôte. Ensuite préparer manifests CloudShop démo, AppProject et Application, enregistrer Secret repository local, vérifier commit→sync→rollout. P4/P6 ouverts.
