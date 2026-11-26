@@ -570,3 +570,23 @@ Attendu FLUENTD_DISTRIBUTED_LOGS_PASS ; deux marqueurs distincts dans logs recei
 )
 ```
 Attendu PROMETHEUS_GRAFANA_API_PASS. Si échec transmettre sorties sans secrets ; pas de relance aveugle. Après preuve, vérification visuelle ciblée Grafana et OpenTelemetry Operator.
+
+
+## ADV-05a — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-05a EXECUTED_PASS (API): namespace cloudshop-metrics et RBAC dédié créés, Prometheus/Grafana Ready 1/1 zéro restart, apply+rollout 210.040s, ClusterIP 10.43.145.24:9090 et 10.43.92.176:3000. Grafana agent-1 imageID sha256:982fa6bf18cc38280a30bf08c3b673486067d4805b25a9d4756688a689a993c7 ; Prometheus server-0 imageID sha256:aafa9d694e6a883c02db516d9f6e5b84e14195f49a2a6456a4cca815edda72b9. Trois jobs UP=1, sum(apiserver_request_total)=211662, argocd_app_info cloudshop-gitops autosync_enabled true, Synced Healthy Succeeded, dashboard CloudShop — Kubernetes et GitOps 3 panels, requête up via datasource Grafana réussie, PROMETHEUS_GRAFANA_API_PASS. top Grafana11m/71Mi, Prometheus7m/138Mi (18m/209Mi). CloudShop 4, DB 2, Fluentd 4 Ready sans restart, Argo Synced Healthy. Hôte avant 3.0Gi used/4.8Gi available, 13G used/80G avail ; après 3.3Gi used/4.5Gi available, swap3Mi used, 14G used/79G avail ; vmstat idle97/93/91%, si/so0 (première ligne moyenne boot). T03-E preuve fonctionnelle ; T03-F datasource/API validée, rendu navigateur encore ouvert. Pas de métriques métier ni de stockage durable, charge/pics/reset non prouvés.
+
+## ADV-06a — OpenTelemetry Operator et spans corrélés (NEXT)
+[PREPARED] ADV-06a : cert-manager v1.21.3 (https://cert-manager.io/docs/installation/kubectl/ ; Kubernetes 1.35 dans plage 1.21, https://cert-manager.io/docs/releases/), OpenTelemetry Operator v0.162.0 (https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.162.0), Collector core 0.162.0 (https://opentelemetry.io/docs/platforms/kubernetes/operator/). Versions fixées, téléchargement manifests officiels et SHA256 relevés avant mutation, server-side apply, contrôle absence namespaces/CRD et MemAvailable>=3Gi, attente webhooks par dry-run serveur. CR labs/day-03/observability/otel-collector.yaml commit 0ab35be28de1bc8c1a14bf0d02d2cadeb6d237c1 blob 892cc8de5b6ede80a0fbabb446505485eccbaae8 ; script prepare-otel-env01.sh commit ba6f1e197c44cbf7a3b80ca1884b20c1d5db41f7 blob 98462415b8ce0d43859f64cda3148f0f2002d476 relus identiques, non exécutés. CR OpenTelemetryCollector v1beta1 mode deployment dans cloudshop-tracing, Collector OTLP HTTP 4318 interne, memory_limiter/batch/debug, preuve ownerReference et deux spans client synthétiques même trace ID, enfant parentSpanId correspondant, liés à requête réelle HTTP200 /health depuis Pod CloudShop GitOps, acceptation OTLP et debug stdout. Aucun changement code CloudShop ni injection automatique ; pas de propagation serveur-à-serveur, backend traces durable ni intégration Grafana traces/logs. Pas d'auth OTLP interne, lab isolé. Installe ressources cluster-scoped CRD/RBAC/webhooks ; snapshot déclaré antérieurement, restauration non testée ; ne pas relancer/supprimer sans diagnostic. Rendu Grafana, instrumentation applicative réelle, corrélation interservices, visualisation unifiée, charge/pics/reset restent ouverts.
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  script=$(mktemp)
+  trap 'rm -f "$script"' EXIT
+  git -C "$repo" show ba6f1e197c44cbf7a3b80ca1884b20c1d5db41f7:labs/day-03/observability/prepare-otel-env01.sh > "$script"
+  test "$(git hash-object "$script")" = "98462415b8ce0d43859f64cda3148f0f2002d476"
+  bash "$script"
+)
+```
+Attendu OTEL_OPERATOR_CORRELATED_SPANS_PASS, trace ID commun, parent/enfant, HTTP200, ownerReference CR et mesures. Si échec, envoyer sortie sans relancer. Ensuite vérification visuelle et capacité/reproductibilité.
