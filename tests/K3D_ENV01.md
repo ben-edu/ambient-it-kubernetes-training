@@ -304,3 +304,17 @@ Dans PowerShell Windows, hors session SSH :
 Test-NetConnection -ComputerName 127.0.0.1 -Port 28083
 ``
 Transmettre les trois sorties. Si listener VM absent, rétablir port-forward après vérification état du service/pods ; si VM HTTP 200 et Windows TcpTestSucceeded False, rétablir tunnel SSH avec hôte réel et port 2282. Si listener VM présent mais HTTP échoue, examiner terminal port-forward. Si Windows True, tester curl.exe puis navigateur. Aucune mutation de l'infrastructure, aucun changement VPN/firewall, aucune suppression. Ne pas lancer de deuxième tunnel sans vérifier collisions. K3D-03 reste ouvert.
+
+## K3D-03a — diagnostic observé (26/11/2026)
+[OBSERVED] Windows Test-NetConnection 127.0.0.1:28083 : PingSucceeded True, TcpTestSucceeded False. ENV-01 ss : LISTEN 127.0.0.1:18083 kubectl PID317330 fd8 ; curl /health HTTP/1.0 200 OK, CloudShop Python/3.12.16, Date 26 Nov 2026 08:43:22 GMT, JSON {"status":"ok","component":"catalogue"}. Port-forward fonctionnel à cet instant. Le problème est l'accès au port local Windows, tunnel absent/non fonctionnel ; cause exacte non prouvée. Aucun changement cluster.
+
+## K3D-03b — rétablir le tunnel Windows (NEXT)
+[PREPARED] Ne pas relancer port-forward. Dans PowerShell Windows hors SSH, remplacer HOTE_SSH_ENV01 par l'hôte réellement utilisé (port 2282 déjà validé historiquement) :
+```powershell
+ssh -p 2282 -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28083:127.0.0.1:18083 ben@HOTE_SSH_ENV01
+```
+Laisser cette fenêtre ouverte ; absence de prompt après authentification normale avec -N. Dans une autre fenêtre PowerShell :
+```powershell
+curl.exe -sS -i --max-time 5 http://127.0.0.1:28083/health
+```
+Si HTTP200, saisir http://127.0.0.1:28083/ dans navigateur et commander Clavier x2 ; preuve UI attendue. Si SSH échoue, communiquer erreur expurgée ; pas de modification VPN/firewall ni nouveau tunnel concurrent. K3D-03 global ouvert.
