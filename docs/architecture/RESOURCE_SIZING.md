@@ -46,3 +46,5 @@ OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed i
 [OBSERVED 26/11] K3D-04b : trois endpoints prêts, 30 commandes synthétiques réussies réparties 9/12/9 ; top pods Catalogue 20Mi/1m, trois Commandes chacun 13Mi/1m, somme descriptive 59Mi/4m. Instantané des seuls pods applicatifs, pas charge maximale ni mesure hôte simultanée. Pas de dimensionnement final.
 
 [OBSERVED 26/11] ADV-00 : 1.7Gi used/6.0Gi avail, swap 0, disque 5.4G used/87G avail, vmstat idle 96–97%, faible charge. Chaque node annonce 2 CPU/8131752Ki allocatable sur même VM, ne pas sommer. Aucun PVC et aucune stack lourde installée à cette observation ; snapshot actuel non confirmé.
+
+[OBSERVED 26/11] ADV-01 StatefulSet léger avec PVC 1Gi Bound et emptyDir ; persistance après remplacement PASS. Hôte 1.8Gi used/6.0Gi avail, swap 0, disque 5.4G used/87G avail. 1Gi demandé ne signifie pas allocation physique réservée. Mesure instantanée sans DB ni observabilité, pas de pic ni sizing final. Point de retour actuel toujours à confirmer.

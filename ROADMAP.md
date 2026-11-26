@@ -66,3 +66,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 26/11] K3D-05 PASS remplacement d'un Pod Commandes, 3 Ready et commande après récupération. K3D J1-PM preuves techniques principales disponibles, pas gate de répétition. [ADV-00](tests/ADVANCED_CAPACITY_ENV01.md) PREPARED, préconditions charges avancées et capacité ; P4/P5/P6 restent ouverts. Préférence corrigée 25/11 pool Proxmox délégué si disponible, sinon 5 VM, quota initial non benchmarké.
 
 [OBSERVED 26/11] ADV-00 lecture seule PASS, local-path et marge hôte confirmés, Helm non détecté, point de retour actuel non confirmé. ADV-01 test léger PVC/emptyDir et identité StatefulSet PREPARED ; aucun résultat ni dimensionnement final.
+
+[OBSERVED 26/11] ADV-01 PASS PVC vs emptyDir et identité StatefulSet, 17.682s initial/12.029s suppression+attentes, 1.8Gi used/6.0Gi avail. ADV-02a point de retour à confirmer, PostgreSQL Primary/Standby proposé. P5/P6 non clôturées.
