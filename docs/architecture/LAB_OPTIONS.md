@@ -1,6 +1,6 @@
 # Architecture — participant labs and alternatives
 
-Status: [PROPOSAL], no virtual machine provisioning confirmed.
+Status: [DECISION 26/11/2026] DaaS master + provider clones is now the design basis; final clone provisioning remains open. Earlier options below are historical comparisons. See [ADR](../decisions/ADR-DAAS-2026-11-26.md).
 
 ## Constraints
 - 4 participants as of 2026-11-23. One independent environment each and a teacher lab are preferred.
@@ -38,3 +38,7 @@ Status: [PROPOSAL], no virtual machine provisioning confirmed.
 
 ## Decision
 **ADR-0001 remains PROPOSED.** Start with option A for testing. Ask for an actual hypervisor only if measured pedagogical requirements need guest-node isolation. Never imply that a StatefulSet alone creates database replication.
+
+
+[DECISION 26/11/2026] Sur information du formateur (message Pascal, état DaaS communiqué, pas d'audit connecteur), nouvelle base proposée ENV-03 : master Ubuntu 24.04.5 LTS, KVM, 6 vCPU / 16 GB RAM / 96 GB stockage par stagiaire ; sudo et SSH déclarés OK, Docker/k3d/kubectl/Git/curl/Helm absents, DNS download.docker.com OK, HTTPS non testé. Pascal propose préparation d'une VM maître puis clones par apprenant. Ce choix remplace l'hypothèse Debian/Proxmox et anciennes tailles comme cible fournisseur, sans supprimer historique ENV-01. Nombre final, conservation VM formateur, accès nominatif, isolation, méthode clone et snapshot/restore à confirmer avec Pascal. Aucun identifiant de connexion, mot de passe, IP privée ni secret stocké. Aucun message envoyé.
+[PREPARED] ENV03-00 : sur la console DaaS de la VM maître, contrôle read-only OS/architecture/CPU/RAM/disque, virtualisation, présence outils, HTTPS sortant via Python stdlib (TLS vérifié, délai borné, registry HTTP401 attendu). Si Python absent, signaler ; pas d'installation avant preuve. Puis préparer bootstrap Ubuntu 24.04 versionné, installer une seule fois outils et pack lab expurgé, précharger images si utile, tester sur master/clone pilote. Template de départ sans cluster actif, sans clés privées, kubeconfig, token, secrets, corrigés ni clone repo privé ; clones avec identités et accès propres sous contrôle Pascal. Conserver création cluster et exercices CLASS. Test restauration/reset et accès élève sur clone pilote ; pas de nettoyage destructif ni changement SSH/réseau sans accord. Reprendre conception J1-PM dès base fonctionnelle, lacunes fonctionnelles intégrées aux demi-journées, pas de répétition intégrale ENV-01.
