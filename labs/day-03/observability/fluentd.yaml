@@ -1,0 +1,151 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluentd-config
+  namespace: cloudshop-logging
+data:
+  receiver.conf: |
+    <source>
+      @type forward
+      bind 0.0.0.0
+      port 24224
+    </source>
+    <match cloudshop.**>
+      @type stdout
+    </match>
+  collector.conf: |
+    <source>
+      @type tail
+      path /var/log/pods/cloudshop-gitops_commandes-*/commandes/*.log
+      pos_file /fluentd/state/cloudshop.pos
+      tag cloudshop.*
+      path_key source_path
+      read_from_head false
+      refresh_interval 5s
+      <parse>
+        @type none
+      </parse>
+    </source>
+    <match cloudshop.**>
+      @type forward
+      <server>
+        host fluentd-receiver.cloudshop-logging.svc.cluster.local
+        port 24224
+      </server>
+      <buffer>
+        @type memory
+        flush_interval 1s
+        chunk_limit_size 256k
+        total_limit_size 8m
+        overflow_action drop_oldest_chunk
+        retry_timeout 60s
+      </buffer>
+    </match>
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fluentd-receiver
+  namespace: cloudshop-logging
+spec:
+  selector:
+    app: fluentd-receiver
+  ports:
+    - port: 24224
+      targetPort: 24224
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fluentd-receiver
+  namespace: cloudshop-logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fluentd-receiver
+  template:
+    metadata:
+      labels:
+        app: fluentd-receiver
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: fluentd
+          image: docker.io/library/fluentd:v1.19.4-debian-1.0
+          imagePullPolicy: Never
+          command: ["fluentd"]
+          args: ["-c", "/fluentd/etc/receiver.conf"]
+          ports:
+            - containerPort: 24224
+          readinessProbe:
+            tcpSocket:
+              port: 24224
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          volumeMounts:
+            - name: config
+              mountPath: /fluentd/etc
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: fluentd-config
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluentd-collector
+  namespace: cloudshop-logging
+spec:
+  selector:
+    matchLabels:
+      app: fluentd-collector
+  template:
+    metadata:
+      labels:
+        app: fluentd-collector
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: fluentd
+          image: docker.io/library/fluentd:v1.19.4-debian-1.0
+          imagePullPolicy: Never
+          command: ["fluentd"]
+          args: ["-c", "/fluentd/etc/collector.conf"]
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+          volumeMounts:
+            - name: config
+              mountPath: /fluentd/etc
+              readOnly: true
+            - name: podlogs
+              mountPath: /var/log/pods
+              readOnly: true
+            - name: state
+              mountPath: /fluentd/state
+      volumes:
+        - name: config
+          configMap:
+            name: fluentd-config
+        - name: podlogs
+          hostPath:
+            path: /var/log/pods
+            type: Directory
+        - name: state
+          emptyDir: {}
