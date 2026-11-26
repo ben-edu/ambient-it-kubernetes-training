@@ -475,3 +475,21 @@ Attendu SHA refs/heads/main et EXIT_CODE=0. P4/P6 ouverts.
 
 [DECISION 26/11/2026] Le formateur confirme explicitement que ben-edu/cloudshop-gitops-lab reste public. Seuls les manifests de démonstration non sensibles peuvent y être publiés ; dépôt canonique privé, supports formateur, corrigés et secrets exclus. Accès SSH déjà EXECUTED_PASS ; ne pas répéter sans changement pertinent.
 [PREPARED] NEXT ADV-03c : publier uniquement workloads/commandes.yaml non sensible depuis le manifeste canonique, puis préparer bootstrap AppProject/Application et Secret SSH local. Aucun secret dans dépôt public.
+
+
+## ADV-03c — bootstrap initial GitOps (NEXT)
+[OBSERVED 26/11/2026] ADV-03c préparation : dépôt public ben-edu/cloudshop-gitops-lab confirmé ; publication unique de workloads/commandes.yaml non sensible depuis source canonique, commit 70d6dfd50ce2437d1be3be759346b0ee83a65740, blob 8c73f2ada9d30be50d0a1831d98817dc4700d259, contenu relu identique. Aucun secret ni support formateur publié.
+[PREPARED] ADV-03c : script labs/day-02/gitops/bootstrap/prepare-env01.sh (commit 430340e50425bfeb7702aefc9370b1680587a940, blob 80ab4e273bb6802d0c02da1638d39b0f220df3c9) vérifié par relecture, non exécuté. Contrôle endpoint/nodes/absence ressources et known_hosts GitHub préinstallé Argo CD ; création namespace cloudshop-gitops et Secret repository dédié limité au projet dans argocd à partir de clé locale existante, jamais affichée ; bootstrap AppProject/Application ; seul Argo CD applique workload depuis Git. Vérifier révision exacte initiale, Synced Healthy, 1 replica Ready et état ressources existantes. SSH conservé pour tester le mécanisme authentifié malgré repo public. Aucun changement known_hosts ni accès externe ; si erreur, ne pas relancer ni supprimer ; réconciliation ciblée. Script PREP lié à ENV-01, pas encore automatisation générique 5 VM.
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  script=$(mktemp)
+  trap 'rm -f "$script"' EXIT
+  git -C "$repo" show 430340e50425bfeb7702aefc9370b1680587a940:labs/day-02/gitops/bootstrap/prepare-env01.sh > "$script"
+  test "$(git hash-object "$script")" = "80ab4e273bb6802d0c02da1638d39b0f220df3c9"
+  bash "$script"
+)
+```
+Attendu : GITOPS_INITIAL_PASS, révision 70d6dfd... Synced Healthy, Deployment 1/1, Service interne, CloudShop et DB préservés, mesures. Ensuite commit 1→2 dans dépôt démo, preuve auto-sync sans kubectl apply du workload. Ne pas confondre bootstrap initial et preuve de changement Git.
