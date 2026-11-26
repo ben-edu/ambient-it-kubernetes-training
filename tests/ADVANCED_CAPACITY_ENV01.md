@@ -240,3 +240,52 @@ Attendu : commandes directes ctr fonctionnelles ; import sans erreur et référe
 )
 ```
 Attendu : deux imports sans erreur et trois références exactes avec le même digest et linux/amd64, nodes Ready, CloudShop conservé, mesures hôte. En cas d'échec, transmettre sortie sans relancer aveuglément. Suite après preuve : préparer manifeste PostgreSQL Primary/Standby et test de réplication.
+
+
+## ADV-02b-fix2 — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-02b-fix2 EXECUTED_PASS : imports agent-0 18.879s, agent-1 27.855s, trois stores ctr référence docker.io/library/postgres:17.12-bookworm, manifeste sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03, linux/amd64, 155MiB, label managed. Trois nodes Ready v1.35.5+k3s1, Catalogue s6njg et Commandes 2bpmq/4jff9/7cmsq Running 1/1, zéro restart. RAM 1.8Gi used/5.9Gi available, swap 974Mi/0 used, disque 7.9G used/85G avail. ADV-02b acquisition/distribution EXECUTED_PASS après correction ; échec initial conservé. Pas de pic ni exécution PostgreSQL observés.
+
+## ADV-02c — Primary PostgreSQL (NEXT)
+[PREPARED] ADV-02c : Primary seul sur agent-0, namespace cloudshop-db, StatefulSet/Service headless/PVC 2Gi local-path, credentials lab générés localement, rôle replication et pg_hba SCRAM limité au PodCIDR agent-1 (assertion avant mutation). Image déjà importée avec Never. Ressources proposées 100m/128Mi requests, 500m/512Mi limits, shared_buffers 64MB ; non benchmarkées. Aucun accès public, pas de TLS DB (lab isolé), pas de modification CloudShop. Standby sur agent-1 ensuite, pas de réplication revendiquée avant preuve. Manifest versionné labs/day-03/kubernetes/postgres-primary.yaml ; sources PostgreSQL 17 warm-standby, runtime-config-replication et README image officielle.
+[Manifest](../labs/day-03/kubernetes/postgres-primary.yaml) fixé au commit 0b26056afe59919361931c5ac6d1c5e2d89aad3a, blob 5c4eae41be6c9b2a75618cadbd445da1066cdf99. Fetch Git sans modifier le checkout ; secrets jamais affichés, fichiers temporaires privés supprimés à la sortie. Si namespace existe, arrêt sans réinitialisation ; ne pas rejouer aveuglément (initdb scripts seulement sur PGDATA vierge). PVC reclaim Delete : aucune suppression automatique. Références https://www.postgresql.org/docs/17/warm-standby.html ; https://www.postgresql.org/docs/17/runtime-config-replication.html ; https://github.com/docker-library/docs/blob/master/postgres/README.md .
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+  test "$(kubectl get node k3d-cloudshop-k8s-agent-1 -o jsonpath='{.spec.podCIDR}')" = "10.42.3.0/24"
+  command -v openssl >/dev/null
+
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+
+  umask 077
+  tmp=$(mktemp -d)
+  trap 'rm -f "$tmp/primary.yaml" "$tmp/admin-password" "$tmp/replication-password"; rmdir "$tmp"' EXIT
+  git -C "$repo" show 0b26056afe59919361931c5ac6d1c5e2d89aad3a:labs/day-03/kubernetes/postgres-primary.yaml > "$tmp/primary.yaml"
+  test "$(git hash-object "$tmp/primary.yaml")" = "5c4eae41be6c9b2a75618cadbd445da1066cdf99"
+
+  openssl rand -hex 24 | tr -d '\n' > "$tmp/admin-password"
+  openssl rand -hex 24 | tr -d '\n' > "$tmp/replication-password"
+
+  kubectl create namespace cloudshop-db
+  kubectl -n cloudshop-db create secret generic pg-lab-auth \
+    --from-file=admin-password="$tmp/admin-password" \
+    --from-file=replication-password="$tmp/replication-password"
+
+  time (
+    kubectl apply -f "$tmp/primary.yaml"
+    kubectl -n cloudshop-db rollout status statefulset/pg-primary --timeout=180s
+  )
+
+  kubectl -n cloudshop-db get pods,pvc,svc -o wide
+  kubectl -n cloudshop-db exec pg-primary-0 -- psql -X -U postgres -d cloudshop -v ON_ERROR_STOP=1 -c "SELECT version(), pg_is_in_recovery();"
+  kubectl -n cloudshop-db exec pg-primary-0 -- psql -X -U postgres -d cloudshop -v ON_ERROR_STOP=1 -c "SELECT rolname, rolcanlogin, rolreplication FROM pg_roles WHERE rolname='replicator';"
+  kubectl -n cloudshop-db exec pg-primary-0 -- psql -X -U postgres -d cloudshop -v ON_ERROR_STOP=1 -c "SELECT type, database, user_name, address, auth_method, error FROM pg_hba_file_rules WHERE 'replicator'=ANY(user_name);"
+  kubectl -n cloudshop-db exec pg-primary-0 -- psql -X -U postgres -d cloudshop -v ON_ERROR_STOP=1 -c "SHOW wal_level;"
+  kubectl top pods -n cloudshop-db || true
+  free -h
+  df -h /
+)
+```
+Attendu : pg-primary-0 Ready sur agent-0, PVC Bound, PostgreSQL 17.12, pg_is_in_recovery=f, replicator login/replication=t, règle hba SCRAM sans erreur, wal_level=replica. Temps apply+rollout (pas coupure), ressources instantanées ; top peut être indisponible si pod récent. Transmettre sorties sans secrets ; aucun reset automatique. Si succès, préparer Standby via pg_basebackup et preuve WAL sur donnée écrite après bootstrap.
