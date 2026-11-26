@@ -55,3 +55,6 @@ Next: `infrastructure/PREFLIGHT_READONLY.md`.
 
 
 [OBSERVED 26/11/2026] ENV03-01b EXECUTED_PASS : newgrp docker, id -nG affiche docker, docker run --rm hello-world sans sudo réussi, k3d cluster list sans sudo affiche seulement en-tête. Installation base complète ; groupe persistant confirmé auparavant par getent. Nouvelle session utilisateur après clonage devra reprendre groupe docker. Aucun cluster.
+
+
+[OBSERVED 26/11/2026] ENV03-02 EXECUTED_PASS : exécution python3 install-daas-lab-initial.py sur VM maître Ubuntu DaaS, LAB_FILES_VERIFIED=18, LAB_PATH=/home/ambient-user/cloudshop-lab, DAAS_LAB_INITIAL_PACK_PASS. Aucun cluster ni déploiement créé par cet installateur. Pack technique initial transféré, pas pack final.
