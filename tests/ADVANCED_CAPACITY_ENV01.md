@@ -550,3 +550,23 @@ Attendu GITOPS_AUTO_SYNC_PASS. Si attente expire, transmettre sortie sans relanc
 )
 ```
 Attendu FLUENTD_DISTRIBUTED_LOGS_PASS ; deux marqueurs distincts dans logs receiver, collectors 3/3. HTTP404 volontaire, pas incident applicatif. Si échec transmettre sortie, ne pas relancer/supprimer. Ensuite Prometheus/Grafana/OTel.
+
+
+## ADV-04a — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-04a EXECUTED_PASS : chemins CRI réels vérifiés agents 0/1 ; pull Fluentd v1.19.4-debian-1.0 amd64 17.551s, Docker ID/RepoDigest sha256:fb4e1deac4edad76800a2106a83dedbb36b4b5595062675b8e7076f21ccc26e6 ; import ctr trois nodes 20.437/17.400/24.905s, manifeste identique sha256:2e3494d3cccefb4a76fa3bc362e9e6332161c3cee84e43075da8735c62244033, 75.9MiB. Apply+rollouts 18.426s, 3 collectors Ready sur trois nodes et receiver Ready server-0, zéro restart, Service ClusterIP TCP24224. Deux HTTP404 intentionnels générés sur hqh82 agent-1 et v6hg8 agent-0 ; receiver contient les deux marqueurs logging-probe-1795694397-6d097195 avec suffixes pods et source_path, status404, durées app 2.25/0.15ms, FLUENTD_DISTRIBUTED_LOGS_PASS. top collectors 2m/75Mi,118m/78Mi,103m/79Mi et receiver91m/75Mi, somme descriptive 314m/307Mi. CloudShop 4 et DB 2 Pods Ready zéro restart. Hôte avant 2.6Gi used/5.2Gi available, disque12G used/81G avail ; après 2.9Gi used/4.8Gi available, swap1.5Mi used, disque13G used/80G avail. Preuve collecte centrale T02-E/T03-D, stockage stdout kubelet non durable, pas recherche avancée, ni charge soutenue/peak/reset.
+
+## ADV-05a — Prometheus et Grafana (NEXT)
+[PREPARED] ADV-05a : stack légère Prometheus v3.13.5 + Grafana 12.4.16 versions fixées d'après releases https://github.com/prometheus/prometheus/releases et https://github.com/grafana/grafana/releases. Manifeste labs/day-03/observability/metrics.yaml commit 7843c0732827972b45aab095252c133527979f6e blob b54f6a65998f60476fb3a6d833c39178422553cc ; script prepare-metrics-env01.sh commit 0bb0c85080c2dba4d11c1573a8e9e04207c5d535 blob 5ccf86f6b66326e00e0e469f19c4413a7997ba82 ; relecture exacte, non exécutés. Namespace cloudshop-metrics, deux Deployments/ClusterIP, pulls kubelet IfNotPresent (pas trois imports), Prometheus scrape self/API Kubernetes avec CA et SA/RBAC GET /metrics seulement/Argo CD argocd-metrics:8082, pas nodes/proxy. Grafana datasource et dashboard trois panneaux provisionnés, admin secret local généré sans affichage, anonymous disabled. Port-forwards loopback temporaires, fermeture à sortie, preuve API trois UP, apiserver_request_total et argocd_app_info CloudShop + dashboard UID et query datasource Grafana ; rendu visuel navigateur reste à vérifier. CloudShop applicatif ne fournit pas /metrics ; aucune métrique métier ni kubelet/container revendiquée. TSDB retention6h/512MB et emptyDir1Gi, Grafana emptyDir512Mi, non durables ; limites proposées, pas sizing final. Références https://prometheus.io/docs/prometheus/latest/configuration/configuration/ ; https://argo-cd.readthedocs.io/en/stable/operator-manual/metrics/ ; https://grafana.com/docs/grafana/latest/administration/provisioning/. Aucun nettoyage automatique des ressources Kubernetes, ne pas rejouer aveuglément. Pas de Helm, pas de stack kube-prometheus-stack complète. T03-E/F et J3-08/10 visés ; visualisation unifiée logs/traces reste ouverte.
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  script=$(mktemp)
+  trap 'rm -f "$script"' EXIT
+  git -C "$repo" show 0bb0c85080c2dba4d11c1573a8e9e04207c5d535:labs/day-03/observability/prepare-metrics-env01.sh > "$script"
+  test "$(git hash-object "$script")" = "5ccf86f6b66326e00e0e469f19c4413a7997ba82"
+  bash "$script"
+)
+```
+Attendu PROMETHEUS_GRAFANA_API_PASS. Si échec transmettre sorties sans secrets ; pas de relance aveugle. Après preuve, vérification visuelle ciblée Grafana et OpenTelemetry Operator.
