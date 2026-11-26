@@ -58,3 +58,6 @@ Next: `infrastructure/PREFLIGHT_READONLY.md`.
 
 
 [OBSERVED 26/11/2026] ENV03-02 EXECUTED_PASS : exécution python3 install-daas-lab-initial.py sur VM maître Ubuntu DaaS, LAB_FILES_VERIFIED=18, LAB_PATH=/home/ambient-user/cloudshop-lab, DAAS_LAB_INITIAL_PACK_PASS. Aucun cluster ni déploiement créé par cet installateur. Pack technique initial transféré, pas pack final.
+
+
+[OBSERVED 26/11/2026] ENV03-03 EXECUTED_PASS après correction parsing YAML : DAAS_IMAGE_CACHE_PASS, IMAGES_VERIFIED=19 (15 upstream + 4 builds CloudShop amd64). Cache Docker hôte : 20 images au total incluant hello-world, 4.857GB, 0 conteneur, 0 volume, build cache185.4MB. RAM15Gi total/1.7Gi used/13Gi available, swap4Gi/0 utilisé, disque95G/19G used/72G avail. Dernier build commandes1.1 0.707s. IDs CloudShop monolith1.0 sha256:847790c0867d2da9526e7bd650dbc06a59dec39e65b5036222534d20d8b7f7b3, catalogue1.0 sha256:d95a2840a1eac52ece461f4e04cb559eb8a290db24af5aefc841a2c3f3ef8f46, commandes1.0 sha256:1e9f53a1b8bcdfab907f05716e0faef564ff1074527d489826b6caabd115d699, commandes1.1 sha256:f7af91bc574692734a6c4c03867339f2839485d6c4ac8b4c052ade8aeb025569. IDs PostgreSQL/Fluentd/Prometheus/Grafana concordent ENV-01 ; versions.lock.json local produit, digest repo non communiqué dans sortie (ne pas inventer). Aucun cluster/volume, pas de preuve exécution applicative ni import node store Ubuntu.
