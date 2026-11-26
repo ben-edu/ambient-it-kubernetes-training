@@ -41,9 +41,17 @@ docker_version='5:29.10.0-1~ubuntu.24.04~noble'
 apt-cache madison docker-ce | awk '{print $3}' | grep -Fx "$docker_version"
 sudo apt-get install -y --no-remove "docker-ce=$docker_version" "docker-ce-cli=$docker_version" containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl enable --now docker
+curl -fsSL --retry 2 -H 'Accept: application/vnd.github+json' \
+  https://api.github.com/repos/k3d-io/k3d/releases/tags/v5.9.0 -o release.json
+k3d_digest=$(jq -r '.assets[] | select(.name == "k3d-linux-amd64") | .digest // empty' release.json)
+if [[ ! "$k3d_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+  curl -fsSL --retry 2 \
+    https://github.com/k3d-io/k3d/releases/download/v5.9.0/checksums.txt -o checksums.txt
+  k3d_digest=$(awk '{ sub(/\r$/, "", $NF); if ($NF == "k3d-linux-amd64") print "sha256:" $1 }' checksums.txt | head -n1)
+fi
+[[ "$k3d_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
 curl -fsSL --retry 2 https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-amd64 -o k3d-linux-amd64
-curl -fsSL --retry 2 https://github.com/k3d-io/k3d/releases/download/v5.9.0/checksums.txt -o checksums.txt
-grep -E '[ *]k3d-linux-amd64$' checksums.txt | sha256sum -c -
+printf '%s  k3d-linux-amd64\n' "${k3d_digest#sha256:}" | sha256sum -c -
 curl -fsSL --retry 2 https://dl.k8s.io/release/v1.36.6/bin/linux/amd64/kubectl -o kubectl
 curl -fsSL --retry 2 https://dl.k8s.io/release/v1.36.6/bin/linux/amd64/kubectl.sha256 -o kubectl.sha256
 printf '%s  kubectl\n' "$(cat kubectl.sha256)" | sha256sum -c -
