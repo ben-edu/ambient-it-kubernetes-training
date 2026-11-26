@@ -439,3 +439,15 @@ Créer le dépôt privé avec README (main), ajouter la clé publique seulement,
 GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_argocd_lab -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/heads/main
 ```
 Attendu : image Argo et état DB relevés, ls-remote retourne SHA et refs/heads/main ; ne pas envoyer clé privée ni afficher Secret. Si échec, diagnostic sans désactiver vérification hôte. Ensuite préparer manifests CloudShop démo, AppProject et Application, enregistrer Secret repository local, vérifier commit→sync→rollout. P4/P6 ouverts.
+
+
+## ADV-03b — accès SSH refusé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03b EXECUTED_FAIL accès SSH : image déclarée du Deployment argocd-server quay.io/argoproj/argocd:v3.6.3, PostgreSQL toujours streaming/async. Paire Ed25519 dédiée créée dans ~/.ssh/cloudshop_argocd_lab et .pub ; aucune clé privée transmise. git ls-remote avec identité dédiée, BatchMode et StrictHostKeyChecking échoue Permission denied (publickey). Connecteur GitHub get_repo ben-edu/cloudshop-gitops-lab retourne 404 : existence ou autorisation du connecteur non confirmées ; ne pas conclure dépôt inexistant. Enregistrement effectif de la Deploy Key non attesté. Aucun Secret Argo ni Application créés.
+
+## ADV-03b-fix1 — vérification du dépôt et de la Deploy Key (NEXT)
+[PREPARED] ADV-03b-fix1 : vérifier dans le navigateur authentifié l'existence du dépôt privé, main et README ; vérifier Settings > Deploy keys, ajouter la clé publique existante en lecture seule si absente, comparer empreinte avec ssh-keygen -lf ~/.ssh/cloudshop_argocd_lab.pub. Autoriser séparément le dépôt dans l'installation GitHub connectée à ChatGPT si accès non accordé. Ne pas régénérer clé, ne pas activer write access, ne pas changer known_hosts. Retester git ls-remote avec la même identité ; si échec, diagnostic SSH ciblé. Aucun changement cluster.
+```bash
+ssh-keygen -lf "$HOME/.ssh/cloudshop_argocd_lab.pub"
+GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_argocd_lab -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/heads/main
+```
+Attendu SHA et refs/heads/main. Ne pas transmettre de clé privée. P4/P6 ouverts.
