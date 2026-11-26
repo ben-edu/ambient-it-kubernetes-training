@@ -493,3 +493,40 @@ Attendu SHA refs/heads/main et EXIT_CODE=0. P4/P6 ouverts.
 )
 ```
 Attendu : GITOPS_INITIAL_PASS, révision 70d6dfd... Synced Healthy, Deployment 1/1, Service interne, CloudShop et DB préservés, mesures. Ensuite commit 1→2 dans dépôt démo, preuve auto-sync sans kubectl apply du workload. Ne pas confondre bootstrap initial et preuve de changement Git.
+
+
+## ADV-03c — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03c EXECUTED_PASS : namespace cloudshop-gitops, Secret repository dédié, AppProject et Application créés ; révision 70d6dfd50ce2437d1be3be759346b0ee83a65740 Synced Progressing puis Synced Healthy, rollout 10.592s, Deployment commandes 1/1 Ready, pod hqh82 agent-1 IP10.42.3.14 zéro restart, Service ClusterIP 10.43.73.56:8080. GITOPS_INITIAL_PASS. CloudShop 4 et DB 2 pods Ready sans restart. top sept Pods Argo : controller 1m/31Mi, applicationset 1m/26Mi, dex 1m/50Mi, notifications 1m/25Mi, redis 2m/9Mi, repo-server 6m/27Mi, server 1m/31Mi ; total instantané 13m/199Mi. Métrique nouveau workload indisponible. Hôte 2.6Gi used/5.1Gi available, swap 1Mi used, disque 12G used/81G avail. Pas de mesure de pic ni de changement Git post-bootstrap à cette preuve.
+
+## ADV-03d — changement Git et auto-sync (NEXT)
+[OBSERVED/PREPARED 26/11/2026] ADV-03d : connecteur GitHub a modifié uniquement replicas 1→2 dans dépôt public ben-edu/cloudshop-gitops-lab workloads/commandes.yaml ; commit fa39c7a08d0a5ac2ea51ff85a2d1a85650e31241, blob 717b22fa58c1eceb6ad1a6efa65e067b3418f475, relu identique au manifeste initial sauf replicas. Aucun kubectl apply/scale/refresh manuel. Vérifier auto-sync par lecture seule, révision exacte et deux replicas Ready/Available. La source canonique initiale reste à 1 ; rejouer bootstrap initial exige réinitialiser la révision du dépôt démo ou adapter expected au scénario, ne pas relancer tel quel. Pas de mesure exacte commit→sync (commit déjà réalisé, polling peut commencer après convergence). Retour à 1 par nouveau commit seulement si nécessaire/validé. Aucune modification du lab par connecteur.
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+  ns=cloudshop-gitops
+  expected=fa39c7a08d0a5ac2ea51ff85a2d1a85650e31241
+  state=""
+  time (
+    for i in $(seq 1 60); do
+      state=$(kubectl -n argocd get applications.argoproj.io cloudshop-gitops -o jsonpath='{.status.sync.revision}{" "}{.status.sync.status}{" "}{.status.health.status}')
+      echo "ARGO_STATE=$state"
+      if [ "$state" = "$expected Synced Healthy" ]; then break; fi
+      sleep 5
+    done
+    test "$state" = "$expected Synced Healthy"
+  )
+  kubectl -n "$ns" rollout status deployment/commandes --timeout=60s
+  test "$(kubectl -n "$ns" get deployment commandes -o jsonpath='{.spec.replicas} {.status.readyReplicas} {.status.availableReplicas}')" = "2 2 2"
+  kubectl -n "$ns" get deployment,pods,svc -o wide
+  kubectl -n argocd get applications.argoproj.io cloudshop-gitops
+  kubectl -n cloudshop-db get pods
+  kubectl -n cloudshop get pods
+  kubectl top pods -n "$ns" || true
+  free -h
+  df -h /
+  echo GITOPS_AUTO_SYNC_PASS
+)
+```
+Attendu GITOPS_AUTO_SYNC_PASS. Si attente expire, transmettre sortie sans relancer ni forcer sync. Ensuite priorité logging distribué/Fluentd.
