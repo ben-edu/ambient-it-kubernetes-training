@@ -26,3 +26,29 @@
 
 ## Réponse à Pascal [PROPOSAL, NON ENVOYÉE]
 Confirmer accord de principe sur 6 vCPU/16 Go/96 Go, demander OS Debian/Linux et compatibilité Docker/k3d, confirmer **4 VM stagiaires + une VM formateur**, réseau/SSH/snapshots, et fixer clonage **après configuration du socle mais avant création des clusters**. Proposer de tester l'accès DaaS dans le navigateur.
+
+## Première inspection directe de la VM DaaS (26/11/2026)
+- [OBSERVED — sortie de terminal fournie] La session navigateur DaaS ouvre un bureau/terminal **Ubuntu 24.04.5 LTS (noble)**, non Debian 12. Revoir toutes les commandes d'installation pour Ubuntu ; ne pas lancer le script spécifique Debian 12.
+- [OBSERVED] `ip -br a` : loopback `127.0.0.1/8`, interface `ens18` **UP** avec une **adresse IPv4 privée du réseau 10.0.0.0/24**. L'adresse exacte et le nom de machine ne sont pas enregistrés ici. L'accès public SSH externe ou l'outil hyperviseur **ne sont pas démontrés**.
+- [OBSERVED] L'étiquette générique du matériel émulé inclut i440FX/PIIX ; elle est compatible avec un chipset virtuel QEMU classique mais ne prouve pas Proxmox comme hyperviseur.
+- [SOURCE] Pascal annonce **6 vCPU, 16 Go RAM, 96 Go disque par apprenant**, mais ces chiffres ne sont **pas encore mesurés** par `nproc`, `free`, `lsblk`, `df` dans cette VM.
+- [OPEN] Quatre clones + VM formateur distincte ? Qui effectue le clonage, les identités hôtes, réseaux, mots de passe, comptes, sauvegardes ? Le portail DaaS fournit-il des sessions distinctes et éventuellement SSH/SFTP ? Ubuntu est-elle dotée de sudo/root ? Docker, kubectl, k3d, Git, Helm installés ? Accès HTTPS aux registres publics ?
+- [DECISION] Faire **d'abord une lecture seule depuis le terminal actuel**, éviter toute installation ou préparation d'image avant clarification des mécanismes de clonage et de l'accès stagiaire.
+
+### Première micro-étape lecture seule demandée au formateur
+```bash
+echo '--- VIRTUALISATION ---'
+systemd-detect-virt || true
+echo '--- CPU ---'
+nproc
+echo '--- MEMOIRE ---'
+free -h
+echo '--- DISQUE RACINE ---'
+df -h /
+echo '--- DISQUES ---'
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+```
+Ne pas joindre les fichiers contenant machine-id, clés SSH, secrets DaaS ni le contenu de `/etc/shadow`. Les sorties de ces commandes sont en principe non sensibles ; examiner avant de publier des métadonnées supplémentaires.
+
+### Préparation de l'appel à Pascal
+Français : « Merci pour l'accès DaaS, j'ai pu ouvrir Ubuntu 24.04.5. Je voudrais valider notre fonctionnement : je prépare une VM modèle, vous la clonez ensuite pour les quatre stagiaires, et nous conservons une VM distincte pour mes démonstrations, c'est bien cela ? Quel est le mode d'accès de chaque participant (bureau DaaS et/ou SSH) ? Est-ce que vous gérez l'individualisation des VM (réseau, nom, identifiants) et les snapshots/restaurations ? À quel moment dois-je vous indiquer que l'image est prête ? ». Compléter après inspection de CPU/RAM/stockage/outillage.
