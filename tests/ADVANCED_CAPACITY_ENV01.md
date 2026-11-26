@@ -23,3 +23,117 @@ Si Helm absent, noter seulement, pas d'installation automatique. Si API/metrics 
 2. GitOps Argo CD isolé, flux Git→sync et version applicative ; ne pas présumer la cible d'ENV-02.
 3. Journalisation et observabilité : Fluentd, Prometheus, Grafana, OpenTelemetry Operator + trace réelle, versions et dépendances vérifiées avant installation. Éviter deux piles de logs redondantes. 
 4. Mesures cumulées et par phase, pics échantillonnés, coût images/stockage, reset. Installer progressivement, contrôler pression hôte, capacité et rollback ; ne pas cumuler charges lourdes sur 2 vCPU/7.8Gi sans contrôle. Protocole de mesure et manifests spécifiques à préparer après ADV-00, pas de PASS anticipé. Pas de sizing final ni preuve 4 stagiaires simultanés.
+
+## ADV-00 — état observé (26/11/2026)
+[OBSERVED] StorageClass local-path (default), rancher.io/local-path, reclaim Delete, WaitForFirstConsumer, expansion false, aucun PVC. Namespaces cloudshop, default, kube-node-lease, kube-public, kube-system. Allocatable 2 CPU / 8131752Ki sur chacun des trois nodes logiques : même hôte, ne pas sommer. top nodes agent-0 15m/301Mi, agent-1 11m/253Mi, server-0 48m/724Mi. Aucun résultat de command -v helm/version, Helm non détecté dans PATH (pas preuve d'absence ailleurs). RAM hôte 7.8Gi total/1.7Gi used/6.0Gi avail, swap 0 ; disque 97G/5.4G used/87G avail ; vmstat idle 97/96/97%, wa 1/0/0, si/so 0. Premier échantillon vmstat moyenne depuis boot, suivants intervalles ; aucun pic. ADV-00 lecture seule EXECUTED_PASS, disponibilité du point de retour actuel non confirmée, backup antérieur déclaré non testé. Pas de charge lourde maintenant.
+
+## ADV-01 — persistance et identité StatefulSet (NEXT)
+[PREPARED] Test léger sans installation ni téléchargement : image Catalogue 1.0 importée précédemment sur les trois nodes, utilisée uniquement comme runtime Python avec serveur HTTP statique de test, pas comme nouvelle instance CloudShop. Namespace neuf cloudshop-storage, StatefulSet stockage à 1 replica et Service headless, PVC 1Gi local-path et emptyDir. Fichier [storage-probe.yaml](../labs/day-03/kubernetes/storage-probe.yaml). Non-root UID/GID10001, fsGroup10001 ; si permissions volume échouent, diagnostiquer, pas de chmod global. Requests/limits fixées comme garde-fou pour ce petit test, pas mesures. La suppression d'un seul Pod de test est prévue, jamais du PVC ni du namespace ; créer échoue si namespace existe. Le PVC est lié au stockage local/node, pas réplication de données ni preuve de capacité 1Gi effectivement réservée. Ne pas installer de base lourde avant point de retour confirmé. 
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  kubectl create namespace cloudshop-storage
+  kubectl apply -f - <<'YAML'
+apiVersion: v1
+kind: Service
+metadata:
+  name: stockage
+  namespace: cloudshop-storage
+spec:
+  clusterIP: None
+  selector:
+    app: stockage
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: stockage
+  namespace: cloudshop-storage
+spec:
+  serviceName: stockage
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stockage
+  template:
+    metadata:
+      labels:
+        app: stockage
+    spec:
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: test
+          image: docker.io/library/cloudshop-catalogue:1.0
+          imagePullPolicy: Never
+          command: ["python", "-m", "http.server", "8080", "--directory", "/data"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 96Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: temporaire
+              mountPath: /temporaire
+      volumes:
+        - name: temporaire
+          emptyDir: {}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 1Gi
+YAML
+
+  time kubectl -n cloudshop-storage rollout status statefulset/stockage --timeout=180s
+  kubectl -n cloudshop-storage get pods,pvc -o wide
+
+  old_uid=$(kubectl -n cloudshop-storage get pod stockage-0 -o jsonpath='{.metadata.uid}')
+  pv=$(kubectl -n cloudshop-storage get pvc data-stockage-0 -o jsonpath='{.spec.volumeName}')
+  test -n "$old_uid" && test -n "$pv"
+  kubectl get pv "$pv" -o wide
+
+  kubectl -n cloudshop-storage exec stockage-0 -- python -c 'from pathlib import Path; Path("/data/marker.txt").write_text("CLOUDSHOP-PERSISTANT"); Path("/temporaire/marker.txt").write_text("CLOUDSHOP-TEMPORAIRE"); print("Deux fichiers ecrits")'
+
+  time (
+    kubectl -n cloudshop-storage delete pod stockage-0 --timeout=90s
+    kubectl -n cloudshop-storage wait --for=create pod/stockage-0 --timeout=120s
+    kubectl -n cloudshop-storage wait --for=condition=Ready pod/stockage-0 --timeout=120s
+  )
+
+  new_uid=$(kubectl -n cloudshop-storage get pod stockage-0 -o jsonpath='{.metadata.uid}')
+  test "$old_uid" != "$new_uid"
+  test "$(kubectl -n cloudshop-storage get pvc data-stockage-0 -o jsonpath='{.spec.volumeName}')" = "$pv"
+  printf 'Old UID: %s\nNew UID: %s\nSame PV: %s\n' "$old_uid" "$new_uid" "$pv"
+
+  kubectl -n cloudshop-storage exec stockage-0 -- python -c 'from pathlib import Path; p=Path("/data/marker.txt"); t=Path("/temporaire/marker.txt"); print("PVC:", p.read_text()); print("emptyDir existe:", t.exists()); assert p.read_text()=="CLOUDSHOP-PERSISTANT" and not t.exists()'
+  kubectl -n cloudshop-storage get pods,pvc -o wide
+  free -h
+  df -h /
+)
+```
+Attendu : PVC Bound, stockage-0 Ready ; deux marqueurs écrits, suppression/recréation Pod avec même nom mais UID différent, même PV, marqueur PVC présent et emptyDir absent. Vérifier résultats et temps ; ne pas assimiler temps suppression+attente à indisponibilité. Si erreur, transmettre sorties, ne pas rejouer création/suppression aveuglément. Garder StatefulSet/PVC pour démo, pas de cleanup automatique ; reclaim Delete implique risque de perte lors de suppression du PVC. Ce test couvre T03-A/B en partie (persistance et identité), pas T03-C réplication DB. Suite après preuve : base réellement répliquée et mesures, vérifier snapshot/rollback avant charge avancée.

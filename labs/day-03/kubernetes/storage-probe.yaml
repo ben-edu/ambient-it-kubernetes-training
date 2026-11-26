@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: stockage
+  namespace: cloudshop-storage
+spec:
+  clusterIP: None
+  selector:
+    app: stockage
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: stockage
+  namespace: cloudshop-storage
+spec:
+  serviceName: stockage
+  replicas: 1
+  selector:
+    matchLabels:
+      app: stockage
+  template:
+    metadata:
+      labels:
+        app: stockage
+    spec:
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: test
+          image: docker.io/library/cloudshop-catalogue:1.0
+          imagePullPolicy: Never
+          command: ["python", "-m", "http.server", "8080", "--directory", "/data"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 96Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: temporaire
+              mountPath: /temporaire
+      volumes:
+        - name: temporaire
+          emptyDir: {}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 1Gi

@@ -44,3 +44,5 @@ OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed i
 [OBSERVED 26/11] K3D-04a Catalogue 1 + Commandes 3 replicas Ready, 30 requêtes séquentielles réussies sur une seule instance ; hôte 1.8Gi used/6.0Gi available, swap 0, 5.4G used/87G avail. top pods affiche seulement Catalogue 20Mi/1m et Commandes initial 13Mi/1m, nouveaux pods non mesurés. Pas de somme totale, pas de pic ni preuve de dimensionnement. Écart avec mesure 24/11 non attribuable au seul scale (35h écoulées).
 
 [OBSERVED 26/11] K3D-04b : trois endpoints prêts, 30 commandes synthétiques réussies réparties 9/12/9 ; top pods Catalogue 20Mi/1m, trois Commandes chacun 13Mi/1m, somme descriptive 59Mi/4m. Instantané des seuls pods applicatifs, pas charge maximale ni mesure hôte simultanée. Pas de dimensionnement final.
+
+[OBSERVED 26/11] ADV-00 : 1.7Gi used/6.0Gi avail, swap 0, disque 5.4G used/87G avail, vmstat idle 96–97%, faible charge. Chaque node annonce 2 CPU/8131752Ki allocatable sur même VM, ne pas sommer. Aucun PVC et aucune stack lourde installée à cette observation ; snapshot actuel non confirmé.
