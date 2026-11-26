@@ -174,3 +174,28 @@ Attendu : PVC Bound, stockage-0 Ready ; deux marqueurs écrits, suppression/recr
 )
 ```
 Attendu : pull et import réussis, architecture amd64, digest, image postgres visible sur les trois nodes après convergence ; ressources hôte relevées. Si erreur, transmettre sortie complète et ne pas rejouer aveuglément. Suite : préparer manifests Primary, Standby, credentials de lab générés localement et non archivés, puis valider réplication réelle et mesurer ressources. Aucun PASS de DB avant preuves.
+
+
+## ADV-02b — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-02b EXECUTED_FAIL (pull PASS, import FAIL) : postgres:17.12-bookworm, Docker ID et RepoDigest sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7, amd64, 645702340 octets, pull 22.352s. Import 102.737s : erreur sur les trois nodes, code 1 des processus internes, content digest sha256:ef7063654dfa61c01abbc76123da77b79483f8b481a7dbd5dc43d1bd47d386d5 not found ; k3d imprime malgré cela Successfully imported et le bloc continue. Aucun postgres dans Node.status.images à ce relevé. RAM 7.8Gi total/1.8Gi used/6.0Gi available, swap 974Mi total/0 utilisé (précédemment 0 total, cause non établie), disque 97G/6.5G used/86G available. Différence disque ~1.1G arrondie, non attribuable exclusivement à l'image ; pas de pic mesuré. Aucun DB déployé.
+
+## ADV-02b-fix1 — import ciblé sur server-0 (NEXT)
+[PROPOSAL] ADV-02b-fix1 : vérifier DriverStatus Docker et le binaire ctr directement (les anciennes commandes k3s ctr échouaient), puis importer uniquement linux/amd64 sur server-0 via docker save --platform et ctr sans --all-platforms, avec pipefail et contrôle indépendant. Aucun redémarrage, changement réseau, nettoyage ni déploiement DB. Hypothèse index multi-plateforme incomplet avec containerd image store, cohérente avec https://github.com/k3d-io/k3d/issues/1538 et https://docs.docker.com/reference/cli/docker/image/save/ ; cause locale non démontrée. Les deux autres nodes attendent le résultat.
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+  image=postgres:17.12-bookworm
+  node=k3d-cloudshop-k8s-server-0
+  test "$(docker image inspect "$image" --format '{{.Id}}')" = "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7"
+  docker info --format 'Driver={{.Driver}} DriverStatus={{json .DriverStatus}}'
+  docker exec "$node" ctr version
+  docker exec "$node" ctr -n k8s.io images ls | awk 'NR==1 || /postgres/'
+  time docker image save --platform=linux/amd64 "$image" | docker exec -i "$node" ctr -n k8s.io images import --platform linux/amd64 -
+  docker exec "$node" ctr -n k8s.io images ls | grep -F 'docker.io/library/postgres:17.12-bookworm'
+  free -h
+  df -h /
+)
+```
+Attendu : commandes directes ctr fonctionnelles ; import sans erreur et référence postgres:17.12-bookworm présente sur server-0. Le digest de manifeste amd64 peut différer de l'index Docker multi-plateforme ; vérifier au besoin avant déploiement. Une entrée ctr ne prouve pas encore la capacité d'exécuter le conteneur. En cas d'échec, transmettre la sortie, ne pas relancer ni nettoyer. Aucune réplication ni capacité finale validée.
