@@ -590,3 +590,23 @@ Attendu PROMETHEUS_GRAFANA_API_PASS. Si échec transmettre sorties sans secrets 
 )
 ```
 Attendu OTEL_OPERATOR_CORRELATED_SPANS_PASS, trace ID commun, parent/enfant, HTTP200, ownerReference CR et mesures. Si échec, envoyer sortie sans relancer. Ensuite vérification visuelle et capacité/reproductibilité.
+
+
+## ADV-06a — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-06a EXECUTED_PASS : SHA256 manifests cert-manager c04a51295adda2b1a775146751f973e787190778c7f35180861d9678876e5c74, operator f3c325ea93b72f696b1682aba460b2c7bb9f8ea601b5510073c62dcb824669bb. Apply+rollouts 94.967s, cert-manager 3/3 Ready, operator 1/1 Ready, serving certificate Ready, CRD Established, OpenTelemetryCollector cloudshop-traces v0.162.0 managed 1/1 et ownerReference OpenTelemetryCollector cloudshop-traces ; collector agent-1 IP10.42.3.18, Service 10.43.246.83:4318 interne. HTTP200 et OTLP_ACCEPTED=2, trace b3762dfca11ae45553de8c09fae8d568, parent 68546bd229b0d63d, enfant 24bd27c0c1e76ed9 avec Parent ID égal au parent, deux noms et trace commune dans debug logs ; OTEL_OPERATOR_CORRELATED_SPANS_PASS. top cert-manager 1m/25Mi, cainjector1m/61Mi, webhook1m/11Mi, operator29m/23Mi (32m/120Mi partiels, collector absent), Grafana4m/98Mi, Prometheus6m/135Mi. CloudShop 4, DB 2, Fluentd 4 Ready zéro restart et Argo Synced Healthy. Hôte avant 3.3Gi used/4.5Gi available, 14G used/79G avail ; après 3.7Gi used/4.1Gi available, swap14Mi used, disque15G used/78G avail ; vmstat idle97/60/94%, wa1/30/2%, si/so0, première ligne moyenne boot. T03-G preuve Operator + spans client synthétiques liés à HTTP réel ; instrumentation interservices, stockage traces et visualisation unifiée non prouvés. Tous outils lourds actifs, pas gate capacité final ni pédagogique.
+
+## ADV-07a — mesure cumulative bornée (NEXT)
+[PREPARED] ADV-07a mesure cumulative : labs/automation/measure-cumulative-env01.py commit 6335efb5ad60309515f08b53476973d9bd72ec1b blob e24bacab8df804cf9dc0928d19260f0e7a3c1701 relu identique. ENV-01 uniquement, vérifications endpoint, 3 nodes, 10 namespaces de lab Ready, MemAvailable initial >=2GiB, Argo Synced Healthy et DB streaming async avant/après ; 4 clients logiques (2 threads dans chacun des deux Pods GitOps sur nodes distincts), POST simulé /internal/orders vers Service, P01 prix2500 x2, réponse total5000, charge bornée ~60s à max 2 req/s/client et 120 requêtes/client, aucune écriture DB ni changement manifests ; collecte /proc/meminfo et /proc/stat toutes ~2s, disque, latence médiane/p95, distribution, top final, invariance UID/restarts. Critères proposés >=100 succès par client et zéro erreur, >=1GiB disponible aux échantillons, mêmes Pods prêts et DB/Argo OK. Échantillonnage non pic absolu, pas de garantie 4 VM/4 apprenants réels ni charge saturation, pas de mesure simultanée installation. Puis sizing provisoire défendable, automatisation/replay sur VM propre, vérification navigateur Grafana et lacunes fonctionnelles pendant design demi-journées. Ne pas bloquer design par benchmark exhaustif ; aucune promesse de date, aucun changement fournisseur.
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  script=$(mktemp)
+  trap 'rm -f "$script"' EXIT
+  git -C "$repo" show 6335efb5ad60309515f08b53476973d9bd72ec1b:labs/automation/measure-cumulative-env01.py > "$script"
+  test "$(git hash-object "$script")" = "e24bacab8df804cf9dc0928d19260f0e7a3c1701"
+  python3 "$script"
+)
+```
+Attendu LOAD_SUMMARY, quatre clients et CUMULATIVE_LOAD_PASS. Si erreur envoyer sortie, ne pas relancer aveuglément. Pas de VM fournisseur modifiée.
