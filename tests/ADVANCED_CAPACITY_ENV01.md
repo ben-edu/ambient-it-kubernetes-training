@@ -199,3 +199,44 @@ Attendu : pull et import réussis, architecture amd64, digest, image postgres vi
 )
 ```
 Attendu : commandes directes ctr fonctionnelles ; import sans erreur et référence postgres:17.12-bookworm présente sur server-0. Le digest de manifeste amd64 peut différer de l'index Docker multi-plateforme ; vérifier au besoin avant déploiement. Une entrée ctr ne prouve pas encore la capacité d'exécuter le conteneur. En cas d'échec, transmettre la sortie, ne pas relancer ni nettoyer. Aucune réplication ni capacité finale validée.
+
+
+## ADV-02b-fix1 — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-02b-fix1 EXECUTED_PASS sur server-0 : Docker Driver=overlayfs, DriverStatus driver-type io.containerd.snapshotter.v1 ; ctr direct client/serveur v2.2.3-k3s1. Import linux/amd64 via docker image save --platform et ctr en 25.408s, référence docker.io/library/postgres:17.12-bookworm, manifeste OCI sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03, 155.0 MiB, label io.cri-containerd.image=managed. RAM 1.8Gi used/5.9Gi available, swap 974Mi/0 used, disque 6.7G used/86G available. Hypothèse multi-plateforme renforcée, cause exacte du digest absent non démontrée ; taille ctr et taille Docker non directement comparables. Pas de preuve d'exécution DB, agents non encore corrigés.
+
+## ADV-02b-fix2 — import des deux agents (NEXT)
+[PREPARED] ADV-02b-fix2 : appliquer séquentiellement la même méthode aux agents 0 et 1 sans nouveau pull ni réimport du server ; vérifier référence/digest OCI/plateforme dans les trois stores ctr, état nodes et ressources. Aucun nouveau workload, pas de suppression ni changement réseau. Node.status.images informatif (délai/liste limitée).
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  image=postgres:17.12-bookworm
+  ref=docker.io/library/postgres:17.12-bookworm
+  digest=sha256:c7a16500f728a9c09731e772f228ee7a29615585e8019772f05b620522f62d03
+  test "$(docker image inspect "$image" --format '{{.Id}}')" = "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7"
+
+  for agent in agent-0 agent-1; do
+    node="k3d-cloudshop-k8s-$agent"
+    echo "=== IMPORT $node ==="
+    time docker image save --platform=linux/amd64 "$image" \
+      | docker exec -i "$node" ctr -n k8s.io images import --platform linux/amd64 -
+    docker exec "$node" ctr -n k8s.io images ls \
+      | grep -F "$ref" | grep -F "$digest" | grep -F 'linux/amd64'
+  done
+
+  for suffix in server-0 agent-0 agent-1; do
+    node="k3d-cloudshop-k8s-$suffix"
+    echo "=== VERIFY $node ==="
+    docker exec "$node" ctr -n k8s.io images ls \
+      | grep -F "$ref" | grep -F "$digest" | grep -F 'linux/amd64'
+  done
+
+  kubectl get nodes
+  kubectl get pods -n cloudshop -o wide
+  free -h
+  df -h /
+)
+```
+Attendu : deux imports sans erreur et trois références exactes avec le même digest et linux/amd64, nodes Ready, CloudShop conservé, mesures hôte. En cas d'échec, transmettre sortie sans relancer aveuglément. Suite après preuve : préparer manifeste PostgreSQL Primary/Standby et test de réplication.
