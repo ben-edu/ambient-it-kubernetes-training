@@ -291,3 +291,16 @@ Laisser ouvert ; sur autre PowerShell :
 curl.exe -sS -i http://127.0.0.1:28083/health
 ```
 Puis saisir manuellement http://127.0.0.1:28083/ dans navigateur et commander Clavier x2. Attendu HTTP 200 et 50 EUR, deux instances Pod distinctes, version 1.0. Communiquer sortie et capture recadrée sans informations privées. Le port-forward vers Service sélectionne un Pod, ne démontre pas la répartition entre replicas. Ce chemin d'accès est temporaire ; Ctrl+C dans les deux terminaux dédiés pour arrêter les tunnels seulement, pas les workloads. Ne pas changer firewall/VPN/HAProxy. Si erreur, transmettre celle-ci sans rejouer création de Service. Après preuve, scale et auto-réparation, mesurer ressources. Aucun PASS anticipé.
+
+## K3D-03a — accès navigateur échoué, diagnostic (26/11/2026)
+[OBSERVED] Utilisateur rapporte « 127.0.0.1 n'autorise pas la connexion », ERR_CONNECTION_REFUSED. Aucun résultat de lancement port-forward ou SSH ni test curl transmis. K3D-03 tentative navigateur EXECUTED_FAIL, cause inconnue ; ne pas déduire panne Kubernetes ou pare-feu. Dernière preuve applicative interne PASS le 24/11 ; état actuel à vérifier. Connexions temporaires éventuellement fermées, hypothèse uniquement.
+[PREPARED] Dans une autre session SSH sur ENV-01 (laisser port-forward éventuel ouvert) :
+```bash
+ss -lntp 'sport = :18083'
+curl -sS -i --max-time 5 http://127.0.0.1:18083/health
+``
+Dans PowerShell Windows, hors session SSH :
+```powershell
+Test-NetConnection -ComputerName 127.0.0.1 -Port 28083
+``
+Transmettre les trois sorties. Si listener VM absent, rétablir port-forward après vérification état du service/pods ; si VM HTTP 200 et Windows TcpTestSucceeded False, rétablir tunnel SSH avec hôte réel et port 2282. Si listener VM présent mais HTTP échoue, examiner terminal port-forward. Si Windows True, tester curl.exe puis navigateur. Aucune mutation de l'infrastructure, aucun changement VPN/firewall, aucune suppression. Ne pas lancer de deuxième tunnel sans vérifier collisions. K3D-03 reste ouvert.
