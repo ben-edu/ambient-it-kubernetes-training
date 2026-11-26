@@ -173,3 +173,10 @@
 - [OBSERVED] Depuis Ubuntu 24.04.5 LTS accessible par navigateur : `systemd-detect-virt=kvm`, `nproc=6` (processeurs logiques), `free -h`: 15Gi total, 1.2Gi used, 14Gi available, swap 4Gi/0 utilisé ; `lsblk`: disque sda 96G, système ext4 racine / sur sda2 ; `df -h /`: 95G FS, 14G utilisés, 78G disponibles, 15%.
 - [ASSESSMENT] Les spécifications observées sont cohérentes avec l'offre Pascal **6vCPU/16Go/96Go par apprenant**. DaaS = VM KVM observée, mais hyperviseur Proxmox non prouvé. Ubuntu différent du lab Debian antérieur. Aucune installation et aucune validation de charge J3, réseaux/SSH, clonage ou cinq accès indépendants.
 - [NEXT] Sans modification, collecter disponibilité des CLI docker/k3d/kubectl/git/curl/helm/ssh, services docker/ssh, et si `sudo -n` fonctionne ; ensuite vérifier DNS/HTTPS en lecture seule. **Ne pas diffuser de credentials.** Référence : [DaaS base VM](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
+
+## DaaS Ambient IT — inventaire outils et sudo (26/11/2026)
+- [OBSERVED] Ubuntu 24.04.5 LTS, 6 vCPU, 15Gi RAM, 96G disk (78G avail), KVM, SSH service active.
+- [OBSERVED] `docker`, `k3d`, `kubectl`, `git`, `curl`, `helm` tous **absents du PATH** ; service Docker inactive. État de la VM = base brute non équipée Kubernetes.
+- [OBSERVED] `sudo -n true` renvoie « mot de passe nécessaire ou accès refusé » ; ce contrôle ne différencie pas utilisateur sudo autorisé mais password-required d'utilisateur non autorisé.
+- [NEXT] La personne dispose d'un mot de passe root local communiqué par Pascal (NE PAS CONSIGNER). Exécuter seulement `su -` (saisie du mot de passe dans la console DaaS, jamais ici), puis `id -un` (attendu `root`), `exit`. En cas d'échec, revoir droits avec Pascal ; pas d'installation avant contrôle des privilèges.
+- [PROPOSAL] Une fois root confirmé : audits DNS/HTTPS et apt, installation progressive de Docker Engine **spécifique Ubuntu 24.04**, k3d, kubectl, Git, Helm et fichiers ; vider tout cluster actif/credentials avant demande de clones. [Journal DaaS](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
