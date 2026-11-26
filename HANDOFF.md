@@ -180,3 +180,9 @@
 - [OBSERVED] `sudo -n true` renvoie « mot de passe nécessaire ou accès refusé » ; ce contrôle ne différencie pas utilisateur sudo autorisé mais password-required d'utilisateur non autorisé.
 - [NEXT] La personne dispose d'un mot de passe root local communiqué par Pascal (NE PAS CONSIGNER). Exécuter seulement `su -` (saisie du mot de passe dans la console DaaS, jamais ici), puis `id -un` (attendu `root`), `exit`. En cas d'échec, revoir droits avec Pascal ; pas d'installation avant contrôle des privilèges.
 - [PROPOSAL] Une fois root confirmé : audits DNS/HTTPS et apt, installation progressive de Docker Engine **spécifique Ubuntu 24.04**, k3d, kubectl, Git, Helm et fichiers ; vider tout cluster actif/credentials avant demande de clones. [Journal DaaS](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
+
+## DaaS — authentification root refusée (26/11/2026)
+- [USER STATED] Le mot de passe « root local » communiqué par Pascal **ne permet pas le login via `su -`** sous Ubuntu 24.04.5 DaaS. Aucun libellé d'erreur exact communiqué, aucune cause confirmée.
+- [OPEN] root verrouillé, mot de passe obsolète/d'un autre compte, saisie clavier DaaS AZERTY/QWERTY, PAM ou politiques d'accès. `sudo -n true` avait échoué, mais n'établit pas absence de privilèges.
+- [NEXT] **Une commande lecture seule : `id -nG`** depuis `ambient-user`; recueillir résultat + texte exact de l'erreur `su -` (sans secret). Éventuellement `sudo -l` avec uniquement le **mot de passe de l'utilisateur courant**, si connu et après analyse des groupes. Si l'élévation ne fonctionne pas, demander à Pascal la bonne procédure de privilèges (pas de contournement, déverrouillage, ni reset root sans accord).
+- [STATUS] Installation Docker/Kubernetes sur DaaS suspendue jusqu'à accès administrateur attesté.
