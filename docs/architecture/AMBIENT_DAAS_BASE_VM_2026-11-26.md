@@ -77,3 +77,11 @@ else
 fi
 ```
 Cette dernière distinction ne suffit pas à conclure sur l'autorisation d'administration root ; **ne pas copier les credentials dans le chat**.
+
+## Inventaire logiciel et services — 26/11/2026 [OBSERVED]
+Le formateur a exécuté le contrôle lecture seule des exécutables et des unités systemd sur l'Ubuntu DaaS :
+- `docker`, `k3d`, `kubectl`, `git`, `curl`, `helm` : **absents du PATH** (et pas de `docker` actif). Ne pas déclarer "certainement aucun paquet" sans inventaire système supplémentaire.
+- `ssh` : **présent**, service `ssh` **active**. Ceci montre que SSH fonctionne dans l'invité, **pas** que le poste du formateur peut s'y connecter depuis l'extérieur : interface connue en 10.0.0.0/24 privée, accès externe à confirmer.
+- `sudo -n true` : le script a imprimé **« mot de passe nécessaire ou accès refusé »**. Ce résultat **ne prouve pas que l'utilisateur n'a pas le droit sudo** ; `-n` interdit tout prompt. Pascal a communiqué séparément un mot de passe root local, mais **aucune authentification root réussie n'a été observée**.
+- [NEXT READ-ONLY] Tester l'ouverture d'un shell root avec `su -` et **le mot de passe root local communiqué par Pascal**, **sans jamais transmettre le mot de passe dans ChatGPT**. Dans ce shell, lancer `id -un` et vérifier qu'il affiche `root`, puis `exit`. Si `su` échoue, ne pas deviner des mots de passe ; vérifier `sudo -l` avec le mot de passe du compte local si connu, sinon appeler Pascal.
+- [DECISION] Aucune installation ni modification de VM avant confirmation du droit administratif. Cette VM est future **source de clones** : préparer un modèle sans clusters actifs, clés personnelles, credentials partagés ou données propres à un étudiant.
