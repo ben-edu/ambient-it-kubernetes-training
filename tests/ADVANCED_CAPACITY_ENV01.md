@@ -464,3 +464,10 @@ git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/h
 printf 'EXIT_CODE=%s\n' "$?"
 ```
 Attendu SHA refs/heads/main et EXIT_CODE=0. P4/P6 ouverts.
+
+
+## ADV-03b-fix2 — accès confirmé, visibilité ouverte (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03b-fix2 : git ls-remote avec identité dédiée retourne 1e2478b68231710de5e68c17d5aa86ccb79975f1 refs/heads/main, EXIT_CODE=0. Accès SSH lecture EXECUTED_PASS, branche initialisée ; connecteur get_repo confirme droits admin/pull/push et visibilité toujours public, fetch README.md main réussi. Visibilité privée non confirmée ; aucune écriture dans dépôt démo public, aucun changement cluster. Le choix initial privé reste en vigueur tant que le formateur ne décide pas explicitement autrement.
+
+## ADV-03c-prep — manifests GitOps canoniques préparés (NEXT)
+[PREPARED] ADV-03c-prep : manifests canoniques créés et relus : labs/day-02/gitops/workload/commandes.yaml (Deployment 1 replica + Service ClusterIP, image déjà importée Never, readiness /health ; commit 6c1459a6056bc4cb7e0098e958b536f5dfa6c0d7) ; labs/day-02/gitops/bootstrap/argocd-cloudshop.yaml (AppProject limité à dépôt SSH et namespace cloudshop-gitops, whitelist Deployment/Service, pas de ressources cluster, Application main/workloads auto-sync selfHeal true prune false ; commit a6d4c65efaa09d312390e7b66eed8e642bccd8cd). Aucun secret dans Git. Choix démonstration scale 1→2 via commit, puis vérification SHA, sync/health et replicas Ready. Manifests non exécutés. NEXT après confirmation visibilité privée (ou décision explicite de garder public pour seuls manifests non sensibles) : publier workload sous workloads/commandes.yaml dans dépôt démo, créer namespace/Secret repository local dédié, appliquer bootstrap ; pas d'écriture dans namespaces existants. Pas de répétition de ls-remote avant changement pertinent.
