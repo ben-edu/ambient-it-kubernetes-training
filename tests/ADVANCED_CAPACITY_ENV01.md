@@ -530,3 +530,23 @@ Attendu : GITOPS_INITIAL_PASS, révision 70d6dfd... Synced Healthy, Deployment 1
 )
 ```
 Attendu GITOPS_AUTO_SYNC_PASS. Si attente expire, transmettre sortie sans relancer ni forcer sync. Ensuite priorité logging distribué/Fluentd.
+
+
+## ADV-03d — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03d EXECUTED_PASS : lecture seule, ancienne révision 70d6dfd Synced Healthy, nouvelle fa39c7a08d0a5ac2ea51ff85a2d1a85650e31241 OutOfSync Healthy puis Synced Healthy, attente 55.908s (pas latence commit→sync). Deployment commandes 2/2 Ready Available, ancien hqh82 agent-1 IP10.42.3.14, nouveau v6hg8 agent-0 IP10.42.1.11, zéro restart, Service inchangé 10.43.73.56:8080, GITOPS_AUTO_SYNC_PASS. Aucun apply/scale/refresh manuel du workload. CloudShop 4 et PostgreSQL 2 pods Running Ready sans restart. top workload partiel 1m/13Mi ancien Pod seul ; hôte 2.6Gi used/5.1Gi available, swap 1Mi used, disque 12G used/81G avail. T02-H/J2-17 preuve fonctionnelle essentielle validée, pas gate pédagogique ni mesure pic/reset.
+
+## ADV-04a — Fluentd collecte distribuée (NEXT)
+[PREPARED] ADV-04a Fluentd : manifeste labs/day-03/observability/fluentd.yaml commit 10443cc288826818222a58d9faa401ad265bd42e blob cf7cdf085adebfedfba107a40df71f9279d9dd99 ; script prepare-fluentd-env01.sh commit 184e6b135f84bb54066c2bfacdb173c541e92334 blob ba52008e55fbf8d24b82ac91d0549af4ebe1f209. Image Docker Official fluentd:v1.19.4-debian-1.0 selon https://hub.docker.com/_/fluentd ; docs https://docs.fluentd.org/input/tail et https://docs.fluentd.org/output/stdout. Namespace cloudshop-logging isolé, DaemonSet trois collecteurs (root lecture hostPath /var/log/pods, non privilégiés, capabilities supprimées, pas de token SA), Deployment receiver unique, ClusterIP TCP24224, aucune exposition publique. Collecte limitée par glob aux commandes cloudshop-gitops, ligne CRI brute + chemin source, buffer mémoire 8MiB drop_oldest_chunk/retry60s, pos_file emptyDir ; stockage via stdout receiver/logs kubelet, non durable ni moteur recherche, pas garantie zéro perte, pas TLS/auth du forward (lab isolé). Vérifier chemins réels avant mutation, pull amd64 et import ctr séquentiel, puis 3/3 collectors et réception centrale de deux requêtes HTTP404 synthétiques uniques émises sur deux nodes distincts, métriques. Pas de PASS avant sortie, pas de nettoyage automatique. Protocole PREP non encore générique, paramètres ressources proposés non benchmarkés.
+```bash
+(
+  set -euo pipefail
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  script=$(mktemp)
+  trap 'rm -f "$script"' EXIT
+  git -C "$repo" show 184e6b135f84bb54066c2bfacdb173c541e92334:labs/day-03/observability/prepare-fluentd-env01.sh > "$script"
+  test "$(git hash-object "$script")" = "ba52008e55fbf8d24b82ac91d0549af4ebe1f209"
+  bash "$script"
+)
+```
+Attendu FLUENTD_DISTRIBUTED_LOGS_PASS ; deux marqueurs distincts dans logs receiver, collectors 3/3. HTTP404 volontaire, pas incident applicatif. Si échec transmettre sortie, ne pas relancer/supprimer. Ensuite Prometheus/Grafana/OTel.
