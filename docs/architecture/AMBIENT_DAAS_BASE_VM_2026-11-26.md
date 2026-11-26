@@ -93,3 +93,10 @@ Le formateur a exécuté le contrôle lecture seule des exécutables et des unit
 - [OBSERVED PREVIOUS] `sudo -n true` indiquait seulement que sudo non interactif n'a pas fonctionné ; ce n'était pas une preuve d'absence du droit sudo.
 - [NEXT READ-ONLY] Depuis la session `ambient-user`, exécuter **`id -nG`** pour voir les groupes de l'utilisateur courant, sans mot de passe. Si `sudo` est présent, `sudo -l` peut demander le **mot de passe du compte ambient-user** (pas celui de root) ; ne pas essayer des mots de passe multiples. Récupérer le texte exact d'échec `su -` sans partager de secret.
 - [CONTINGENCE] Si le compte n'est pas autorisé sudo ou si `sudo` échoue, demander à Pascal de confirmer l'utilisateur administrateur, le mode d'élévation prévu, l'activation éventuelle du mot de passe root et la configuration du clavier DaaS. **Ne pas contourner l'authentification ni réinitialiser le mot de passe root en autonomie.**
+
+## Accès sudo confirmé — 26/11/2026
+- [OBSERVED] `id -nG` de l'utilisateur DaaS : `ambient-user adm cdrom sudo dip plugdev users lpadmin` (membre du groupe `sudo`).
+- [OBSERVED] `sudo su` a demandé le mot de passe **du compte courant ambient-user** puis a rendu un prompt `root@...#`. **Privilèges root fonctionnels confirmés**.
+- [CORRECTION] Le précédent `su -` échoué n'indique aucune défaillance du compte courant ; `su -` et `sudo` n'utilisent pas le même chemin d'authentification. Le contrôle `sudo -n true` précédent empêchait explicitement le prompt du mot de passe : son échec n'était pas significatif pour les droits interactifs.
+- [DECISION] Pour les commandes administratives, privilégier `sudo <commande>`; si un shell root est nécessaire, préférer `sudo -i` et le quitter par `exit`. Ne plus tenter de root password/reset ou demander une nouvelle autorisation à Pascal à ce titre.
+- [NEXT] Revenir au shell standard si nécessaire avec `exit`; commencer la vérification **lecture seule** de DNS/HTTPS sur le système Ubuntu 24.04, puis les dépôts et installation outillage après résultat. Ne pas employer le script spécifique Debian 12.
