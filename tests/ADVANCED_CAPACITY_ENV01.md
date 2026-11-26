@@ -143,3 +143,34 @@ Attendu : PVC Bound, stockage-0 Ready ; deux marqueurs écrits, suppression/recr
 
 ## ADV-02a — décision de sécurité et choix DB (NEXT)
 [PROPOSAL] PostgreSQL Primary + Standby, réplication physique WAL, deux nodes logiques distincts avec PVC local-path distincts ; écrire une donnée sur Primary et la relire sur Standby, vérifier pg_is_in_recovery/pg_stat_replication et état streaming. Pas de prétention à failover automatique, HA physique, stockage distribué ni connexion CloudShop à une base réelle. Choisir image/version et méthode reproductible après vérification de sources officielles, aucun secret réel ; namespace isolé et ressources bornées, mesures hôte avant/pendant/après. Helm non détecté ; ne pas installer une pile arbitraire. [OPEN] Snapshot/backup actuel ENV-01 avant installation DB et charges avancées non confirmé ; demander confirmation au formateur, ne pas lancer installation tant que point de retour non établi. Backup antérieur déclaré, restauration non testée. Une fois confirmé, préparer manifeste et protocole exacts. Aucun résultat ADV-02.
+
+## ADV-02a — point de retour confirmé (26/11/2026)
+[USER STATED] Le formateur confirme avoir réalisé le snapshot ENV-01 avec succès après ADV-01. Nom proposé before-advanced-labs, nom effectivement choisi non confirmé ; restauration non testée. Autorise la poursuite des essais avancés dans le périmètre lab ; ne pas présenter comme preuve de restauration.
+[DECISION] PostgreSQL 17.12-bookworm, image officielle avec tag de version explicite, digest exact à relever après pull. Réplication physique WAL asynchrone avec Primary/Standby sur deux nodes logiques et PVC distincts, test lecture de donnée et vues pg_stat_replication/pg_is_in_recovery. Pas de failover automatique ni HA physique. Références : https://hub.docker.com/_/postgres ; https://www.postgresql.org/docs/17/warm-standby.html ; https://www.postgresql.org/docs/17/app-pgbasebackup.html . Aucun secret réel, pas d'exposition publique. Helm non requis pour ce test.
+
+## ADV-02b — acquisition et import de l'image (NEXT)
+[PREPARED] Télécharger uniquement l'image officielle, relever digest résolu et taille, importer dans cluster lab existant. Aucun conteneur DB lancé, aucun PVC ou namespace supplémentaire, ne pas toucher CloudShop. Le tag est explicite mais pas immuable ; enregistrer digest observé. Le contrôle Node.status.images peut être différé ; si absent ne pas réimporter automatiquement. Pas de mesure de pic à cette étape.
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  image=postgres:17.12-bookworm
+
+  time docker pull "$image"
+
+  docker image inspect "$image" --format 'ID={{.Id}} ARCH={{.Architecture}} DIGESTS={{json .RepoDigests}} SIZE_BYTES={{.Size}}'
+
+  time k3d image import "$image" -c cloudshop-k8s
+
+  for node in $(kubectl get nodes -o name); do
+    echo "=== $node ==="
+    kubectl get "$node" -o jsonpath='{range .status.images[*].names[*]}{.}{"\n"}{end}' | grep -F postgres || true
+  done
+
+  free -h
+  df -h /
+)
+```
+Attendu : pull et import réussis, architecture amd64, digest, image postgres visible sur les trois nodes après convergence ; ressources hôte relevées. Si erreur, transmettre sortie complète et ne pas rejouer aveuglément. Suite : préparer manifests Primary, Standby, credentials de lab générés localement et non archivés, puis valider réplication réelle et mesurer ressources. Aucun PASS de DB avant preuves.

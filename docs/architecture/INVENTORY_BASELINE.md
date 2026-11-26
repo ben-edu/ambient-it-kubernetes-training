@@ -39,3 +39,5 @@ Date of observed baseline: 2026-11-23. Source: command output from instructor, n
 - Ambient IT capacity, network access and snapshots have not been confirmed.
 
 Next: `infrastructure/PREFLIGHT_READONLY.md`.
+
+[USER STATED 26/11] Snapshot ENV-01 pris avec succès après ADV-01 et avant essais PostgreSQL/observabilité. Nom effectif non vérifié ; aucune restauration testée ni chronométrée.

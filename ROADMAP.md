@@ -68,3 +68,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 26/11] ADV-00 lecture seule PASS, local-path et marge hôte confirmés, Helm non détecté, point de retour actuel non confirmé. ADV-01 test léger PVC/emptyDir et identité StatefulSet PREPARED ; aucun résultat ni dimensionnement final.
 
 [OBSERVED 26/11] ADV-01 PASS PVC vs emptyDir et identité StatefulSet, 17.682s initial/12.029s suppression+attentes, 1.8Gi used/6.0Gi avail. ADV-02a point de retour à confirmer, PostgreSQL Primary/Standby proposé. P5/P6 non clôturées.
+
+[USER STATED 26/11] Snapshot ENV-01 réussi, restauration non testée. ADV-02b acquisition/import image PostgreSQL officielle 17.12-bookworm PREPARED ; aucune DB déployée ni réplication observée.
