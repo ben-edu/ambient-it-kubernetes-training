@@ -359,3 +359,50 @@ Attendu : pg-primary-0 Ready sur agent-0, PVC Bound, PostgreSQL 17.12, pg_is_in_
 )
 ```
 Attendu : deux pods Ready sur agents distincts, deux PVC Bound distincts, pg_is_in_recovery f/t, état streaming des deux côtés, async attendu, marqueur inséré après bootstrap identique sur Standby, REPLICATION_DATA_PASS, métriques et ressources. Pas de preuve de failover, de résilience hôte ni de réplication synchrone. P5/P6 ouverts.
+
+
+## ADV-02d — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-02d EXECUTED_PASS : apply+rollout 14.320s, pg_basebackup 30903 kB et Base backup complete. Primary 10.42.1.8 agent-0, Standby 10.42.3.11 agent-1, deux Pods Ready 1/1 zéro restart ; PVC distincts 2Gi RWO local-path, PV Primary pvc-9cc880e1-75b8-4181-8922-3ce7caffa934 et Standby pvc-4c43f81b-953b-44eb-bd56-53064d337175. Assertions recovery f/t franchies selon poursuite du bloc ; pg_stat_replication cloudshop-standby streaming/async client 10.42.3.11, pg_stat_wal_receiver streaming depuis pg-primary.cloudshop-db.svc.cluster.local:5432. CREATE TABLE/INSERT 0 1 après bootstrap, marqueur CLOUDSHOP-8031dd10907f895f identique Primary/Standby, REPLICATION_DATA_PASS. top Primary 19m/31Mi, métrique Standby non disponible au relevé ; hôte 1.9Gi used/5.9Gi available, swap 974Mi/0 used, disque 8.0G used/85G avail. Réplication physique asynchrone réelle validée à faible charge, pas failover, HA hôte, mesure de lag ou pic, reset/replay non testés. Préserver les deux DB et CloudShop.
+
+## ADV-03a — installation Argo CD non-HA (NEXT)
+[PROPOSAL/PREPARED] ADV-03a : installer Argo CD non-HA v3.6.3 dans ENV-01 cloudshop-k8s, pour mesurer charge cumulée et préparer T02-H, plutôt que réutiliser ENV-02 non auditée. Version fixée d'après releases officielles https://github.com/argoproj/argo-cd/releases ; manifeste https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.3/manifests/install.yaml ; documentation https://argo-cd.readthedocs.io/en/stable/getting_started/ . Installer namespace argocd seulement si absent et CRD argoproj.io absentes, marge RAM disponible >=3Gi (garde-fou proposé, non minimum officiel), pas d'exposition externe ni accès Git privé à ce stade ; pas de force-conflicts. Snapshot déjà déclaré avant ADV-02, restauration non testée ; installation crée ressources cluster-scoped/RBAC, exclusivement lab. Ensuite AppProject restreint + dépôt démo lecture seule dédié, commit→sync→app ; aucune clé existante copiée sans validation. Aucun PASS GitOps anticipé.
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+  test "$(kubectl get nodes --no-headers | wc -l)" -eq 3
+  test -z "$(kubectl get namespace argocd --ignore-not-found -o name)"
+  test -z "$(kubectl get crd -o name | grep -F '.argoproj.io' || true)"
+  awk '/^MemAvailable:/ {exit !($2 >= 3*1024*1024)}' /proc/meminfo
+
+  free -h
+  df -h /
+  kubectl top pods -n cloudshop-db || true
+
+  tmp=$(mktemp)
+  trap 'rm -f "$tmp"' EXIT
+  curl --fail --silent --show-error --location --max-time 120 \
+    https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.3/manifests/install.yaml \
+    -o "$tmp"
+  test -s "$tmp"
+  sha256sum "$tmp"
+
+  kubectl create namespace argocd
+  time (
+    kubectl apply --server-side -n argocd -f "$tmp"
+    kubectl -n argocd rollout status deployment --timeout=300s
+    kubectl -n argocd rollout status statefulset --timeout=300s
+  )
+
+  kubectl -n argocd get pods,svc -o wide
+  kubectl get pods -n cloudshop-db -o wide
+  kubectl get pods -n cloudshop -o wide
+  kubectl top pods -n argocd || true
+  kubectl top pods -n cloudshop-db || true
+  free -h
+  df -h /
+  vmstat 1 3
+)
+```
+Attendu : composants Argo CD disponibles, services internes seulement, CloudShop/DB préservés, temps et ressources. En cas d'échec arrêter et diagnostiquer sans suppression ou relance aveugle ; ne pas montrer les secrets. Métriques instantanées, pas de pic. Rollback via snapshot déclaré (restauration non testée), aucune restauration sans accord. P4/P5/P6 ouverts.
