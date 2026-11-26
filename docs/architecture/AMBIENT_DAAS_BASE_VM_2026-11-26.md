@@ -52,3 +52,28 @@ Ne pas joindre les fichiers contenant machine-id, clés SSH, secrets DaaS ni le 
 
 ### Préparation de l'appel à Pascal
 Français : « Merci pour l'accès DaaS, j'ai pu ouvrir Ubuntu 24.04.5. Je voudrais valider notre fonctionnement : je prépare une VM modèle, vous la clonez ensuite pour les quatre stagiaires, et nous conservons une VM distincte pour mes démonstrations, c'est bien cela ? Quel est le mode d'accès de chaque participant (bureau DaaS et/ou SSH) ? Est-ce que vous gérez l'individualisation des VM (réseau, nom, identifiants) et les snapshots/restaurations ? À quel moment dois-je vous indiquer que l'image est prête ? ». Compléter après inspection de CPU/RAM/stockage/outillage.
+
+## Inspection CPU/RAM/disque/virtualisation — sortie utilisateur (26/11/2026)
+- [OBSERVED] `systemd-detect-virt` = **kvm** (n'identifie pas Proxmox de manière fiable).
+- [OBSERVED] `nproc` = **6** processeurs logiques visibles dans l'invité.
+- [OBSERVED] `free -h` : `Mem: 15Gi total, 1.2Gi used, 12Gi free, 14Gi available`; `Swap: 4.0Gi total, 0 used`. Les 15 GiB affichés correspondent approximativement à 16 Go décimaux, sans démontrer la mémoire physique garantie.
+- [OBSERVED] `lsblk`: disque virtuel `sda` **96G**, partition principale `sda2` **96G**, ext4 sur `/`; Snap loop mounts Ubuntu Desktop également présents.
+- [OBSERVED] `df -h /` : `/dev/sda2` **95G** FS, **14G used**, **78G available**, **15% used**.
+- [ASSESSMENT] Les allocations observées sont conformes à l'offre Pascal **6 vCPU / 16 Go / 96 Go**. La RAM libre et le disque sont suffisants pour préparer Docker/k3d ; charge lourde J3, performance disque et réserve sous simultanéité non testées. Ni clonage ni accès réseau/SSH/droits admin ne sont encore vérifiés.
+- [NEXT READ-ONLY] Inventorier les CLI et services présents, droits de sudo sans exposer le mot de passe, puis vérifier DNS/HTTPS/registry. Garder la première commande de diagnostic courte ; ne pas lancer `sudo apt` ni installer maintenant.
+
+```bash
+echo "=== OUTILS ==="
+for c in docker k3d kubectl git curl helm ssh; do
+  if command -v "$c" >/dev/null; then echo "$c: present"; else echo "$c: absent"; fi
+done
+echo "=== SERVICES ==="
+systemctl is-active docker ssh 2>/dev/null || true
+echo "=== SUDO NON INTERACTIF ==="
+if sudo -n true 2>/dev/null; then
+  echo "sudo: possible sans demande de mot de passe"
+else
+  echo "sudo: mot de passe nécessaire ou accès refusé"
+fi
+```
+Cette dernière distinction ne suffit pas à conclure sur l'autorisation d'administration root ; **ne pas copier les credentials dans le chat**.
