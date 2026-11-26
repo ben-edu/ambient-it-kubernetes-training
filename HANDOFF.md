@@ -191,3 +191,7 @@
 - [OBSERVED] `id -nG` contient `sudo` pour l'utilisateur `ambient-user`; `sudo su` a demandé le mot de passe de `ambient-user`, puis prompt `root@...#`. **Root interactif via sudo CONFIRMÉ.**
 - [CORRECTION] Le refus `su -` antérieur et `sudo -n true` ne signifiaient pas absence de droits. Conseiller `sudo commande` ou `sudo -i` si shell root requis, éviter toute réinitialisation de mot de passe. Nul besoin d'appeler Pascal pour la seule question des droits.
 - [NEXT] Depuis shell normal après `exit`, vérification lecture seule DNS/réseau/HTTPS de l'Ubuntu DaaS, puis installation progressive Docker, Git, curl, k3d, kubectl, Helm selon documentation Ubuntu. Respecter la préparation de template avant clonage des 4 étudiants.
+
+## DaaS Ambient IT — DNS Docker confirmé (26/11/2026)
+- [OBSERVED] `getent ahostsv4 download.docker.com` résout correctement (CloudFront, quatre IPv4 affichées), étape DNS IPv4 PASS. **Pas de preuve de connexion TCP/TLS/HTTPS**.
+- [NEXT] Tester une requête HTTPS en lecture seule au moyen de `wget --spider -S -T 10 -t 1 https://download.docker.com/linux/ubuntu/dists/noble/InRelease`, **uniquement si wget présent**. Pas de `curl` installé, ne pas commencer d'installation. Voir [journal DaaS](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
