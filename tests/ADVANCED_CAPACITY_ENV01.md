@@ -289,3 +289,73 @@ Attendu : deux imports sans erreur et trois références exactes avec le même d
 )
 ```
 Attendu : pg-primary-0 Ready sur agent-0, PVC Bound, PostgreSQL 17.12, pg_is_in_recovery=f, replicator login/replication=t, règle hba SCRAM sans erreur, wal_level=replica. Temps apply+rollout (pas coupure), ressources instantanées ; top peut être indisponible si pod récent. Transmettre sorties sans secrets ; aucun reset automatique. Si succès, préparer Standby via pg_basebackup et preuve WAL sur donnée écrite après bootstrap.
+
+
+## ADV-02c — résultat observé (26/11/2026)
+[OBSERVED 26/11/2026] ADV-02c EXECUTED_PASS : fetch origin/main d21b633, namespace cloudshop-db, Secret pg-lab-auth, ConfigMap, Service headless et StatefulSet créés ; apply+rollout 15.292s. pg-primary-0 Ready 1/1 sur agent-0, IP10.42.1.8, zéro restart ; PVC data-pg-primary-0 Bound 2Gi RWO local-path, PV pvc-9cc880e1-75b8-4181-8922-3ce7caffa934. PostgreSQL 17.12 Debian amd64, pg_is_in_recovery=f, rôle replicator login=t replication=t, pg_hba_file_rules replication/replicator/10.42.3.0/scram-sha-256 sans erreur, wal_level replica. top pods metrics not available yet ; hôte 1.9Gi used/5.9Gi available, swap 974Mi/0 used, disque 7.9G used/85G avail. Aucun secret transmis. Pas de Standby ni réplication observés.
+
+## ADV-02d — Standby et preuve de réplication (NEXT)
+[PREPARED] ADV-02d : Standby agent-1, StatefulSet/PVC indépendant 2Gi local-path, Service headless, initContainer pg_basebackup -X stream -R sur PVC staging puis renommage, passfile 0600 dans emptyDir RAM à partir du Secret existant, jamais affiché ; bootstrap préserve standby existant et refuse état partiel. Pas de TLS ni failover automatique/slot permanent, wal_keep_size 64MB (lab faible charge seulement), pas de HA hôte. Vérifier deux vues streaming puis écriture post-bootstrap et lecture Standby avec délai borné. Mesurer ressources. Manifest labs/day-03/kubernetes/postgres-standby.yaml, image Never, limites proposées identiques au Primary.
+[Manifest](../labs/day-03/kubernetes/postgres-standby.yaml) commit cd908f2813095c010d6ef060239e627f566c7bcf, blob 6c01e8576290829ee62c6dab07b0ba57c152b5eb. Références https://www.postgresql.org/docs/17/app-pgbasebackup.html ; https://www.postgresql.org/docs/17/warm-standby.html ; https://www.postgresql.org/docs/17/libpq-pgpass.html . Aucun nettoyage automatique. Le marqueur aléatoire est une donnée de test non secrète. Les boucles vérifient convergence, ne mesurent pas précisément lag/indisponibilité. Si échec, transmettre sorties, ne pas recréer PVC ni relancer aveuglément.
+```bash
+(
+  set -euo pipefail
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+  ns=cloudshop-db
+  kubectl -n "$ns" wait --for=condition=Ready pod/pg-primary-0 --timeout=30s
+
+  repo="$HOME/ambient-it-kubernetes-training"
+  git -C "$repo" -c core.sshCommand="ssh -i $HOME/.ssh/cloudshop_env01 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" fetch origin main
+  tmp=$(mktemp)
+  trap 'rm -f "$tmp"' EXIT
+  git -C "$repo" show cd908f2813095c010d6ef060239e627f566c7bcf:labs/day-03/kubernetes/postgres-standby.yaml > "$tmp"
+  test "$(git hash-object "$tmp")" = "6c01e8576290829ee62c6dab07b0ba57c152b5eb"
+
+  time (
+    kubectl apply -f "$tmp"
+    kubectl -n "$ns" rollout status statefulset/pg-standby --timeout=240s
+  )
+
+  kubectl -n "$ns" logs pg-standby-0 -c bootstrap --tail=10
+  kubectl -n "$ns" get pods,pvc,svc -o wide
+
+  sql() {
+    local pod=$1
+    shift
+    kubectl -n "$ns" exec "$pod" -c postgres -- psql -X -U postgres -d cloudshop -v ON_ERROR_STOP=1 "$@"
+  }
+
+  test "$(sql pg-primary-0 -Atc 'SELECT pg_is_in_recovery();')" = f
+  test "$(sql pg-standby-0 -Atc 'SELECT pg_is_in_recovery();')" = t
+
+  streaming=""
+  for i in $(seq 1 30); do
+    streaming=$(sql pg-primary-0 -Atc "SELECT state FROM pg_stat_replication WHERE application_name='cloudshop-standby';" || true)
+    if [ "$streaming" = streaming ]; then break; fi
+    sleep 2
+  done
+  test "$streaming" = streaming
+  test "$(sql pg-standby-0 -Atc 'SELECT status FROM pg_stat_wal_receiver;')" = streaming
+
+  sql pg-primary-0 -c "SELECT application_name, client_addr, state, sync_state FROM pg_stat_replication;"
+  sql pg-standby-0 -c "SELECT status, sender_host, sender_port FROM pg_stat_wal_receiver;"
+
+  marker="CLOUDSHOP-$(openssl rand -hex 8)"
+  sql pg-primary-0 -c "CREATE TABLE IF NOT EXISTS replication_probe (marker text PRIMARY KEY); INSERT INTO replication_probe VALUES ('$marker');"
+
+  result=""
+  for i in $(seq 1 30); do
+    result=$(sql pg-standby-0 -Atc "SELECT marker FROM replication_probe WHERE marker='$marker';" 2>/dev/null || true)
+    if [ "$result" = "$marker" ]; then break; fi
+    sleep 2
+  done
+  test "$result" = "$marker"
+  printf 'PRIMARY_MARKER=%s\nSTANDBY_MARKER=%s\nREPLICATION_DATA_PASS\n' "$marker" "$result"
+
+  kubectl top pods -n "$ns" || true
+  free -h
+  df -h /
+)
+```
+Attendu : deux pods Ready sur agents distincts, deux PVC Bound distincts, pg_is_in_recovery f/t, état streaming des deux côtés, async attendu, marqueur inséré après bootstrap identique sur Standby, REPLICATION_DATA_PASS, métriques et ressources. Pas de preuve de failover, de résilience hôte ni de réplication synchrone. P5/P6 ouverts.
