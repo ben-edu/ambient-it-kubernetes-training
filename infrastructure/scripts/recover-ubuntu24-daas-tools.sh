@@ -29,14 +29,16 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 echo '=== K3D RELEASE DIGEST FROM GITHUB API ==='
-curl -fsSL --retry 2 -H 'Accept: application/vnd.github+json' \
-  https://api.github.com/repos/k3d-io/k3d/releases/tags/v5.9.0 -o release.json
-k3d_digest=$(jq -r '.assets[] | select(.name == "k3d-linux-amd64") | .digest // empty' release.json)
+k3d_digest=''
+if curl -fsSL --retry 2 -H 'Accept: application/vnd.github+json' \
+  https://api.github.com/repos/k3d-io/k3d/releases/tags/v5.9.0 -o release.json; then
+  k3d_digest=$(jq -r '.assets[] | select(.name == "k3d-linux-amd64") | .digest // empty' release.json)
+fi
 if [[ ! "$k3d_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
   echo 'GitHub asset digest unavailable; trying release checksums with CRLF-safe parsing'
   curl -fsSL --retry 2 \
     https://github.com/k3d-io/k3d/releases/download/v5.9.0/checksums.txt -o checksums.txt
-  k3d_digest=$(awk '{ sub(/\r$/, "", $NF); if ($NF == "k3d-linux-amd64") print "sha256:" $1 }' checksums.txt | head -n1)
+  k3d_digest=$(awk '{ sub(/\r$/, "", $NF); sub(/^\*/, "", $NF); if ($NF == "k3d-linux-amd64") print "sha256:" $1 }' checksums.txt | head -n1)
 fi
 if [[ ! "$k3d_digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
   echo 'STOP: no valid SHA-256 digest for k3d-linux-amd64'
@@ -46,13 +48,13 @@ fi
 curl -fsSL --retry 2 \
   https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-amd64 -o k3d-linux-amd64
 printf '%s  k3d-linux-amd64\n' "${k3d_digest#sha256:}" | sha256sum -c -
-sudo install -m 0755 k3d-linux-amd64 /usr/local/bin/k3d
 echo '=== KUBECTL ==='
 curl -fsSL --retry 2 \
   https://dl.k8s.io/release/v1.36.6/bin/linux/amd64/kubectl -o kubectl
 curl -fsSL --retry 2 \
   https://dl.k8s.io/release/v1.36.6/bin/linux/amd64/kubectl.sha256 -o kubectl.sha256
 printf '%s  kubectl\n' "$(tr -d '\r\n' < kubectl.sha256)" | sha256sum -c -
+sudo install -m 0755 k3d-linux-amd64 /usr/local/bin/k3d
 sudo install -m 0755 kubectl /usr/local/bin/kubectl
 sudo usermod -aG docker "$(id -un)"
 echo '=== FINAL VALIDATION ==='
