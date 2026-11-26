@@ -186,3 +186,8 @@
 - [OPEN] root verrouillé, mot de passe obsolète/d'un autre compte, saisie clavier DaaS AZERTY/QWERTY, PAM ou politiques d'accès. `sudo -n true` avait échoué, mais n'établit pas absence de privilèges.
 - [NEXT] **Une commande lecture seule : `id -nG`** depuis `ambient-user`; recueillir résultat + texte exact de l'erreur `su -` (sans secret). Éventuellement `sudo -l` avec uniquement le **mot de passe de l'utilisateur courant**, si connu et après analyse des groupes. Si l'élévation ne fonctionne pas, demander à Pascal la bonne procédure de privilèges (pas de contournement, déverrouillage, ni reset root sans accord).
 - [STATUS] Installation Docker/Kubernetes sur DaaS suspendue jusqu'à accès administrateur attesté.
+
+## Correction accès administrateur DaaS — 26/11/2026
+- [OBSERVED] `id -nG` contient `sudo` pour l'utilisateur `ambient-user`; `sudo su` a demandé le mot de passe de `ambient-user`, puis prompt `root@...#`. **Root interactif via sudo CONFIRMÉ.**
+- [CORRECTION] Le refus `su -` antérieur et `sudo -n true` ne signifiaient pas absence de droits. Conseiller `sudo commande` ou `sudo -i` si shell root requis, éviter toute réinitialisation de mot de passe. Nul besoin d'appeler Pascal pour la seule question des droits.
+- [NEXT] Depuis shell normal après `exit`, vérification lecture seule DNS/réseau/HTTPS de l'Ubuntu DaaS, puis installation progressive Docker, Git, curl, k3d, kubectl, Helm selon documentation Ubuntu. Respecter la préparation de template avant clonage des 4 étudiants.
