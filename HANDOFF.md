@@ -168,3 +168,8 @@
 - [SOURCE] Offre Pascal 6 vCPU/16 Go/96 Go **non encore vérifiée dans l'invité** ; la VM est Ubuntu et non Debian 12, ne pas réutiliser les commandes ciblées Debian 12.
 - [DECISION] Stopper toute installation/changement pour le moment ; première inspection **read-only** des CPU/mémoire/disques/virtualisation sur DaaS par le formateur, puis sudo/outillage/réseau et appel Pascal sur mécanisme de clonage, accès stagiaires, cinquième VM, identités uniques et snapshots.
 - [NEXT] Depuis terminal DaaS : `systemd-detect-virt || true; nproc; free -h; df -h /; lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS`. Demander les sorties **sans secrets**. [Procédure et questions Pascal](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
+
+## DaaS — inspection matérielle confirmée (26/11/2026)
+- [OBSERVED] Depuis Ubuntu 24.04.5 LTS accessible par navigateur : `systemd-detect-virt=kvm`, `nproc=6` (processeurs logiques), `free -h`: 15Gi total, 1.2Gi used, 14Gi available, swap 4Gi/0 utilisé ; `lsblk`: disque sda 96G, système ext4 racine / sur sda2 ; `df -h /`: 95G FS, 14G utilisés, 78G disponibles, 15%.
+- [ASSESSMENT] Les spécifications observées sont cohérentes avec l'offre Pascal **6vCPU/16Go/96Go par apprenant**. DaaS = VM KVM observée, mais hyperviseur Proxmox non prouvé. Ubuntu différent du lab Debian antérieur. Aucune installation et aucune validation de charge J3, réseaux/SSH, clonage ou cinq accès indépendants.
+- [NEXT] Sans modification, collecter disponibilité des CLI docker/k3d/kubectl/git/curl/helm/ssh, services docker/ssh, et si `sudo -n` fonctionne ; ensuite vérifier DNS/HTTPS en lecture seule. **Ne pas diffuser de credentials.** Référence : [DaaS base VM](docs/architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
