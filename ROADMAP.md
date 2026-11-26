@@ -56,3 +56,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 24/11] K3D-02b PASS déploiement initial et placement sur deux nodes logiques ; K3D-02c Service catalogue et test métier PREPARED. P3/P6 non clôturées.
 
 [OBSERVED 24/11] K3D-02c PASS DNS/Service/commande métier inter-nœuds, deux logs confirmés. K3D-03 accès contrôlé navigateur PREPARED. Aucun test de scaling ni dimensionnement final.
+
+[OBSERVED 26/11] K3D-03 PASS navigateur et commande 50 EUR, échec initial historisé ; K3D-04a scale et répartition PREPARED. P3/P6 non clôturées, aucune taille VM fixée.

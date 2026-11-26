@@ -318,3 +318,53 @@ Laisser cette fenêtre ouverte ; absence de prompt après authentification norma
 curl.exe -sS -i --max-time 5 http://127.0.0.1:28083/health
 ```
 Si HTTP200, saisir http://127.0.0.1:28083/ dans navigateur et commander Clavier x2 ; preuve UI attendue. Si SSH échoue, communiquer erreur expurgée ; pas de modification VPN/firewall ni nouveau tunnel concurrent. K3D-03 global ouvert.
+
+## K3D-03b — accès navigateur confirmé (26/11/2026)
+[OBSERVED] Capture Windows à 127.0.0.1:28083 : CloudShop, 3 produits, Clavier 25 EUR sélectionné x2, « Commande simulée acceptée — 50,00 € », architecture microservices, Catalogue 1.0 catalogue-567c68546d-s6njg, dernière réponse Commandes 1.0 commandes-f6f9f8774-gpr6b. Même instances que K3D-02b. K3D-03 EXECUTED_PASS sur accès UI et transaction après échec initial ; pas de nouvelle sortie SSH/curl Windows, cause exacte de l'échec initial inconnue. Capture décrite, binaire non archivé (barre favoris privée à exclure de tout support). Aucun changement cluster observé. Port-forward Catalogue ne démontre pas la répartition de charge.
+
+## K3D-04a — scale et répartition du Service Commandes (NEXT)
+[PREPARED] Scale manuel de 1 à 3 replicas Commandes uniquement, laisser Catalogue à 1 pour conserver le port-forward et identifier clairement le composant qui évolue. Aucun changement d'image ni code, aucun arrêt des conteneurs Docker. Utiliser garde --current-replicas=1 et kubeconfig dédié. Observer placement réel, endpoints et 30 commandes synthétiques séquentielles (pas test de charge ni garantie d'équilibrage égal). La requête part de localhost dans le pod Catalogue, lequel appelle commandes:8080 via Service ; évite de confondre port-forward vers un Pod et répartition du Service. Python stdlib déjà présent, validation PREP. 
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  kubectl -n cloudshop scale deployment/commandes \
+    --current-replicas=1 --replicas=3
+
+  time kubectl -n cloudshop rollout status deployment/commandes --timeout=120s
+  kubectl -n cloudshop get deployments,pods -o wide
+  kubectl -n cloudshop get endpointslices -l kubernetes.io/service-name=commandes -o wide
+
+  kubectl -n cloudshop exec -i deployment/catalogue -- python - <<'PY'
+import urllib.request
+import json
+from collections import Counter
+
+instances = Counter()
+for i in range(30):
+    req = urllib.request.Request(
+        "http://127.0.0.1:8080/api/orders",
+        data=b'{"product_id":"P01","quantity":2}',
+        headers={"Content-Type":"application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=5) as response:
+        result = json.load(response)
+        assert response.status == 200
+        assert result["total_cents"] == 5000
+        assert result["order_version"] == "1.0"
+        instances[result["order_instance"]] += 1
+
+print("30 commandes HTTP 200, total 5000 centimes chacune")
+for instance, count in sorted(instances.items()):
+    print(instance, count)
+PY
+
+  kubectl -n cloudshop top pods
+  free -h
+  df -h /
+)
+```
+Attendu : Commandes 3/3, Catalogue 1/1, trois endpoints, 30 HTTP200 total 5000/version1.0, noms et comptes des instances effectivement sollicitées. Observer distribution sans exiger exactement 10/10/10 ; placement sur chaque node non garanti. Si une instance non observée, ne pas affirmer distribution complète ; analyser sans répéter scale. top pods est instantané, peut être temporairement indisponible pour nouveaux pods. Si erreur envoyer sorties, ne pas rejouer le bloc intégral ni supprimer de ressources. Retour ciblé à 1 replica possible après accord. Aucun PASS avant preuve ; prochaine étape self-healing d'un Pod Commandes, distinct de panne de node, puis mesures et priorités J2/J3.
