@@ -1,0 +1,28 @@
+# Ambient IT — réponse de Pascal : VM DaaS de référence + clonage
+
+**Date : 2026-11-26.** Base de preuve : courriel de Pascal communiqué par le formateur dans la conversation. **Aucune ressource DaaS consultée ou modifiée par l'assistant.** Cette note est sans identifiants ni secrets.
+
+## Offre réellement reçue [SOURCE]
+- Pascal prend en charge la fourniture des VM.
+- Accès **DaaS depuis navigateur Chrome, Edge ou Firefox** communiqué au formateur, pour configurer **une VM de référence**, puis **la cloner pour chaque participant**.
+- Ressources proposées **par participant** : **6 vCPU, 16 Go RAM, 96 Go stockage**.
+- Un identifiant de connexion DaaS, un mot de passe DaaS et un mot de passe root local ont été transmis dans le message : **NE JAMAIS LES COPIER DANS LE GIT, dans des captures, des journaux ou un partage d'écran.**
+- [OPEN] OS de la VM DaaS, accès shell/SSH, droits administrateur, type de DaaS, méthode de clonage, renouvellement des secrets, accès réseau, snapshots, logins dédiés des étudiants et existence d'une VM formateur indépendante non indiqués par le courriel.
+
+## Évaluation technique [PROPOSAL]
+- **Accepter les ressources 6 vCPU/16 Go/96 Go par apprenant**, avec revalidation sous pile observabilité complète J3. Pour 4 apprenants : **24 vCPU alloués, 64 Go RAM, 384 Go**. Si une cinquième VM équivalente est fournie au formateur : **30 vCPU, 80 Go RAM, 480 Go**. Aucun CPU physique dédié garanti par une allocation en vCPU.
+- Comparaison : laboratoire ENV-01 2 vCPU/7.8 GiB a créé un cluster k3d 1 server + 2 agents et validé plusieurs TP CloudShop (voir `tests/K3D_ENV01.md`). Observations les plus avancées du 26/11 : PostgreSQL Primary/Standby en streaming async sur deux nœuds logiques, Argo CD 7 Pods Ready ; hôte environ 2.3 GiB utilisé/5.5 GiB disponible et 12 Go disque utilisé sous charge modérée. **Ce n'est PAS un benchmark pour tous les ateliers simultanés**.
+- **Recommander 4 VM stagiaires + 1 VM formateur distincte**, préparée à partir de la même base (ou une copie dédiée avec ressources supplémentaires si nécessaire). Le courriel garantit le clonage pour chaque participant, **pas explicitement la cinquième VM** : à demander.
+- Proxmox en accès admin n'est plus nécessaire : la solution DaaS + clonage délégué remplit l'essentiel des objectifs, à condition que les VM restent indépendantes, sûres, réinitialisables et joignables.
+
+## Image de référence — modèle d'or pédagogique [PROPOSAL]
+1. Vérifier l'OS (préférence Debian 12 amd64), le terminal local et/ou SSH, les droits root/sudo, réseau DNS/HTTPS et capacité de pull d'images Docker; accès navigateur DaaS à tester par le formateur.
+2. Installer/valider **Docker Engine**, `kubectl`, `k3d`, `git`, `curl`, éventuellement Helm et les fichiers de la formation. Le dépôt privé Git du formateur ne doit pas être copié avec ses clés, jetons ni credentials.
+3. Tester dans la VM de référence `docker version`, `docker run --rm hello-world` et la compatibilité du noyau/réseau avec k3d. Si un cluster de test est créé, **le détruire proprement avant gel du template** ; garder les clusters à créer pendant le TP du J1.
+4. Ne cloner **ni kubeconfig actif, ni clusters persistants, ni tokens/SSH privés, ni secrets Git, ni données de TP individuelles**.
+5. Demander à Pascal **l'individualisation des clones** : hostname, machine-id, réseau/IP, clés SSH machine, comptes et mots de passe, puis vérifier qu'un VM n'accède pas aux données d'une autre. La méthode exacte dépend de l'OS/hyperviseur ; ne pas imposer une commande de reset dans une image non inspectée.
+6. Créer un **snapshot/template propre et validé**, cloner en quatre exemplaires élèves et conserver une VM/clone distinct pour le formateur. Test de chaque accès avant 07/12, et plan de reset en cas de TP cassé.
+7. Mesurer stockage libre, RAM après provisionnement et accès réseau ; garder une option de démonstration lourde sur l'environnement formateur si cumul des stacks J3 dépasse les ressources.
+
+## Réponse à Pascal [PROPOSAL, NON ENVOYÉE]
+Confirmer accord de principe sur 6 vCPU/16 Go/96 Go, demander OS Debian/Linux et compatibilité Docker/k3d, confirmer **4 VM stagiaires + une VM formateur**, réseau/SSH/snapshots, et fixer clonage **après configuration du socle mais avant création des clusters**. Proposer de tester l'accès DaaS dans le navigateur.
