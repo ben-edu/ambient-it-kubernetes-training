@@ -368,3 +368,48 @@ PY
 )
 ```
 Attendu : Commandes 3/3, Catalogue 1/1, trois endpoints, 30 HTTP200 total 5000/version1.0, noms et comptes des instances effectivement sollicitées. Observer distribution sans exiger exactement 10/10/10 ; placement sur chaque node non garanti. Si une instance non observée, ne pas affirmer distribution complète ; analyser sans répéter scale. top pods est instantané, peut être temporairement indisponible pour nouveaux pods. Si erreur envoyer sorties, ne pas rejouer le bloc intégral ni supprimer de ressources. Retour ciblé à 1 replica possible après accord. Aucun PASS avant preuve ; prochaine étape self-healing d'un Pod Commandes, distinct de panne de node, puis mesures et priorités J2/J3.
+
+## K3D-04a — scale observé, répartition non démontrée (26/11/2026)
+[OBSERVED] Scale commandes 1→3, rollout status real 3.162s. Catalogue 1/1 inchangé, commandes 3/3, pods Running 1/1, zéro restart. Catalogue catalogue-567c68546d-s6njg agent-0 (10.42.1.5) ; commandes-f6f9f8774-2bpmq server-0 (10.42.0.5), -4jff9 agent-0 (10.42.1.6), -gpr6b agent-1 (10.42.3.5). Nouveaux pods âgés 3s, anciens 35h. EndpointSlice commandes-5z54k liste trois IP. 30 commandes HTTP200, total 5000 centimes et v1.0 assertés ; gpr6b=30, 2bpmq=0, 4jff9=0. K3D-04a PASS scale, placement trois nodes logiques et disponibilité fonctionnelle ; critère répartition REVALIDATION_REQUIRED, pas de preuve de panne ou de défaut réseau. top pods seulement Catalogue 1m/20Mi et Commandes gpr6b 1m/13Mi ; absence de métriques nouveaux pods, pas consommation totale. Hôte 7.8Gi total/1.8Gi used/6.0Gi avail, swap 0, disque 5.4G used/87G libre. Mesure instantanée, pas de charge soutenue.
+
+## K3D-04b — contrôle ciblé après convergence (NEXT)
+[PREPARED] Hypothèse possible : requêtes immédiatement après rollout, délai de propagation des EndpointSlices aux règles réseau ; mode proxy et cause non établis. Docs version 1.35 : https://v1-35.docs.kubernetes.io/docs/reference/networking/virtual-ips/ . Le Service ne garantit ni round-robin HTTP ni égalité des comptes ; sessionAffinity et internalTrafficPolicy à observer. Code Catalogue inspecté : urlopen sur ORDERS_URL à chaque commande, aucune connexion persistante explicitement configurée. Refaire seulement le test métier, pas scale, 30 requêtes espacées 0.3s, et relever endpoints Ready et métriques. Aucune modification de config ni suppression. 
+```bash
+(
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  kubectl -n cloudshop get svc commandes \
+    -o jsonpath='affinity={.spec.sessionAffinity}{"\n"}internalTrafficPolicy={.spec.internalTrafficPolicy}{"\n"}'
+  kubectl -n cloudshop get endpointslices \
+    -l kubernetes.io/service-name=commandes \
+    -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{" ready="}{.conditions.ready}{"\n"}{end}'
+
+  kubectl -n cloudshop exec -i deployment/catalogue -- python - <<'PY'
+import urllib.request
+import json
+import time
+from collections import Counter
+
+instances = Counter()
+for i in range(30):
+    req = urllib.request.Request(
+        "http://127.0.0.1:8080/api/orders",
+        data=b'{"product_id":"P01","quantity":2}',
+        headers={"Content-Type":"application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=5) as r:
+        result = json.load(r)
+        assert r.status == 200 and result["total_cents"] == 5000
+        assert result["order_version"] == "1.0"
+        instances[result["order_instance"]] += 1
+    time.sleep(0.3)
+
+print("30 commandes HTTP 200")
+for instance, count in sorted(instances.items()):
+    print(instance, count)
+PY
+
+  kubectl -n cloudshop top pods
+)
+```
+Attendu : affinity None, internalTrafficPolicy Cluster, 3 endpoints prêts ; observer réponses 200 et noms d'instances. Si plusieurs répondent, distribution observée, aucun nombre égal imposé ; 3/3 souhaité pour démo. Si toujours une seule, cause à diagnostiquer de manière ciblée (requêtes directes à Service /info depuis Catalogue, comparaison endpoints, vérification proxy), ne pas déclarer PASS distribution. La boucle extérieure sans set -e conserve sortie top même si test échoue ; vérifier erreurs. Ensuite auto-réparation Pod. Pas de test de charge ou de HA physique.

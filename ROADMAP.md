@@ -58,3 +58,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 24/11] K3D-02c PASS DNS/Service/commande métier inter-nœuds, deux logs confirmés. K3D-03 accès contrôlé navigateur PREPARED. Aucun test de scaling ni dimensionnement final.
 
 [OBSERVED 26/11] K3D-03 PASS navigateur et commande 50 EUR, échec initial historisé ; K3D-04a scale et répartition PREPARED. P3/P6 non clôturées, aucune taille VM fixée.
+
+[OBSERVED 26/11] K3D-04a scale et placement 3 nodes PASS, 30 commandes réussies mais toutes sur gpr6b. Répartition à revalider, top incomplet, RAM 1.8Gi used/6.0Gi avail. NEXT K3D-04b contrôle ciblé, sans rescale.
