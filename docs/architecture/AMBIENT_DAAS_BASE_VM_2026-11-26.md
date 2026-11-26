@@ -100,3 +100,17 @@ Le formateur a exécuté le contrôle lecture seule des exécutables et des unit
 - [CORRECTION] Le précédent `su -` échoué n'indique aucune défaillance du compte courant ; `su -` et `sudo` n'utilisent pas le même chemin d'authentification. Le contrôle `sudo -n true` précédent empêchait explicitement le prompt du mot de passe : son échec n'était pas significatif pour les droits interactifs.
 - [DECISION] Pour les commandes administratives, privilégier `sudo <commande>`; si un shell root est nécessaire, préférer `sudo -i` et le quitter par `exit`. Ne plus tenter de root password/reset ou demander une nouvelle autorisation à Pascal à ce titre.
 - [NEXT] Revenir au shell standard si nécessaire avec `exit`; commencer la vérification **lecture seule** de DNS/HTTPS sur le système Ubuntu 24.04, puis les dépôts et installation outillage après résultat. Ne pas employer le script spécifique Debian 12.
+
+## DNS Docker confirmé sur DaaS — 26/11/2026
+- [OBSERVED] L'utilisateur a exécuté `getent ahostsv4 download.docker.com` depuis `ambient-user`.
+- La résolution a retourné **quatre adresses IPv4** pour le nom `d2h67oheeuigaw.cloudfront.net` : `99.86.109.124`, `99.86.109.114`, `99.86.109.103`, `99.86.109.100` (STREAM/DGRAM/RAW). Résolution DNS IPv4 **PASS**.
+- [LIMITATION] Une réponse DNS ne démontre **ni connectivité TCP vers le port 443, ni négociation TLS, ni téléchargement effectif**.
+- [NEXT READ ONLY] Vérification HTTPS sans curl (absent) à l'aide de `wget` **s'il est présent** :
+  ```bash
+  if command -v wget >/dev/null 2>&1; then
+    wget --spider -S -T 10 -t 1 https://download.docker.com/linux/ubuntu/dists/noble/InRelease
+  else
+    echo "wget absent — choisir une méthode HTTPS alternative avant installation"
+  fi
+  ```
+  Ne pas installer de paquet ou modifier la configuration réseau à cette étape.
