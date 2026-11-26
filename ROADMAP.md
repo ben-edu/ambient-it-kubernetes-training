@@ -60,3 +60,5 @@ Dernière mise à jour : 2026-11-23. **Aucune phase de test n'est encore validé
 [OBSERVED 26/11] K3D-03 PASS navigateur et commande 50 EUR, échec initial historisé ; K3D-04a scale et répartition PREPARED. P3/P6 non clôturées, aucune taille VM fixée.
 
 [OBSERVED 26/11] K3D-04a scale et placement 3 nodes PASS, 30 commandes réussies mais toutes sur gpr6b. Répartition à revalider, top incomplet, RAM 1.8Gi used/6.0Gi avail. NEXT K3D-04b contrôle ciblé, sans rescale.
+
+[OBSERVED 26/11] K3D-04b PASS répartition 9/12/9, 30/30 commandes réussies, 4 pods 59Mi/4m au relevé. K3D-05 auto-réparation ciblée PREPARED ; P3/P6 non clôturées. Priorité capacité J2/J3 ensuite.

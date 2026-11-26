@@ -413,3 +413,51 @@ PY
 )
 ```
 Attendu : affinity None, internalTrafficPolicy Cluster, 3 endpoints prêts ; observer réponses 200 et noms d'instances. Si plusieurs répondent, distribution observée, aucun nombre égal imposé ; 3/3 souhaité pour démo. Si toujours une seule, cause à diagnostiquer de manière ciblée (requêtes directes à Service /info depuis Catalogue, comparaison endpoints, vérification proxy), ne pas déclarer PASS distribution. La boucle extérieure sans set -e conserve sortie top même si test échoue ; vérifier erreurs. Ensuite auto-réparation Pod. Pas de test de charge ou de HA physique.
+
+## K3D-04b — répartition confirmée (26/11/2026)
+[OBSERVED] Service commandes affinity=None, internalTrafficPolicy=Cluster ; endpoints gpr6b, 4jff9, 2bpmq ready=true. 30 requêtes espacées, toutes HTTP200 et assertions total 5000/v1.0 satisfaites. Distribution 2bpmq=9 (30%), 4jff9=12 (40%), gpr6b=9 (30%). K3D-04b EXECUTED_PASS pour répartition observée entre 3 instances ; premier résultat 30/0/0 conservé, cause précise non démontrée, convergence possible. Pas de garantie d'équilibrage égal ni de benchmark. top pods : Catalogue 1m/20Mi, trois Commandes chacun 1m/13Mi ; somme descriptive 4m/59Mi, instantané, pas pic ni mesure hôte. K3D-04 scale/distribution validés dans ce périmètre.
+
+## K3D-05 — auto-réparation d'un Pod (NEXT)
+[PREPARED] Démontrer réconciliation ReplicaSet après suppression volontaire d'un seul Pod Commandes existant (gpr6b). Contrôles du cluster, 3/3 replicas et propriétaire/label avant mutation. Ne pas toucher aux autres Pods, Deployment, Service, nœuds, Docker ou production. Catalogue reste actif ; pas de modification du port-forward. Suppression normale sans force, pas de changement de replicas. Le chronométrage englobe la suppression et l'attente rollout ; ne mesure ni durée d'interruption du client ni pic de ressources. Le service peut transitoirement échouer ; pas de garantie zéro interruption. 
+```bash
+(
+  set -e
+  export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
+  test "$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')" = "https://127.0.0.1:16443"
+
+  victim=commandes-f6f9f8774-gpr6b
+
+  test "$(kubectl -n cloudshop get deployment commandes -o jsonpath='{.spec.replicas}/{.status.availableReplicas}')" = "3/3"
+  test "$(kubectl -n cloudshop get pod "$victim" -o jsonpath='{.metadata.labels.app}/{.metadata.ownerReferences[0].name}')" = "commandes/commandes-f6f9f8774"
+
+  kubectl -n cloudshop get pods -l app=commandes -o wide
+
+  time (
+    kubectl -n cloudshop delete pod "$victim" --timeout=90s
+    kubectl -n cloudshop rollout status deployment/commandes --timeout=120s
+  )
+
+  kubectl -n cloudshop get deployments,pods -o wide
+  kubectl -n cloudshop get endpointslices \
+    -l kubernetes.io/service-name=commandes \
+    -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{" ready="}{.conditions.ready}{"\n"}{end}'
+
+  kubectl -n cloudshop exec -i deployment/catalogue -- python - <<'PY'
+import urllib.request
+import json
+
+req = urllib.request.Request(
+    "http://127.0.0.1:8080/api/orders",
+    data=b'{"product_id":"P01","quantity":2}',
+    headers={"Content-Type":"application/json"},
+    method="POST"
+)
+with urllib.request.urlopen(req, timeout=5) as r:
+    result = json.load(r)
+    print("HTTP", r.status, result)
+    assert r.status == 200 and result["total_cents"] == 5000
+    assert result["order_version"] == "1.0"
+PY
+)
+```
+Attendu : gpr6b disparu, nouveau nom Pod, deux autres Pods conservés, Deployment 3/3, trois endpoints Ready après convergence, commande HTTP200 5000 centimes v1.0. Comparer avant/après ; ne pas présumer le placement du remplaçant. Si garde échoue, ne pas poursuivre ni choisir un autre Pod sans constater l'état. Si suppression/rollout échoue, envoyer sorties, pas de répétition aveugle. La commande métier après récupération ne prouve pas la continuité pendant la suppression. Ce test illustre disparition d'un Pod, pas panne de node, redémarrage conteneur, liveness ou HA physique. Suite : prioriser essais GitOps, stockage/DB et observabilité avec mesures et capacité avant 30/11 ; aucun dimensionnement final.

@@ -42,3 +42,5 @@ OS/template, SSH/sudo, isolated learner VM access, DNS/HTTPS outbound, allowed i
 [OBSERVED 24/11] Après import 2 images vers 3 nodes (k3d rapporte succès 58.143s), hôte 1.6Gi used/6.1Gi available, swap 0, disque 5.4G used/87G libre. Delta arrondi ~0.5G vs K3D-01b ; pas mesure exacte du stockage des seules images ni pic. Contrôles k3s crictl/ctr échoués, présence indépendante à vérifier via API. Aucun dimensionnement final.
 
 [OBSERVED 26/11] K3D-04a Catalogue 1 + Commandes 3 replicas Ready, 30 requêtes séquentielles réussies sur une seule instance ; hôte 1.8Gi used/6.0Gi available, swap 0, 5.4G used/87G avail. top pods affiche seulement Catalogue 20Mi/1m et Commandes initial 13Mi/1m, nouveaux pods non mesurés. Pas de somme totale, pas de pic ni preuve de dimensionnement. Écart avec mesure 24/11 non attribuable au seul scale (35h écoulées).
+
+[OBSERVED 26/11] K3D-04b : trois endpoints prêts, 30 commandes synthétiques réussies réparties 9/12/9 ; top pods Catalogue 20Mi/1m, trois Commandes chacun 13Mi/1m, somme descriptive 59Mi/4m. Instantané des seuls pods applicatifs, pas charge maximale ni mesure hôte simultanée. Pas de dimensionnement final.
