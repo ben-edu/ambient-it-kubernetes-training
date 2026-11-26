@@ -1,0 +1,135 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pg-standby
+  namespace: cloudshop-db
+spec:
+  clusterIP: None
+  selector:
+    app: postgres
+    role: standby
+  ports:
+    - port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: pg-standby
+  namespace: cloudshop-db
+spec:
+  serviceName: pg-standby
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+      role: standby
+  template:
+    metadata:
+      labels:
+        app: postgres
+        role: standby
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3d-cloudshop-k8s-agent-1
+      initContainers:
+        - name: bootstrap
+          image: docker.io/library/postgres:17.12-bookworm
+          imagePullPolicy: Never
+          command: ["bash", "-ec"]
+          args:
+            - |
+              set -euo pipefail
+              umask 077
+              primary=pg-primary.cloudshop-db.svc.cluster.local
+              printf '%s:5432:replication:replicator:%s\n' "$primary" "$REPLICATION_PASSWORD" > /run/pg-auth/pgpass
+              chown postgres:postgres /run/pg-auth/pgpass
+              chmod 0600 /run/pg-auth/pgpass
+              if [ -s "$PGDATA/PG_VERSION" ] && [ -f "$PGDATA/standby.signal" ]; then
+                echo "Existing standby data preserved"
+                exit 0
+              fi
+              stage=/var/lib/postgresql/data/bootstrap
+              test ! -e "$PGDATA"
+              test ! -e "$stage"
+              install -d -m 0700 -o postgres -g postgres "$stage"
+              gosu postgres pg_basebackup \
+                -d "host=$primary port=5432 user=replicator passfile=/run/pg-auth/pgpass application_name=cloudshop-standby connect_timeout=5" \
+                -D "$stage" -X stream -R --checkpoint=fast --no-password --progress
+              test -s "$stage/PG_VERSION"
+              test -f "$stage/standby.signal"
+              mv "$stage" "$PGDATA"
+              echo "Base backup complete"
+          env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+            - name: REPLICATION_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pg-lab-auth
+                  key: replication-password
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: replication-auth
+              mountPath: /run/pg-auth
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:17.12-bookworm
+          imagePullPolicy: Never
+          args:
+            - postgres
+            - -c
+            - "primary_conninfo=host=pg-primary.cloudshop-db.svc.cluster.local port=5432 user=replicator passfile=/run/pg-auth/pgpass application_name=cloudshop-standby connect_timeout=5"
+            - -c
+            - hot_standby=on
+            - -c
+            - wal_level=replica
+            - -c
+            - max_wal_senders=5
+            - -c
+            - shared_buffers=64MB
+            - -c
+            - max_connections=30
+          env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "cloudshop"]
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            - name: replication-auth
+              mountPath: /run/pg-auth
+              readOnly: true
+      volumes:
+        - name: replication-auth
+          emptyDir:
+            medium: Memory
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 2Gi
