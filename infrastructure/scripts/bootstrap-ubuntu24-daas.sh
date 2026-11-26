@@ -2,7 +2,8 @@
 # PREP — Ubuntu 24.04 amd64 DaaS master only. No cluster created.
 set -euo pipefail
 . /etc/os-release
-test "$ID" = ubuntu && test "$VERSION_ID" = 24.04
+test "$ID" = ubuntu
+test "$VERSION_ID" = 24.04
 test "$(dpkg --print-architecture)" = amd64
 test "$(systemd-detect-virt)" = kvm
 test "$(id -u)" -ne 0
@@ -24,8 +25,9 @@ trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 curl -fsSL --retry 2 https://download.docker.com/linux/ubuntu/gpg -o docker.asc
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo install -m 0644 docker.asc /etc/apt/keyrings/docker.asc
 test ! -e /etc/apt/sources.list.d/docker.sources
+test ! -e /etc/apt/keyrings/docker.asc
+sudo install -m 0644 docker.asc /etc/apt/keyrings/docker.asc
 cat <<'SOURCES' | sudo tee /etc/apt/sources.list.d/docker.sources >/dev/null
 Types: deb
 URIs: https://download.docker.com/linux/ubuntu
@@ -56,7 +58,7 @@ kubectl version --client
 git --version
 sudo docker run --rm hello-world
 sudo docker ps -a --format '{{.Names}} {{.Status}}'
-k3d cluster list 2>/dev/null || sudo k3d cluster list
+sudo k3d cluster list
 dpkg-query -W docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 free -h
 df -h /
