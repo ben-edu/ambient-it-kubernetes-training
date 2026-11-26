@@ -1,6 +1,6 @@
 # Ambient IT — demande d'infrastructure 7–9 décembre 2026 (proposition de réponse à Aurélia)
 
-**Date : 25/11/2026. Statut : [PROPOSAL] — non envoyée et non approuvée par Ambient IT.**
+**Archive du 25/11/2026. Statut : [PROPOSAL] historique, remplacée pour la conception par [ADR DaaS 26/11](../decisions/ADR-DAAS-2026-11-26.md).**
 **Source de besoin :** annexe officielle « Formation Kubernetes » v08/09/2026, 21 heures, 4 stagiaires connus au 23/11, Docker déjà installé et machines virtuelles accessibles par SSH parmi les prérequis techniques ; programme exige notamment « Créer un cluster » (J1), « Déployer une application sur plusieurs machines » (J1), Argo CD (J2), StatefulSet et MongoDB/PostgreSQL distribués, Fluentd, Prometheus, Grafana, OpenTelemetry Operator (J3). Message Aurélia GOOLJAR reçu/communiqué le 25/11 demandant les spécifications de 5 VM.
 
 ## Choix recommandé — 5 VM Linux indépendantes fournies par Ambient IT
@@ -37,3 +37,8 @@ Message bref : confirmer la préférence pour 5 VM, les tailles chiffrées, l'im
 - K3s networking requirements : https://docs.k3s.io/installation/requirements
 - Proxmox system requirements & nested support : https://www.proxmox.com/en/products/proxmox-virtual-environment/requirements
 - K3s high availability on multiple servers : https://docs.k3s.io/datastore/ha-embedded
+
+
+## Actualisation 26/11
+[DECISION 26/11/2026] Sur information du formateur (message Pascal, état DaaS communiqué, pas d'audit connecteur), nouvelle base proposée ENV-03 : master Ubuntu 24.04.5 LTS, KVM, 6 vCPU / 16 GB RAM / 96 GB stockage par stagiaire ; sudo et SSH déclarés OK, Docker/k3d/kubectl/Git/curl/Helm absents, DNS download.docker.com OK, HTTPS non testé. Pascal propose préparation d'une VM maître puis clones par apprenant. Ce choix remplace l'hypothèse Debian/Proxmox et anciennes tailles comme cible fournisseur, sans supprimer historique ENV-01. Nombre final, conservation VM formateur, accès nominatif, isolation, méthode clone et snapshot/restore à confirmer avec Pascal. Aucun identifiant de connexion, mot de passe, IP privée ni secret stocké. Aucun message envoyé.
+[OBSERVED 26/11/2026] ADV-07a EXECUTED_PASS : ENV-01 2 vCPU/7.8 GiB, dix namespaces et 27 Pods lab Ready avant/après, UID/restarts inchangés. 4 clients logiques sur deux Pods GitOps, 120 succès chacun, 480/480 HTTP200 avec total5000, zéro erreur, 240 requêtes par Pod sur agents distincts, 62.028s, médiane3.2455ms, p95 6.767ms. Minimum MemAvailable3991.4MiB, swap max14.3MiB, CPU busy max échantillonné33.4% hors iowait, iowait max36.8% (premier échantillon ; cause non établie), disque libre min77.65GiB. DB cloudshop-standby streaming async avant/après, Argo Synced Healthy ; CUMULATIVE_LOAD_PASS. top final collector OTel1m/19Mi, operator2m/23Mi, Prometheus7m/124Mi, Grafana4m/105Mi, Argo controller2m/219Mi (variation vs mesure précédente), Fluentd 4 Pods 322Mi total. Échantillonnage limité ~2s ; pas saturation, pic absolu, quatre VM simultanées, installation parallèle ni restore. Charge HTTP de commandes simulées sans écriture PostgreSQL. Sizing initial désormais étayé pour charge testée, pas homologation fournisseur.
