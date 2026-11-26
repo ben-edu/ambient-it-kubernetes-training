@@ -451,3 +451,16 @@ ssh-keygen -lf "$HOME/.ssh/cloudshop_argocd_lab.pub"
 GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_argocd_lab -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/heads/main
 ```
 Attendu SHA et refs/heads/main. Ne pas transmettre de clé privée. P4/P6 ouverts.
+
+
+## ADV-03b-fix1 — dépôt accessible mais vide (26/11/2026)
+[OBSERVED 26/11/2026] ADV-03b-fix1 : git ls-remote avec identité dédiée ne produit ni erreur SSH ni SHA dans la sortie fournie ; code retour non relevé, accès lecture main non validé. Connecteur get_repo confirme ben-edu/cloudshop-gitops-lab accessible admin/pull/push, visibilité public, size 0, default_branch main ; fetch README.md ref main retourne 404 « This repository is empty. ». Dépôt créé et accès connecteur rétabli ; aucun commit initial. Ne pas conclure PASS SSH sur sortie vide. Aucun fichier écrit dans dépôt public, aucun changement cluster.
+
+## ADV-03b-fix2 — dépôt privé et premier commit (NEXT)
+[PREPARED] ADV-03b-fix2 : formateur passe dépôt démo en privé via Settings > General > Danger Zone > Change repository visibility, conformément au choix initial, crée README initial sur main (ou autorise initialisation via connecteur après confirmation visibilité privée), puis vérifie ls-remote avec même clé et code retour. Ne pas régénérer de clé. Ne pas publier ressources privées. Après SHA + exit 0 et contrôle connecteur privé, préparer manifests GitOps isolés.
+```bash
+GIT_SSH_COMMAND="ssh -i $HOME/.ssh/cloudshop_argocd_lab -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+git ls-remote --exit-code git@github.com:ben-edu/cloudshop-gitops-lab.git refs/heads/main
+printf 'EXIT_CODE=%s\n' "$?"
+```
+Attendu SHA refs/heads/main et EXIT_CODE=0. P4/P6 ouverts.
