@@ -39,3 +39,10 @@ Le document original est un **QCM à 5 questions**, une seule réponse par quest
 - [QCM de remplacement v0.1](../../teaching/evaluation/QCM_KUBERNETES_PROPOSITION_2026-11-27.md).
 - [État DaaS](../architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
 - [Programme / couverture](../requirements/SYLLABUS_COVERAGE.md).
+
+## Réponse d'Aurélia reçue après le retour du formateur (27/11/2026)
+- [SOURCE — message reproduit par l'utilisateur] Aurélia confirme **3 inscrits confirmés pour le moment** (et non 4), et précise avoir **relancé la personne qui n'avait pas encore répondu au questionnaire de positionnement**.
+- [USER-OBSERVED antérieurement] Le formateur voyait **2 participants dans Digiforma** et des tirets « — » pour Progress Test. Les raisons exactes de l'écart de visibilité restent [OPEN] ; ne pas supposer que le troisième apparaîtra automatiquement.
+- [SOURCE] Elle attend toujours **le support de présentation et le QCM la semaine suivante** : du 30/11/2026 au 06/12/2026. Aucune autre demande d'action immédiate dans ce message.
+- [DECISION PROPOSÉE] **Aucune réponse supplémentaire nécessaire** à ce simple accusé de réception ; se concentrer sur support et QCM, puis réexaminer Digiforma après la relance.
+- [IMPACT CAPACITY] DaaS : nombre actuellement confirmé = **3 stagiaires**, mais garder la capacité prévue de **4 postes stagiaires + 1 poste formateur** en cas de quatrième inscription / pour respecter l'accord de provisionnement. Ne pas supprimer une VM de secours sans coordination avec Pascal.
