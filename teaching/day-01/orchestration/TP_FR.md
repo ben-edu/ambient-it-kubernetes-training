@@ -1,10 +1,9 @@
 # Fiche apprenant — Observer avant d'orchestrer (S39)
 [DRAFT] 13:45–13:50. Sur votre VM de formation, après les TP Docker du matin. Objectif : relever l'état réel avant de définir l'état souhaité. Aucune modification.
 ```bash
-docker ps --filter label=training.cloudshop=true \
-  --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+docker ps
 ```
-docker ps liste les conteneurs en cours d'exécution. --filter sélectionne les conteneurs portant le label du laboratoire ; --format affiche le nom, l'image et le statut.
+docker ps liste les conteneurs en cours d'exécution. Repérez vous-même les colonnes IMAGE, STATUS et NAMES, puis la ligne Commandes.
 Si permission refusée, prévenir le formateur. Si aucun résultat ou résultat inattendu, noter l'observation, ne pas recréer de conteneur. Ne pas arrêter le registre ni les conteneurs du matin.
 ### À compléter
 - Nom(s) de conteneur(s) du service Commandes : …
