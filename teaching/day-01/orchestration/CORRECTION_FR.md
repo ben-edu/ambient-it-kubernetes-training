@@ -5,8 +5,8 @@
 ### Diagnostic ciblé
 Si Permission denied, vérifier id -nG et getent group docker ; sur VM dédiée seulement, solution validée précédemment : 
 ```bash
-sg docker -c "docker ps --filter label=training.cloudshop=true --format '{{.Names}} {{.Image}} {{.Status}}'"
+sg docker -c 'docker ps'
 ```
-Si liste vide : docker ps -a --filter label=training.cloudshop=true et docker ps -a, lecture seule. Vérifier session/contexte local sans afficher de secrets. Si matin incomplet, noter l'écart et appliquer le plan B (sortie historique datée et correction collective, pas de PASS apprenant).
+Si liste vide : docker ps -a, lecture seule. Vérifier session/contexte local sans afficher de secrets. Si matin incomplet, noter l'écart et appliquer le plan B (sortie historique datée et correction collective, pas de PASS apprenant).
 ### Évaluation
 4 points : nom, version, nombre/écart calculé sur réel, responsabilité orchestration. Une réponse explicite : trois nodes k3d ≠ trois VM. Durée réelle, difficultés, statut TP et maîtrise orale à renseigner lors de répétition. Aucun rollback nécessaire pour cette activité read-only.
