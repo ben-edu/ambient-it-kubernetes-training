@@ -1,0 +1,12 @@
+# J1-PM-01 — Pourquoi Kubernetes ?
+[DRAFT 27/11/2026] 13:30–13:50, 15 min théorie / 5 min manipulation active Docker en lecture seule. TIMETABLE v0.5 inchangé. J1-09 et J1-10 introduits (couverture finale dans J1-PM-02/03). Continuité S34 et TP Docker du matin, aucune création de cluster ici.
+| ID | Temps | Objectif / message | Visuel et conduite | Vérification / transition |
+|---|---|---|---|---|
+| J1-PM-01-S35 | 13:30–13:33 | Une image ne gère pas son exécution sur plusieurs machines. | Deux serveurs, paniers Commandes, opérateur et incident. Pointer les gestes manuels. | Qui relance l'instance ? → besoin d'une consigne. |
+| J1-PM-01-S36 | 13:33–13:37 | Distinguer consigne 3 et réalité 2. | Trois paniers côté souhaité, deux actifs et un emplacement vide côté observé. Faire compter avant révélation de l'écart. | Manque 1 instance, pas une image. |
+| J1-PM-01-S37 | 13:37–13:42 | Boucle de réconciliation, non réparation magique. | Consigne → contrôleur → observation → nouvelle instance, boucle fléchée ; comparer panne et retour à 3. Modèle conceptuel, pas chaîne exacte API/scheduler. | Que se passe-t-il si image invalide ou ressources insuffisantes ? → limites. |
+| J1-PM-01-S38 | 13:42–13:45 | Même API Kubernetes, infrastructures et responsabilités différentes. | PC/VM k3d avec 3 nodes logiques ; datacenter avec machines distinctes ; cloud avec control plane géré possible. | Trois nodes k3d = trois VM ? Non. → environnement du cours. |
+| J1-PM-01-S39 | 13:45–13:50 | Lire l'état existant puis proposer une consigne. | Terminal stylisé (commande, pas faux résultat), panier cible x3, fiche de réponse. | TP : dénombrer Commandes actives, relever version, calculer écart ; ne rien modifier. → J1-PM-02. |
+[Script FR](SCRIPT_FR.md) · [Guide FA](GUIDE_FA.md) · [TP apprenant](TP_FR.md) · [Corrigé privé](CORRECTION_FR.md) · [Préparation](PREP_LAB.md).
+Visuels originaux : [aperçu HTML](../../assets/j1-pm-01/preview.html). Les schémas sont des représentations conceptuelles, non des captures. Les clics/révélations sont des consignes de mise en scène ; sur PDF, masquer ou pointer la zone au besoin. Modèle officiel SRC-03, rendu final, répétition et approbation visuelle ouverts.
+Sources internes : [transition S34](../registries/SCRIPT_FR.md), [TP microservices](../microservices/TP_FR.md), [stratégie cluster](../../../docs/architecture/CLUSTER_BUILD_STRATEGY.md), [preuves K3D](../../../tests/K3D_ENV01.md), [préflight DaaS](../../../infrastructure/DAAS_MASTER_PREFLIGHT.md).
