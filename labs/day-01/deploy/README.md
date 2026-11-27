@@ -1,0 +1,7 @@
+# CLASS J1-PM-04 — fichiers de laboratoire
+[DRAFT/PREPARED] Import des deux images hôte v1.0, déploiement via manifestes existants et test interne. Aucune exécution sur VM en phase conception.
+- import-images.sh : vérifie VM/cluster local/3 nodes Ready/namespace absent et IDs du lock golden ; archive amd64 unique, importe dans les 3 magasins containerd et contrôle noms exacts. La méthode import groupé a été observée ENV03-04a, mais ce script et son contrôle ctr ls -q n'ont pas été rejoués. Si erreur, pas de réimport automatique.
+- ../kubernetes/cloudshop-initial.yaml : canonique, inchangé ; 2 Deployments et Service commandes, pas de Service catalogue.
+- check-order.sh + probe.py : test DNS/HTTP depuis Catalogue, loopback pour son propre HTTP, Service commandes pour trafic interne ; requête simulée sans données métier persistées, jusqu'à six tentatives bornées pour erreurs réseau/503. Ne pas utiliser pour des commandes réelles. Les élèves ne programment pas Python. Script exact non exécuté sur cluster ; K3D-02c valide historiquement le contrat métier avec Service catalogue, ENV03-04a refus initial puis succès de la reprise. Ne pas confondre preuve historique et nouveau parcours.
+- Le tag 1.0 source doit conserver son ID golden ; consolidation J1-AM nécessaire si rebuild modifie les tags. Ne pas remplacer le lock ni supprimer les images pour contourner.
+[TP apprenant](../../../teaching/day-01/cloudshop-deploy/TP_FR.md) ; [preuves](../../../tests/K3D_ENV01.md).
