@@ -21,7 +21,7 @@
 [Attendre les deux nombres : deux, une.]
 [1:00–2:30]
 « Le nombre deux représente l'état réel observé, ou actual state. Le nombre trois représente l'état que nous voulons. Nous ne changeons pas notre besoin parce qu'une instance a disparu. Nous devons rapprocher ces deux états. Le matin, c'est nous qui avons constaté l'écart et effectué l'action. »
-[Écrire 3 − 2 = 1. Demander à un autre stagiaire.]
+[Pointer les trois symboles du haut et les deux symboles actifs du bas ; faire calculer 3 − 2 = 1. Demander à un autre stagiaire.]
 « Si trois instances existent déjà, faut-il en créer une quatrième ? Et si je change ma consigne de trois à deux ? »
 [Attendre ; aucune création dans le premier cas, réduction dans le second, en supposant les instances conformes.]
 [2:30–4:00]
@@ -56,7 +56,7 @@
 
 ## S39 — 13:45–13:50 (5 min)
 [0:00–0:45, afficher commande et distribuer fiche, sans résultat.]
-« Ouvrez votre terminal dans votre VM de formation. Nous allons uniquement lire l'état actuel, pas arrêter de conteneur et pas modifier le réseau. Utilisez la commande docker ps indiquée. Elle filtre nos conteneurs CloudShop et affiche leur nom, image et état. »
+« Ouvrez votre terminal dans votre VM de formation. Nous allons uniquement lire l'état actuel, pas arrêter de conteneur et pas modifier le réseau. Utilisez la commande docker ps indiquée. Elle affiche les conteneurs en cours d'exécution. Regardez les colonnes IMAGE, STATUS et NAMES ; retrouvez vous-mêmes le conteneur Commandes parmi les lignes. »
 [0:45–2:15, laisser chacun exécuter. Circuler.]
 « Identifiez l'instance Commandes qui fonctionne, sans compter le monolithe ni les anciennes instances arrêtées. Notez le nombre et la version de son image. »
 [Si permission refusée, utiliser une session Docker prévue par le formateur ; si état différent, noter réel et demander aide. Ne pas recréer.]
