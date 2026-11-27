@@ -42,3 +42,25 @@ kubectl get pods -n kube-system
 Repérer CoreDNS, local-path-provisioner, metrics-server, Traefik si présents. Différencier Ready/Running et Completed. Si démarrage en cours, attendre puis relire une fois ; en cas de problème, appeler le formateur. Conserver cluster, terminal, images et conteneurs. 
 ### Livrable
 Durée de création, trois nodes et leurs statuts, contexte et adresse API (pas de credentials), une ligne de Pod système expliquée. Aucun déploiement applicatif encore. 
+
+## Référence — fichier cluster.yaml fourni (ne pas ressaisir pendant le TP)
+```yaml
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: cloudshop-k8s
+servers: 1
+agents: 2
+image: rancher/k3s:v1.35.5-k3s1
+kubeAPI:
+  host: "127.0.0.1"
+  hostIP: "127.0.0.1"
+  hostPort: "16443"
+options:
+  k3d:
+    wait: true
+    timeout: 5m
+  kubeconfig:
+    updateDefaultKubeconfig: false
+    switchCurrentContext: false
+```
