@@ -1,0 +1,41 @@
+# Ambient IT — checklist Aurélia pour session Kubernetes du 7 au 9 décembre 2026
+
+**État du 27/11/2026. Source** : email Aurélia GOOLJAR du 27/11/2026 « Important - pour bien préparer ta session » ; pièces jointes **Guide à destination de nos formateurs - Juillet 2025.pdf** (9 p.), **Ambient_IT_Template_2025.pptx** (61 slides) et **evaluation_qcm-de-validation-des-acquis-kubernetes (5).pdf** (1 p.), consultées via Gmail. Lien public template en ligne https://slides.com/adapteach/ambient-it-template également consulté. Note privée au formateur, **aucun secret ni nom de participant**.
+
+## Digiforma — constat utilisateur à consigner
+- [USER-OBSERVED, 27/11/2026] Dans l'espace formateur, **seulement deux participants visibles**, alors que Matthias avait annoncé **4 inscrits** le 23/11. L'écart doit être vérifié par Ambient IT, sans conclure que les deux autres ont été désinscrits.
+- [USER-OBSERVED, 27/11/2026] Pour ces deux lignes aucun résultat de questionnaire/test n'apparaît ; **Progress Test = « — »**. Interpréter comme **aucune progression/résultat visible à cette date**, pas comme une preuve du comportement individuel (ouverture/absence d'ouverture).
+- [ACTION AVANT COURS] Demander à Aurélia de vérifier les effectifs de Digiforma et **relancer les questionnaires de positionnement**. L'enseignant calibrera l'enseignement selon profils si des réponses arrivent ; sinon tour de table initial.
+
+## Vérification rapide des 10 points du mail
+| Point | Objet exact | Résultat actuel / décision |
+|---|---|---|
+| 0 | Guide formateur + premières 4 slides du modèle Ambient IT | **Consultés**. Guide juillet 2025 : accueil 15 min avant ; tour de table ; alternance démonstration/TP ; premier TP vers 1 h ; 20 min minimum fin de cours pour évaluations ; 30–50 slides/jour et fond clair recommandés, non contractuels. Première slides PPTX : titre, présentation organisme, présentation formateur, tour de table / attentes. L'usage du template **n'est pas obligatoire**. |
+| 1 | Envoyer slides pour simple relecture | **EN COURS** ; communiquer par mail **semaine du 30/11 au 06/12**, aucune livraison effectuée dans cette action |
+| 2 | Pré-requis techniques, restriction poste des entreprises | **EN COURS** : Ubuntu DaaS mise à disposition par Pascal et clonage envisagé ; confirmer accès stagiaires, navigation/SSH et état final VM avant instructions |
+| 3 | Répondre à tous au mail « Organisation & Prérequis d'installation » envoyé 6 jours avant | **À FAIRE** vers 01/12 ; ne pas inventer un email d'organisation qui n'est pas encore apparu ; donner la méthode DaaS finale plutôt que demander Docker local si VM hébergée |
+| 4 | Mode dégradé : DaaS ou AnyDesk, risques quota Docker Hub IP mutualisée | **NOTÉ** ; DaaS déjà obtenu, clones non encore confirmés ; envisager préchargement d'images et possibilité de support |
+| 5 | Incohérences éventuelles programme/objectifs | **SURVEILLANCE** : alignement au programme contractuel à maintenir ; aucun changement de programme demandé |
+| 6 | QCM de fin de formation à valider ou remplacer, avec réponses | **ANALYSÉ** : QCM joint 5 questions très fondamentales sur container vs VM, rôle Kubernetes, Pod, kubectl et kubectl create ; pas représentatif de l'ensemble des thèmes 3 jours. [Nouvelle proposition 12 questions et corrigé](../../teaching/evaluation/QCM_KUBERNETES_PROPOSITION_2026-11-27.md) créée, **à approuver par formateur puis transmettre semaine prochaine** |
+| 7 | Satisfaction à remplir à chaud | **PENDANT CLASSE** : questionnaire envoyé automatiquement le **09/12 à 16h**, réserver du temps avant 17h |
+| 8 | Émargement Digiforma | **PENDANT CLASSE** : emails automatiques 9h et 13h les 7, 8 et 9 décembre ; faire signer chaque demi-journée |
+| 9 | Digiforma : positionnement, QCM, satisfaction | **VÉRIFIÉ PARTIELLEMENT** ; seulement deux noms et aucun résultat visible au 27/11 ; demander vérification / relance |
+| support | Incident >5 min | **PENDANT CLASSE** : appeler Ambient IT **01 48 10 09 46** |
+
+## QCM d'origine — appréciation limitée au contenu observé
+Le document original est un **QCM à 5 questions**, une seule réponse par question, sur les fondements Kubernetes. La commande `kubectl create` apparaissant dans Q5 est très large pour « créer un déploiement » : une formulation précise du type `kubectl create deployment <nom> --image=...` serait plus rigoureuse. Aucun corrigé explicite visible dans ce PDF. Le formateur doit **valider ou remplacer** officiellement l'évaluation : recommandé QCM complémentaire plus représentatif, pas nécessairement un audit de 44 sous-rubriques.
+
+## Points à demander à Aurélia dans l'email de réponse
+- Remercier, signaler la consultation du guide et des premières slides du template.
+- Annoncer envoi des slides semaine prochaine, sans affirmer qu'ils sont complets.
+- Confirmer coordination avec Pascal/DaaS, prérequis communiqués dans le fil « Organisation & Prérequis » quand accès/VM clones confirmés.
+- Mentionner **deux participants seulement visibles dans Digiforma et tiret de progression pour chacun au 27/11**, demander contrôle des inscriptions et une relance.
+- Dire QCM original reçu/revu, **proposition de QCM élargi en préparation** (ou joindre le corrigé si validé) et retour la semaine prochaine.
+- Confirmer avoir noté émargements 09h/13h, QCM + satisfaction 16h dernier jour, support >5 min ; cohérence programme respectée.
+- Ne pas déclarer QCM approuvé, VM clonées, slides envoyées, ou questionnaires remplis tant que non constatés.
+
+## Sources
+- Original email et pièces jointes Gmail de l'utilisateur, message du 27/11 09:01 CET.
+- [QCM de remplacement v0.1](../../teaching/evaluation/QCM_KUBERNETES_PROPOSITION_2026-11-27.md).
+- [État DaaS](../architecture/AMBIENT_DAAS_BASE_VM_2026-11-26.md).
+- [Programme / couverture](../requirements/SYLLABUS_COVERAGE.md).
