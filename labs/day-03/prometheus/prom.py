@@ -1,5 +1,5 @@
 """J3-PM-02: isolated classroom VM, Prometheus only, no automatic repair."""
-import hashlib,json,math,runpy,subprocess,sys,time
+import hashlib,json,math,os,runpy,subprocess,sys,time
 from pathlib import Path
 import yaml
 BASE=Path(__file__).resolve().parent
@@ -43,6 +43,9 @@ def check_samples(api,argo):
     need(len(argo)==1,'Application Argo absente ou ambiguë')
     r=argo[0]; m=r['metric']; need(m.get('name')=='cloudshop-gitops' and m.get('job')=='argocd' and m.get('instance')==JOBS['argocd'] and m.get('sync_status')=='Synced' and m.get('health_status')=='Healthy' and float(r['value'][1])==1,'Métrique Argo non conforme')
 
+def os_env_grafana():
+    return os.environ.get('GRAFANA_INCLUDED')=='1'
+
 def main():
     mode,ga,ma=sys.argv[1:]; v=runpy.run_path(str(BASE/'../volumes/volume.py')); db=runpy.run_path(str(BASE/'../postgresql/db.py'))
     k,obj,uid,name,owned,ready,private,load,save,show,base_ok=(v[x] for x in ('k','obj','uid','name','owned','ready','private','load','save','show','base_ok'))
@@ -58,19 +61,24 @@ def main():
     def key(d): return d['kind']+'-'+d['metadata']['name']
     def get(d): return obj(*(['-n',NS] if d['metadata'].get('namespace') else []),'get',d['kind'],d['metadata']['name'])
     def state():
+        extra=None
+        if os_env_grafana():
+            need(mode=='final','Extension Grafana réservée au contrôle final')
+            g=runpy.run_path(str(BASE/'../grafana/graf.py')); gs=private(os.environ['GSESSION'],'grafana.')
+            extra=g['state'](v,gs,ms); need(extra==load(gs/'ready.json'),'Etat Grafana changé')
         ns=obj('get','ns',NS); need(uid(ns)==load(ms/'namespace.json') and not ns['metadata'].get('deletionTimestamp'),'Namespace différent')
         os=[get(d) for d in docs]
         for d,o in zip(docs,os): need(uid(o)==load(ms/(key(d)+'.json')) and not o['metadata'].get('deletionTimestamp'),'Identité différente '+key(d))
         sa,role,rb,cm,dep,svc=os; need(role['rules']==docs[1]['rules'] and rb['roleRef']==docs[2]['roleRef'] and rb['subjects']==docs[2]['subjects'] and cm['data']==docs[3]['data'],'RBAC/ConfigMap différent')
         s=dep['spec']; st=dep['status']; need(s['replicas']==1 and s['selector']==docs[4]['spec']['selector'] and st.get('observedGeneration',0)>=dep['metadata']['generation'] and all(st.get(z)==1 for z in ('replicas','readyReplicas','updatedReplicas','availableReplicas')),'Deployment non convergé')
-        ps=obj('-n',NS,'get','pods')['items']; rs=[r for r in obj('-n',NS,'get','rs')['items'] if owned(r,'Deployment',uid(dep)) and r['spec'].get('replicas',0)>0]; need(len(ps)==len(rs)==1 and ready(ps[0]) and owned(ps[0],'ReplicaSet',uid(rs[0])),'Pod/ReplicaSet inattendu'); p=ps[0]; spec=p['spec']; c=spec['containers']; expected=docs[4]['spec']['template']['spec']; need(spec['serviceAccountName']==name(sa) and len(c)==1 and all(c[0].get(z)==expected['containers'][0][z] for z in ('name','image','imagePullPolicy','args','resources')),'Conteneur inattendu'); need(any(x['name']=='data' and x.get('emptyDir',{}).get('sizeLimit')=='1Gi' for x in spec['volumes']),'Stockage inattendu')
+        allpods=obj('-n',NS,'get','pods')['items']; need(len(allpods)==(2 if extra else 1),'Inventaire Pods inattendu'); ps=[o for o in allpods if not extra or uid(o)!=extra['pod_uid']]; rs=[r for r in obj('-n',NS,'get','rs')['items'] if owned(r,'Deployment',uid(dep)) and r['spec'].get('replicas',0)>0]; need(len(ps)==len(rs)==1 and ready(ps[0]) and owned(ps[0],'ReplicaSet',uid(rs[0])),'Pod/ReplicaSet inattendu'); p=ps[0]; spec=p['spec']; c=spec['containers']; expected=docs[4]['spec']['template']['spec']; need(spec['serviceAccountName']==name(sa) and len(c)==1 and all(c[0].get(z)==expected['containers'][0][z] for z in ('name','image','imagePullPolicy','args','resources')),'Conteneur inattendu'); need(any(x['name']=='data' and x.get('emptyDir',{}).get('sizeLimit')=='1Gi' for x in spec['volumes']),'Stockage inattendu')
         sv=svc['spec']; need(sv['type']=='ClusterIP' and sv['clusterIP']!='None' and sv['selector']=={'app':'prometheus'} and not sv.get('externalIPs') and len(sv['ports'])==1 and sv['ports'][0]['port']==sv['ports'][0]['targetPort']==9090,'Service inattendu')
         ip=p['status']['podIP']; endpoints=[]
         for sl in obj('-n',NS,'get','endpointslices','-l','kubernetes.io/service-name=prometheus')['items']:
             need(owned(sl,'Service',uid(svc)),'EndpointSlice hors service')
             for e in sl['endpoints']:
                 if e.get('conditions',{}).get('ready') is True and not e.get('conditions',{}).get('terminating'): need(e.get('targetRef',{}).get('uid')==uid(p) and ip in e['addresses'],'Endpoint inattendu'); endpoints.append(ip)
-        need(endpoints==[ip],'Endpoint non prêt'); need(all({name(o) for o in obj('-n',NS,'get',typ)['items']}==want for typ,want in [('deploy',{'prometheus'}),('svc',{'prometheus'}),('cm',{'prometheus-config','kube-root-ca.crt'}),('pvc',set())]),'Inventaire métriques inattendu')
+        need(endpoints==[ip],'Endpoint non prêt'); need(all({o.split('/',1)[1] for o in k('-n',NS,'get',typ,'-o','name').splitlines()}==want for typ,want in [('deploy',{'prometheus'}|({'grafana'} if extra else set())),('svc',{'prometheus'}|({'grafana'} if extra else set())),('cm',{'prometheus-config','kube-root-ca.crt'}|({'grafana-provisioning'} if extra else set())),('pvc',set()),('secret',{'grafana-lab-auth'} if extra else set())]),'Inventaire métriques inattendu')
         return {'namespace':uid(ns),'objects':{key(d):uid(o) for d,o in zip(docs,os)},'generation':dep['metadata']['generation'],'rs':uid(rs[0]),'pod':name(p),'pod_uid':uid(p),'node':spec['nodeName'],'ip':ip,'service_ip':sv['clusterIP'],'restarts':sum(c['restartCount'] for c in p['status']['containerStatuses'])}
     def query(expr):
         need(expr in EXPRS,'Requête non autorisée'); ps=obj('-n','cloudshop','get','pods','-l','app=catalogue')['items']; need(len(ps)==1 and ready(ps[0]),'Catalogue non prêt'); return vector(json.loads(k('-n','cloudshop','exec',name(ps[0]),'-c','catalogue','--','python','-c',QUERY,expr)))
