@@ -1,5 +1,6 @@
 """J3-PM-02: isolated classroom VM, Prometheus only, no automatic repair."""
-import hashlib,json,math,os,runpy,subprocess,sys,time
+import hashlib,json,math,runpy,subprocess,sys,time
+import os as env_os
 from pathlib import Path
 import yaml
 BASE=Path(__file__).resolve().parent
@@ -44,7 +45,7 @@ def check_samples(api,argo):
     r=argo[0]; m=r['metric']; need(m.get('name')=='cloudshop-gitops' and m.get('job')=='argocd' and m.get('instance')==JOBS['argocd'] and m.get('sync_status')=='Synced' and m.get('health_status')=='Healthy' and float(r['value'][1])==1,'Métrique Argo non conforme')
 
 def os_env_grafana():
-    return os.environ.get('GRAFANA_INCLUDED')=='1'
+    return env_os.environ.get('GRAFANA_INCLUDED')=='1'
 
 def main():
     mode,ga,ma=sys.argv[1:]; v=runpy.run_path(str(BASE/'../volumes/volume.py')); db=runpy.run_path(str(BASE/'../postgresql/db.py'))
@@ -64,7 +65,7 @@ def main():
         extra=None
         if os_env_grafana():
             need(mode=='final','Extension Grafana réservée au contrôle final')
-            g=runpy.run_path(str(BASE/'../grafana/graf.py')); gs=private(os.environ['GSESSION'],'grafana.')
+            g=runpy.run_path(str(BASE/'../grafana/graf.py')); gs=private(env_os.environ['GSESSION'],'grafana.')
             extra=g['state'](v,gs,ms); need(extra==load(gs/'ready.json'),'Etat Grafana changé')
         ns=obj('get','ns',NS); need(uid(ns)==load(ms/'namespace.json') and not ns['metadata'].get('deletionTimestamp'),'Namespace différent')
         os=[get(d) for d in docs]
