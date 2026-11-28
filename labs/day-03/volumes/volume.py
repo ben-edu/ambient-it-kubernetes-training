@@ -31,12 +31,13 @@ def pending(ids):
     require(not obj('get','pv')['items'] and len(obj('get','pvc','-A')['items'])==1 and not obj('-n',NS,'get','deploy,pods,rs,svc')['items'],'Objets inattendus avant consommateur')
     return c
 def ready(p): return not p['metadata'].get('deletionTimestamp') and p.get('status',{}).get('phase')=='Running' and any(c['type']=='Ready' and c['status']=='True' for c in p['status'].get('conditions',[]))
-def state(ids):
+def state(ids,extra_pairs=()):
     c=claim_obj(ids); require(c['status']['phase']=='Bound','PVC non Bound')
     v=obj('get','pv',c['spec']['volumeName']); s=v['spec']; ref=s['claimRef']
     require(v['status']['phase']=='Bound' and not v['metadata'].get('deletionTimestamp') and (ref['namespace'],ref['name'],ref['uid'])==(NS,CLAIM,uid(c)) and s['storageClassName']=='local-path' and s['persistentVolumeReclaimPolicy']=='Delete' and s['accessModes']==['ReadWriteOnce'] and s['capacity']['storage']=='1Gi' and s.get('volumeMode','Filesystem')=='Filesystem','PV inattendu')
     require(bool(s.get('hostPath') or s.get('local')) and bool(s.get('nodeAffinity',{}).get('required')),'Stockage local/affinité attendus')
-    require(len(obj('get','pv')['items'])==len(obj('get','pvc','-A')['items'])==1,'Inventaire volumes inattendu')
+    pairs=[(NS,CLAIM,uid(c),name(v),uid(v)),*extra_pairs]
+    require({(x['metadata']['namespace'],name(x),uid(x)) for x in obj('get','pvc','-A')['items']}=={p[:3] for p in pairs} and {(name(x),uid(x)) for x in obj('get','pv')['items']}=={p[3:] for p in pairs},'Inventaire volumes inattendu')
     ds=obj('-n',NS,'get','deploy')['items']; require(len(ds)==1 and name(ds[0])==DEP and uid(ds[0])==ids['dep'],'Deployment inattendu'); d=ds[0]; st=d.get('status',{})
     require(d['spec']['replicas']==1 and d['spec']['selector']=={'matchLabels':{LABEL:TAG}} and st.get('observedGeneration',0)>=d['metadata']['generation'] and all(st.get(x)==1 for x in ('replicas','updatedReplicas','readyReplicas','availableReplicas')),'Deployment non convergé')
     rs=[r for r in obj('-n',NS,'get','rs')['items'] if owned(r,'Deployment',uid(d)) and r['spec'].get('replicas',0)>0]; require(len(rs)==1,'ReplicaSet inattendu')
