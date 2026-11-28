@@ -5,7 +5,7 @@
 | J2-AM-01 | 09:00–09:15 | [S75–S78](rappel/STORYBOARD.md), brouillon |
 | J2-AM-02 | 09:15–09:45 | [S79–S85](pods-labels/STORYBOARD.md), brouillon |
 | J2-AM-03 | 09:45–10:35 | [S86–S95](configuration/STORYBOARD.md), brouillon |
-| J2-AM-04 | 10:35–11:25 | À concevoir — Services |
+| J2-AM-04 | 10:35–11:25 | [S96–S105](services/STORYBOARD.md), brouillon |
 | J2-AM-05 | 11:25–12:10 | À concevoir — Jobs, YAML, ReplicaSets, DaemonSets |
 | J2-AM-06 | 12:10–12:30 | À concevoir — Validation et correction |
 J2-AM-01 : 10 min théorie / 5 min lecture seule apprenant prévues. J2-01 introduit, approfondir en J2-AM-02. Six catégories de ressources présentes, lab commun réutilisé sans nouveau script. Aucun PASS nouveau. Voir [HANDOFF](../../HANDOFF.md). Émargement Digiforma 09h et 13h, pauses/temps réel à cadrer.
@@ -18,4 +18,8 @@ J2-AM-02 : 10 min théorie / 20 min TP prévues ; six ressources, selectors sur 
 
 J2-AM-03 : 15 min théorie / 35 min TP prévues, six ressources, ConfigMap A/B via env, Secret factice et probe env/volume, retour configuration initiale, nettoyage ciblé et ordre interne. Contrôles locaux documentés ; aucun PASS nouveau. J2-AM 95/210 min ; total 515/1260 min conçues en brouillon.
 
-**NEXT unique : conception détaillée J2-AM-04 à partir de S96 (10:35–11:25, ClusterIP, NodePort, LoadBalancer et Headless, 20 min théorie / 30 min TP prévues, J2-04/05) ; réutiliser CloudShop revenu à 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, tunnel Catalogue fermé ; vérifier les possibilités et limites réseau k3d/K3s/DaaS, privilégier exposition locale contrôlée, aucune publication Internet ni mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
+[HISTORIQUE 28/11 — J2-AM-04 conçu, voir état actif.]
+
+J2-AM-04 : 20 min théorie / 30 min TP prévues, six ressources, ClusterIP, NodePort local sous condition isolation, headless, observation LB existant, nettoyage ciblé et ordre interne. Contrôles locaux documentés ; aucun PASS nouveau. J2-AM 145/210 min ; total 565/1260 min conçues en brouillon.
+
+**NEXT unique : conception détaillée J2-AM-05 à partir de S106 (11:25–12:10, Jobs, YAML, ReplicaSets, DaemonSets et replicas, 20 min théorie / 25 min TP prévues, J2-07/08/09/10/11) ; réutiliser CloudShop 1 Catalogue/3 Commandes v1.0 et deux Services ClusterIP, tunnel fermé et objets temporaires J2-AM-04 retirés ; vérifier les sources/tests historiques, concevoir des charges temporaires distinctes et un retour ciblé, aucune mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
