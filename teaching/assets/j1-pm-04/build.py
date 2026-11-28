@@ -107,7 +107,7 @@ arrow(520,510,654,510,BLUE,5,17); arrow(943,510,1078,510,TEAL,5,17)
 cap(90,625,420,'127.0.0.1:8080',24,BLUE); cap(643,625,313,'DNS · port 8080',23,DARK); cap(1089,625,422,'Calcul de la commande',24,TEAL)
 banner('Prédire le total, puis vérifier HTTP 200 et le résultat réel.'); finish(60)
 
-header(61,'Lire les traces, entrer dans un Pod','Deux outils complémentaires : logs et exec.','TP')
+header(61,'Lire les logs, entrer dans un Pod','Deux outils complémentaires : logs et exec.','TP')
 for y,title,cmd,desc in [(235,'Lire les logs','kubectl logs -n cloudshop deploy/catalogue --tail=20','Rechercher le POST métier'),(475,'Exécuter une commande','kubectl exec -n cloudshop deploy/catalogue -- hostname','Identifier le Pod')]:
  R(65,y,1470,216,PALE,LINE,18); T(90,y+11,1020,48,title,32,INK,True); term(90,y+70,1080,110,cmd,27)
  if y==235:

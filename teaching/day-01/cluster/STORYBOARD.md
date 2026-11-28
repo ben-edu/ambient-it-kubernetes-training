@@ -13,3 +13,5 @@
 Fichiers lab : [cluster.yaml](../../../labs/day-01/cluster/cluster.yaml), [preflight](../../../labs/day-01/cluster/preflight.sh). Preuves historiques [K3D-01](../../../tests/K3D_ENV01.md) et [ENV03-04](../../../infrastructure/DAAS_MASTER_PREFLIGHT.md). Fichier YAML conforme aux champs documentés k3d v5.9.0 ; chemin CLASS exact encore non exécuté. Extraits et dessins explicitement historiques/schématiques. Le modèle officiel, le rendu Windows, la répétition et la validation finale restent ouverts.
 
 [DRAFT visuel] [Générateur natif PPTX/SVG/HTML](../../assets/j1-pm-02/build.py), réutilise la base v0.3 épinglée. Exports de travail livrés dans le chat, sept pages 16:9 rendues et inspectées. Pas de modèle officiel appliqué.
+
+[C04b] S43 contrôle retained + preflight avant création ; S44 fichier privé ordinaire et guard avant cluster-info ; S45 compter objets Node et non tous conteneurs Docker ; S46 disponibilité DNS/provisioner et distinction métriques/API. Source visuelle inchangée, contrôle de rendu historique seulement.

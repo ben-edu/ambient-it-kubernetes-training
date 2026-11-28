@@ -16,3 +16,5 @@ get --raw /version پاسخ خام API را می‌گیرد؛ gitVersion نسخ�
 -o wide اطلاعات تکمیلی می‌دهد؛ CONTAINER-RUNTIME در get nodes و NODE در get pods. شاهد ENV-01: containerd 2.2.3-k3s1 و نسخه Node v1.35.5+k3s1؛ نسخه دقیق محیط جاری را از خروجی بگیر. جای CoreDNS قطعی نیست و ممکن است چند replica داشته باشد؛ Pending ممکن است NODE نداشته باشد. هیچ خروجی واقعی دانشجو جعل نشود. نتیجه TP فعلاً فقط خواندن وضعیت است نه مشاهده کامل مسیر apply.
 ## کنترل تدریس
 چهار پرسش: controller چه می‌کند، scheduler چه می‌کند، runtime کجاست، چرا apply موفق به معنی Ready نیست؟ اگر زمان کم شد فقط مشاهده واقعی و یک پاسخ از هر نفر؛ از تمرین بعد کم نکن بدون ثبت. در صورت خطا از شواهد تاریخی برای توضیح استفاده کن، نه اعلام موفقیت TP. زمان واقعی و آمادگی گفتار فرانسوی در rehearsal ثبت شوند. Snapshot Pascal هنوز در انتظار تأیید است.
+
+[C04b] ابتدا guard و کنترل فایل عادی kubeconfig، سپس cluster-info. auth can-i به API درخواست SelfSubjectAccessReview می‌دهد، از نظر HTTP صرفاً GET نیست ولی نقش‌ها و workloadها را تغییر نمی‌دهد. app.yaml در S51 فقط مثال مفهومی است؛ فایل واقعی در S58. Kine/SQLite طبق تنظیم تک server انتظار می‌رود، مشاهده مستقیم backend هنوز نداریم.

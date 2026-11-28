@@ -7,8 +7,10 @@
 | S71 | 16:43–16:47 (4 P) | lire contexte, Deployments, Pods, Services/endpoints ; choisir un nom réel | 3/3 et 1/1, relever noms/nœuds |
 | S72 | 16:47–16:54 (7 P) | une suppression normale via script gardé, comparaison avant/après, attente bornée | ancien UID absent, nouveau UID/nom, deux survivants et Catalogue conservés |
 | S73 | 16:54–16:58 (4 P) | contrôle endpoints, test métier interne et navigateur | 3 endpoints prêts, HTTP200, 5000 centimes, version 1.0 et instance courante ; UI réelle séparée |
-| S74 | 16:58–17:00 (2 T) | bilan image→conteneur→Pod→Service→réplicas ; transition J2 | expliquer consigne/état et conserver environnement |
+| S74 | 16:58–17:00 (2 T) | bilan image→conteneur→Pod→Service→réplicas ; transition J2 | expliquer consigne/état, fermer tunnel A local, conserver environnement |
 Visuels natifs originaux : [générateur S69–S74](../../assets/j1-pm-06/build.py), couleur Catalogue bleue, Commandes vert pétrole, cible supprimée rouge ; noms A/B/C/D et boutique stylisée explicitement illustratifs. Pas de capture fabriquée. Modèle officiel SRC-03 non appliqué à ce brouillon. Script oral FR et guide FA synchronisés.
 [Script](SCRIPT_FR.md) · [Guide](GUIDE_FA.md) · [TP](TP_FR.md) · [Correction](CORRECTION_FR.md) · [PREP](PREP_LAB.md) · [Lab](../../../labs/day-01/recovery/README.md).
 [Preuve K3D-05](../../../tests/K3D_ENV01.md) : ENV-01, 26/11, gpr6b→7cmsq, deux survivants, Catalogue inchangé, 3 endpoints et POST 200 ; delete+rollout 32.092 s, pas durée d'indisponibilité. Nouveau parcours CLASS PREPARED uniquement. Pas de panne de nœud, HA physique, HPA ni garantie zéro interruption. Le support doit être joué avec le vrai résultat du stagiaire et non les noms illustratifs.
 Sources conceptuelles : https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/ ; https://kubernetes.io/docs/concepts/workloads/controllers/deployment/ ; https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/ ; https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/ .
+
+[C04b] S74 : fermer seulement port-forward A, état cluster préservé ; import futur C03 PREP à arbitrer. Les preuves historiques ne sont pas une preuve de réussite du jour, les paroles de bilan restent conditionnelles.

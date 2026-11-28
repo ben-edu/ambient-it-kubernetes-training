@@ -35,7 +35,7 @@
 
 ## S51 — 14:51–14:55 (4 min)
 [0–1 min : montrer la commande d'exemple ; ne pas exécuter.]
-« Ici, app.yaml est un nom d'exemple. Imaginons qu'il décrit un Deployment CloudShop. Avec kubectl apply, nous demandons de créer ou mettre à jour cet objet. L'API contrôle notre identité, nos droits, les règles d'admission et la validité des données. Si l'écriture réussit, l'état souhaité est enregistré. »
+« Ici, app.yaml est un nom d'exemple et non un fichier à lancer. Le vrai manifeste sera fourni au bloc suivant. Imaginons qu'il décrit un Deployment CloudShop. Avec kubectl apply, nous demandons de créer ou mettre à jour cet objet. L'API contrôle notre identité, nos droits, les règles d'admission et la validité des données. Si l'écriture réussit, l'état souhaité est enregistré. »
 [1–3 min : suivre le bus API, puis chacun des trois rôles.]
 « Les contrôleurs observent les changements via l'API. Le Deployment et le ReplicaSet conduisent à la création des objets Pod nécessaires. Le Scheduler repère un Pod sans nœud, choisit une destination selon les contraintes et enregistre son affectation via l'API. Le kubelet du nœud concerné observe cette affectation, demande au runtime de lancer le conteneur, et rapporte l'état. »
 « Ce n'est pas une chaîne de messages directs entre Scheduler et kubelet. Chacun observe les objets et agit via l'API. Plusieurs boucles travaillent en parallèle. Le retour de kubectl ne garantit pas que le conteneur démarre, ni que l'application répond. Une image manquante ou un manque de ressources peuvent empêcher la convergence. »
@@ -44,10 +44,10 @@
 
 ## S52 — 14:55–15:00 (5 min)
 [0–1 min : vérifier le terminal dédié ; si contexte inconnu, reprendre la fiche S44.]
-« Avant de commencer, vérifiez que vous êtes toujours dans le terminal qui utilise notre kubeconfig dédié. Avec kubectl config current-context, retrouvez k3d-cloudshop-k8s. Avec kubectl cluster-info, vérifiez l'adresse locale. Ne continuez pas si elle est différente. »
+« Avant de commencer, vérifiez que vous êtes toujours dans le terminal qui utilise notre kubeconfig dédié. Exécutez d'abord la garde de la fiche, qui contrôle localement le contexte et l'adresse avant les lectures API. Avec kubectl config current-context, retrouvez k3d-cloudshop-k8s. Avec kubectl cluster-info, vérifiez l'adresse locale. Ne continuez pas si elle est différente. »
 [1–3 min : faire lancer les deux commandes, une à la fois.]
 « Tapez kubectl get --raw /version. L'option raw demande la réponse brute de ce chemin de l'API, ici /version. Repérez gitVersion : c'est la version renvoyée par le serveur. »
-« Maintenant, kubectl auth can-i list nodes. Nous demandons à Kubernetes si notre identité actuelle peut lister les nœuds. Ce contrôle ne change pas les workloads. Notez la réponse yes ou no. Avec le kubeconfig du laboratoire, nous attendons yes, mais nous notons votre résultat réel. »
+« Maintenant, kubectl auth can-i list nodes. Nous demandons à Kubernetes si notre identité actuelle peut lister les nœuds. C'est une demande d'évaluation de droit, pas une modification des rôles ni des workloads. Notez la réponse yes ou no. Avec le kubeconfig du laboratoire, nous attendons yes, mais nous notons votre résultat réel. »
 [3–5 min : correction et questions.]
 « Quelle différence entre ces deux réponses ? La première montre une réponse de version ; la deuxième interroge un droit. Une version affichée ne prouve pas tous les droits ni le bon fonctionnement de toutes les applications. »
 [Si erreur, arrêter et diagnostiquer ; pas d'élévation de droits.] « Nous allons maintenant observer où tournent les Pods système. »

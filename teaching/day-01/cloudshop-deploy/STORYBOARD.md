@@ -12,3 +12,5 @@
 | S61 | 15:50–15:55 | TP : logs et exec hostname ; retrouver POST côté services | log métier réel, distinguer exec/logs, garder état |
 [Script FR](SCRIPT_FR.md) · [Guide FA](GUIDE_FA.md) · [TP apprenant](TP_FR.md) · [Corrigé](CORRECTION_FR.md) · [PREP](PREP_LAB.md).
 Fichiers lab : [import et test](../../../labs/day-01/deploy/README.md), [manifestes initiaux](../../../labs/day-01/kubernetes/cloudshop-initial.yaml). Preuves [K3D-02a/b/c](../../../tests/K3D_ENV01.md), [ENV03-04](../../../infrastructure/DAAS_MASTER_PREFLIGHT.md). Les commandes historiques ont été adaptées en chemin CLASS progressif ; le nouveau chemin n'est pas testé. Pas d'affinité imposée ; si deux Pods cohabitent, ne pas annoncer un placement distinct, poursuivre l'observation au scale J1-PM-05 après analyse. Aucun résultat de classe inventé. Modèle officiel SRC-03 non appliqué.
+
+[C04b] S54 préciser tags class-* vs golden, S56 guard avant requête réseau, S59 compter nœuds distincts Ready, S61 dire journaux (logs), non traces distribuées. La preuve multi-nœud reste indépendante et ouverte si cohabitation. Source visuelle S61 ajustée ; nouveau rendu à contrôler.

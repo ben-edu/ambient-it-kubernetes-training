@@ -6,7 +6,7 @@
 « Nous avons créé un cluster et compris ses composants. Ce matin, notre application tournait déjà avec Docker. Nous allons reprendre les mêmes fonctions : Catalogue affiche les produits, Commandes calcule le prix d'une commande. Nous ne changeons pas le code. Nous allons changer son environnement d'exécution. »
 « Les images sont dans le moteur Docker de notre VM. Mais les nœuds K3s ont chacun leur runtime containerd et leur propre magasin d'images. Une image visible avec docker images sur la VM n'est pas automatiquement disponible à l'intérieur de chaque nœud. »
 [2–4 min : suivre les trois flèches.]
-« Dans un environnement habituel, les nœuds peuvent récupérer une image depuis un registre. Ce matin, nous avons justement vu le rôle d'un registre. Pour notre premier TP Kubernetes, nous allons importer les deux images locales v1.0 dans chaque nœud. Ainsi le placement ne dépendra pas d'un accès au registre local du matin. Notre manifeste utilise imagePullPolicy: Never : le runtime doit trouver l'image localement. Ce choix est spécifique au laboratoire, pas une recommandation générale de production. »
+« Ce matin, nos builds ont utilisé des tags class-*. Pour Kubernetes, nous utilisons les références golden 1.0 préchargées et vérifiées, sans remplacer le lock. Dans un environnement habituel, les nœuds peuvent récupérer une image depuis un registre. Ce matin, nous avons justement vu le rôle d'un registre. Pour notre premier TP Kubernetes, nous allons importer les deux images locales v1.0 dans chaque nœud. Ainsi le placement ne dépendra pas d'un accès au registre local du matin. Notre manifeste utilise imagePullPolicy: Never : le runtime doit trouver l'image localement. Ce choix est spécifique au laboratoire, pas une recommandation générale de production. »
 [4–5 min : question.]
 « Si le Scheduler choisit l'agent 1 et que l'image n'y est pas, que se passe-t-il ? » [Attendre ; le conteneur ne peut pas démarrer.] « Importer une image ne crée pas encore un Pod. Regardons ce que nous allons demander à Kubernetes. »
 
@@ -52,7 +52,7 @@
 [0–2 min : faire observer les trois niveaux.]
 « Tapez kubectl get rs -n cloudshop. rs est l'abréviation de ReplicaSet. Comparez les noms des deux Deployments, des ReplicaSets et des Pods. Le Pod créé par un ReplicaSet possède un nom généré ; ne recopiez pas un nom d'un autre stagiaire. »
 [2–5 min : commandes dans la fiche.]
-« Tapez kubectl get pods -n cloudshop -o wide. L'option wide ajoute la colonne NODE et l'adresse du Pod. Relevez les nœuds réellement utilisés. Si les deux Pods sont sur des nœuds différents, vous avez observé une répartition multi-nœud logique. S'ils sont sur le même, ce n'est pas une erreur de déploiement. Notez-le : le placement n'est pas imposé par notre fichier. Nous reprendrons la répartition quand nous augmenterons le nombre de réplicas. »
+« Tapez kubectl get pods -n cloudshop -o wide. L'option wide ajoute la colonne NODE et l'adresse du Pod. Comptez les nœuds distincts des Pods Ready ; ce n'est pas le nombre de Pods. Relevez les nœuds réellement utilisés. Si les deux Pods sont sur des nœuds différents, vous avez observé une répartition multi-nœud logique. S'ils sont sur le même, ce n'est pas une erreur de déploiement. Notez-le : le placement n'est pas imposé par notre fichier. Nous reprendrons la répartition quand nous augmenterons le nombre de réplicas. »
 [5–7 min : décrire un Deployment.]
 « Tapez kubectl describe deployment catalogue -n cloudshop. Describe fournit davantage de détails, notamment les conditions et événements. Repérez la version d'image et le nombre de réplicas disponibles. Si le Pod n'est pas Ready, nous regarderons ses événements et ses logs avec votre nom de Pod réel. »
 « Deux Pods prêts sont nécessaires, mais la boutique sait-elle passer une commande ? Vérifions cela. »
@@ -69,10 +69,12 @@
 
 ## S61 — 15:50–15:55 (5 min)
 [0–2 min : faire exécuter les deux logs.]
-« Avec kubectl logs, nous lisons ce que le programme écrit sur sa sortie standard. Exécutez les deux commandes de la fiche. Cherchez POST /api/orders dans Catalogue et POST /internal/orders dans Commandes, avec le statut 200. Les probes /health peuvent aussi apparaître. Si nécessaire, nous regardons davantage de lignes. »
+« Avec kubectl logs, nous lisons les journaux de la sortie standard et d'erreur du conteneur. Ce ne sont pas encore des traces distribuées OpenTelemetry, que nous verrons le troisième jour. Exécutez les deux commandes de la fiche. Cherchez POST /api/orders dans Catalogue et POST /internal/orders dans Commandes, avec le statut 200. Les probes /health peuvent aussi apparaître. Si nécessaire, nous regardons davantage de lignes. »
 [2–4 min : exec.]
 « Maintenant tapez kubectl exec -n cloudshop deploy/catalogue -- hostname. Exec demande de lancer une commande dans le conteneur ; les deux tirets séparent les options de kubectl de la commande à exécuter. Le nom retourné correspond normalement au nom du Pod. Ce n'est pas le nom de notre VM. »
 « Quelle différence entre logs et exec ? » [Lire les messages existants / exécuter une commande.] 
 [4–5 min : contrôle de groupe.]
 « Nous avons déployé notre application et contrôlé une commande interne. Gardez les objets et le terminal. Dans la suite, nous allons créer un Service pour Catalogue, ouvrir un accès local depuis notre navigateur et augmenter le nombre d'instances de Commandes. »
 [Noter temps réels, placements, succès/écarts et réponses ; ne pas déclarer un PASS sans sorties.]
+
+[C04b] Début S56 : faire exécuter le test de fichier et guard de la fiche avant cluster-info. Aucun changement de manifeste ou d'image. Si critère multi-nœud non observé à S59, noter séparément et revoir S67/S71.

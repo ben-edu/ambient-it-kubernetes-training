@@ -21,10 +21,10 @@
 [0–2 min : comparer avant et après.]
 « Imaginons davantage de commandes. Nous pouvons demander trois réplicas du même Deployment Commandes au lieu d'un seul. Le ReplicaSet crée les Pods supplémentaires, le Scheduler leur attribue des nœuds, le kubelet lance les conteneurs. Catalogue reste à une seule instance et utilise toujours le même Service. Nous ne changeons ni l'image ni le code. »
 [2–4 min : question de prédiction.]
-« Si nous envoyons trente commandes, chaque Pod répondra-t-il exactement dix fois ? » [Attendre.] « Non. Le Service distribue des connexions vers des destinations éligibles selon le mécanisme réseau ; il ne promet pas un round-robin HTTP ni une répartition égale. La mise à jour des endpoints et du réseau peut prendre du temps. Nous faisons du scaling manuel, pas de l'autoscaling. Nous vérifierons aussi le placement réel : trois Pods ne veulent pas dire trois machines indépendantes. »
+« Si nous envoyons trente commandes, chaque Pod répondra-t-il exactement dix fois ? » [Attendre.] « Non. Le Service distribue des connexions vers des destinations éligibles selon le mécanisme réseau ; il ne promet pas un round-robin HTTP ni une répartition égale. La mise à jour des endpoints et du réseau peut prendre du temps. Nous faisons du scaling manuel : c'est nous qui changeons la consigne. Avec un HorizontalPodAutoscaler, ou HPA, un contrôleur observe une métrique, la compare à une cible et ajuste la consigne dans des limites. Le ReplicaSet crée ou retire ensuite les Pods. Un HPA ne répare pas le code, ne crée pas de machines et n'est pas le Service. Pour une cible CPU en pourcentage, il faut des requests CPU et une API de métriques disponible ; notre manifeste métier ne définit pas ces requests. Ce n'est donc pas un TP HPA aujourd'hui. Trois Pods ne veulent pas dire trois machines indépendantes. »
 
 ## S65 — 16:09–16:14
-[0–2 min : garder le terminal B du TP précédent, vérifier contexte/endpoint, exécuter le guard en lecture seule et contrôler que catalogue n'a pas encore de Service.]
+[0–2 min : garder le terminal B du TP précédent, vérifier fichier dédié et exécuter le guard avant les requêtes API et contrôler que catalogue n'a pas encore de Service.]
 « Placez-vous dans le dossier kubernetes indiqué. Lisez cloudshop-catalogue-service.yaml. Le type ClusterIP crée une adresse interne. Le selector app: catalogue correspond au label du Pod Catalogue. Le port du Service est 8080, le targetPort du Pod est aussi 8080. Le fichier contient déjà le namespace cloudshop. »
 [2–4 min : chacun exécute apply.]
 « Tapez kubectl apply -f cloudshop-catalogue-service.yaml. Nous ajoutons seulement le Service. Maintenant, kubectl get svc -n cloudshop. Retrouvez catalogue et commandes. Puis regardez les EndpointSlices. L'adresse du Service est différente de celle d'un Pod. »
@@ -41,9 +41,9 @@
 
 ## S67 — 16:21–16:27
 [0–2 min : terminal B, recontrôler destination et get deployments.]
-« Avant de modifier quoi que ce soit, vérifiez que Catalogue et Commandes sont à 1/1. Si l'état diffère, arrêtez-vous. Nous ne touchons qu'à Commandes. Tapez kubectl scale deploy/commandes -n cloudshop --replicas=3. Deploy est l'abréviation de Deployment ; replicas indique le nombre souhaité. »
+« Avant de modifier quoi que ce soit, vérifiez que Catalogue et Commandes sont à 1/1. Si l'état diffère, arrêtez-vous. Nous ne touchons qu'à Commandes. Suivez la commande exacte du TP avec --current-replicas=1 et --replicas=3. Deploy est l'abréviation de Deployment ; la première option protège contre une consigne différente de 1 et la seconde indique la nouvelle consigne. La forme courte de la slide explique le mécanisme ; ne la tapez pas en plus de la commande de la fiche. »
 [2–4 min : faire attendre et observer.]
-« Regardez kubectl get deployments -n cloudshop. Trois instances demandées ne signifient pas trois instances déjà prêtes. Attendez leur disponibilité. Puis kubectl get pods -n cloudshop -o wide. Identifiez les trois Pods de Commandes et leurs nœuds. Catalogue doit rester à une instance. »
+« Regardez kubectl get deployments -n cloudshop. Trois instances demandées ne signifient pas trois instances déjà prêtes. Attendez leur disponibilité. Puis kubectl get pods -n cloudshop -o wide. Identifiez les trois Pods de Commandes et leurs nœuds. Comptez les nœuds distincts. Trois endpoints prêts n'impliquent pas trois nœuds distincts. Catalogue doit rester à une instance. »
 [4–6 min : vérifier endpoints et faire verbaliser.]
 « Le Service commandes n'a pas été recréé. Relevez ses endpoints. Les trois nœuds logiques peuvent être utilisés, mais le placement n'est pas imposé par notre fichier. Si deux Pods sont sur le même nœud, notons ce résultat. Nous allons vérifier combien d'instances répondent effectivement. »
 

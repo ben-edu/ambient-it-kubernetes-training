@@ -131,7 +131,7 @@ for i,(name,sub) in enumerate([('Image','construire'),('Conteneur','exécuter'),
  cap(x,524,234,name,32); cap(x,573,234,sub,25,MUT)
  if i<4: arrow(x+223,405,x+274,405,MUT,3)
 cap(80,651,1440,'Demain : configuration, réseau, contrôleurs et déploiement continu.',26,MUT)
-finish(74,'Conserver le cluster et les trois réplicas pour le jour 2.')
+finish(74,'Fermer le tunnel local ; conserver le cluster et les trois réplicas.')
 
 stem='J1-PM-06_S69-S74'; prs.core_properties.title='J1-PM-06 — Diagnostic et auto-réparation'; prs.core_properties.subject='Maquettes éditables ; SRC-03 non appliqué'; prs.save(out/(stem+'.pptx'))
 html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>J1-PM-06</title><style>body{margin:0;background:#e8eff2;font:18px Arial}figure{max-width:1600px;margin:24px auto}svg{width:100%;height:auto;display:block}@media print{figure{margin:0;break-after:page}figure:last-child{break-after:auto}}</style>'+''.join('<figure>'+s+'</figure>' for s in svgs)+'</html>\n'

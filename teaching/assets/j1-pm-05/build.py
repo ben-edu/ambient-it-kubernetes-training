@@ -45,7 +45,7 @@ for x,title,count in [(65,'AVANT',1),(810,'APRÈS',3)]:
  for i in range(count):
   px=x+35+i*228; pod(px,510,211,137,'1.0',TEAL); route([(x+544,443),(x+544,474),(px+105,474),(px+105,502)],TEAL,3)
 cap(80,650,695,'1 Pod Commandes',25,MUT); cap(825,650,695,'3 Pods Commandes',25,MUT)
-banner('Scaling manuel ≠ autoscaling ; aucun partage 10/10/10 garanti.'); finish(64)
+banner('Manuel : consigne humaine · HPA : consigne selon métrique.'); finish(64)
 
 header(65,'À vous : créer le Service Catalogue','Lire le manifeste puis vérifier l’adresse et le selector.','TP')
 term(65,235,1470,108,'kubectl apply -f cloudshop-catalogue-service.yaml',31)
@@ -59,13 +59,13 @@ R(65,236,707,464,PALE,LINE,20); cap(80,249,677,'Terminal A — dans la VM',32); 
 R(805,236,730,464,MINT,None,20); cap(820,249,700,'Navigateur Ubuntu (DaaS)',32,DARK); shop(990,323,360,274); cap(822,638,696,'http://127.0.0.1:18083/',29,BLUE)
 banner('Commander 2 claviers ; relever le total et l’instance réellement affichée.'); finish(66)
 
-header(67,'À vous : augmenter les réplicas','Catalogue reste à 1 ; seul le Deployment commandes évolue.','TP')
+header(67,'À vous : augmenter les réplicas','Catalogue reste à 1 ; précondition et commande exacte dans le TP.','TP')
 term(65,235,1470,108,'kubectl scale deploy/commandes -n cloudshop --replicas=3',29)
 R(65,374,1470,325,PALE,LINE,20); cap(80,388,1440,'Objectif : 3 Pods Commandes prêts',33)
 for i,n in enumerate(['A','B','C']):
  x=278+i*368; pod(x,464,310,160,'Commandes '+n); check(x+292,474,17)
 cap(80,650,1440,'Schéma attendu · nœuds et noms à observer',25,MUT)
-banner('Observer : kubectl get pods -n cloudshop -o wide'); finish(67)
+banner('Forme courte explicative · exécuter la commande gardée du TP.'); finish(67)
 
 header(68,'Mesurer, ne pas supposer','30 commandes simulées espacées, même version et même total.','TP')
 term(65,235,1470,108,'bash observe-traffic.sh',38)

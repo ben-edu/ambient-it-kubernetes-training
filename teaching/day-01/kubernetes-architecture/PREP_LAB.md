@@ -11,3 +11,5 @@ https://docs.k3s.io/architecture
 https://docs.k3s.io/datastore
 https://docs.k3s.io/
 [TP précédent](../cluster/TP_FR.md), [preuves](../../../tests/K3D_ENV01.md).
+
+[C04b] Ne pas exécuter cluster-info avant garde du fichier dédié et contrôle local de l'endpoint ; vérifier refus en cas de mauvais contexte lors de répétition. Fiche commandes [COMMANDS_PM_FR](../COMMANDS_PM_FR.md). Pas de nouvelle validation.

@@ -1,7 +1,13 @@
 # TP — Lire l'architecture du cluster (S52–S53)
 [DRAFT] 14:55–15:05. Sur votre VM de formation uniquement, cluster créé au bloc précédent. Aucune création de workload, aucune modification de droits. Ne jamais afficher le kubeconfig.
 ## A — Vérifier la destination
-Dans le terminal dédié :
+Dans le terminal dédié (si nouveau terminal, reprendre le fichier existant S44, ne pas le recréer) :
+```bash
+test "${KUBECONFIG:-}" = "$HOME/.cloudshop-kubeconfig" && \
+  test -f "$KUBECONFIG" && test ! -L "$KUBECONFIG" && \
+  bash "$HOME/cloudshop-lab/labs/day-01/exposure/guard.sh"
+```
+Si le contrôle échoue, STOP avant toute requête. Puis :
 ```bash
 kubectl config current-context
 kubectl cluster-info
@@ -12,7 +18,7 @@ Vérifier k3d-cloudshop-k8s et https://127.0.0.1:16443. Si différent ou erreur,
 kubectl get --raw /version
 kubectl auth can-i list nodes
 ```
---raw demande le chemin d'API indiqué. can-i vérifie un droit de votre identité. Noter gitVersion et la réponse yes/no, expliquer ce que chaque réponse vérifie. Ne pas changer les droits en cas de refus.
+--raw demande le chemin d'API indiqué. can-i demande une évaluation d'autorisation de votre identité via SelfSubjectAccessReview ; ne modifie ni RBAC ni workload. Noter gitVersion et la réponse yes/no, expliquer ce que chaque réponse vérifie. Ne pas changer les droits en cas de refus.
 ## C — Observer les nœuds et les Pods système
 ```bash
 kubectl get nodes -o wide

@@ -19,7 +19,7 @@
 
 ## S71 — 16:43–16:47
 [0–1 min : terminal B ; faire vérifier contexte et API dans la fiche TP.]
-« Nous travaillons uniquement dans notre cluster de formation. Vérifiez le contexte k3d-cloudshop-k8s et l'adresse de l'API. Si ce n'est pas le bon cluster, ne continuez pas. »
+« Nous travaillons uniquement dans notre cluster de formation. Lancez le contrôle du fichier et la garde de la fiche avant les requêtes. Vérifiez le contexte k3d-cloudshop-k8s et l'adresse de l'API. Si ce n'est pas le bon cluster, ne continuez pas. »
 [1–3 min : chacun exécute les commandes de lecture.]
 « Tapez kubectl get deployments -n cloudshop. Retrouvez Catalogue à un sur un et Commandes à trois sur trois. Tapez ensuite kubectl get pods -n cloudshop -o wide. L'option wide affiche notamment le nœud. Notez les trois noms de Commandes, leur état Ready et leur nœud. Vérifiez les deux Services et les EndpointSlices avec la fiche. Ne choisissez jamais un Pod système ni Catalogue. »
 [3–4 min : contrôle de groupe.]
@@ -45,7 +45,7 @@
 
 ## S74 — 16:58–17:00
 [0–1 min : pointer les cinq pictogrammes.]
-« Aujourd'hui, nous sommes partis d'une application monolithique, puis de deux microservices. Nous avons construit et exécuté des images Docker. Ensuite nous avons créé un cluster, déployé CloudShop, ajouté un accès par Service et augmenté le nombre de réplicas. Nous avons enfin observé le remplacement d'un Pod. »
+« Aujourd'hui, nous sommes partis d'une application monolithique, puis de deux microservices. Nous avons travaillé sur la construction et l'exécution des images Docker. Ensuite nous avons créé un cluster, déployé CloudShop, ajouté un accès par Service et augmenté le nombre de réplicas. Si vos contrôles ont réussi, vous avez observé le remplacement d'un Pod. Sinon, dites-moi ce qui reste à vérifier : nous ne comptons pas une démonstration historique comme un TP réussi. »
 [1–2 min : question finale et transition.]
-« Quelle différence faites-vous entre une image, un conteneur et un Pod ? Quel objet maintient le nombre de Pods et lequel fournit une adresse stable ? » [Image = artefact, conteneur = instance exécutée, Pod = unité Kubernetes, ReplicaSet = nombre, Service = accès stable.] « Demain, nous allons approfondir les objets, la configuration, le réseau et les mises à jour. Gardez votre cluster, les trois réplicas et les fichiers. Ne lancez pas de nettoyage. Merci, à demain. »
+« Quelle différence faites-vous entre une image, un conteneur et un Pod ? Quel objet maintient le nombre de Pods et lequel fournit une adresse stable ? » [Image = artefact, conteneur = instance exécutée, Pod = unité Kubernetes, ReplicaSet = nombre, Service = accès stable.] « Demain, nous allons approfondir les objets, la configuration, le réseau et les mises à jour. Fermez seulement le tunnel local A avec Ctrl+C s'il est actif. Gardez le cluster, les trois réplicas et les fichiers. Ne lancez pas de nettoyage. L'import futur sera une préparation séparée, pas un exercice à faire pendant la pause. Merci, à demain. »
 [Noter état final, preuve réelle, incidents, temps et questions. Ne pas déclarer un PASS de formation avant validation et répétition.]

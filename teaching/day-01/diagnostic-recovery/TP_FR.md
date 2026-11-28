@@ -2,6 +2,12 @@
 [DRAFT] 16:43–16:58, VM de formation dédiée uniquement. Garder le terminal A (tunnel) si fonctionnel ; travailler dans B. Ne supprimer qu'un seul Pod Commandes, une seule fois.
 ## 1 — Observer (S71, lecture seule)
 ```bash
+test "${KUBECONFIG:-}" = "$HOME/.cloudshop-kubeconfig" && \
+  test -f "$KUBECONFIG" && test ! -L "$KUBECONFIG" && \
+  bash "$HOME/cloudshop-lab/labs/day-01/exposure/guard.sh"
+```
+STOP si test ou guard échoue. Puis :
+```bash
 kubectl config current-context
 kubectl cluster-info
 ```
@@ -44,4 +50,4 @@ Comparer au relevé initial ; relever le résultat réel ORDER_HTTP et l'instanc
 | Durée suppression + convergence des objets | |
 | HTTP / total / version / instance du test interne | |
 | Résultat navigateur | |
-Qu'est-ce qui explique le nouveau Pod ? Ce test permet-il d'affirmer que le service n'a jamais été interrompu ? Argumenter avec les observations, pas avec une supposition. Conserver les objets et le cluster pour J2. Ne pas supprimer de namespace ni redémarrer la VM.
+Qu'est-ce qui explique le nouveau Pod ? Ce test permet-il d'affirmer que le service n'a jamais été interrompu ? Argumenter avec les observations, pas avec une supposition. Conserver les objets et le cluster pour J2. À la fin de S74, fermer le tunnel A par Ctrl+C seulement s'il est actif, vérifier que le port local 18083 est libéré (ss -lntH 'sport = :18083'), ne pas tuer un listener inconnu. Garder B et le kubeconfig ; ne pas supprimer de namespace ni redémarrer la VM. Import des images futures = PREP séparée, jamais un travail caché pendant la pause.

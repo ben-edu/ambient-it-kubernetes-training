@@ -13,7 +13,8 @@
     "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution.",
     "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md.",
     "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md.",
-    "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration."
+    "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration.",
+    "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending."
   ],
   "blocks": [
     {
@@ -355,6 +356,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/orchestration/PREP_LAB.md",
         "directory": "labs/cloudshop"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open"
       }
     },
     {
@@ -386,6 +392,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/cluster/PREP_LAB.md",
         "directory": "labs/day-01/cluster"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open"
       }
     },
     {
@@ -417,6 +428,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/kubernetes-architecture/PREP_LAB.md",
         "directory": "labs/day-01/cluster"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open"
       }
     },
     {
@@ -448,6 +464,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/cloudshop-deploy/PREP_LAB.md",
         "directory": "labs/day-01/deploy"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open"
       }
     },
     {
@@ -479,6 +500,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/exposure-scaling/PREP_LAB.md",
         "directory": "labs/day-01/exposure"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open",
+        "hpa_proposal": "teaching/consolidation/C04B_HPA_PROPOSAL.md"
       }
     },
     {
@@ -513,6 +540,11 @@
         "additional_paths": [
           "labs/day-01/cluster/import_future.py"
         ]
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04B_J1_PM_REVIEW.md",
+        "visual_render": "prior block renders historical; new full render open"
       }
     },
     {

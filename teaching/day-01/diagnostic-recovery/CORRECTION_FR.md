@@ -29,3 +29,5 @@ Les commandes de diagnostic ne modifient pas les objets. Ne pas utiliser force, 
 - Technique métier : test interne réellement valide avec instance courante, UI distincte.
 - Pédagogique : l'apprenant explique consigne/réconciliation, retrouve la preuve, explicite les limites. Évaluation de la maîtrise FR du formateur et gestion du temps lors de répétition.
 - Relevé à compléter : date/VM/version/commit, noms/UID avant-après, heure, durées par étape, erreurs, output expurgé, HTTP et UI, résultat par critère (PASS/PARTIAL/FAIL), action de correction. Ne pas inventer de résultat ou pic de ressources. Pas de PASS global si un critère manque. Garder l'état J2-AM : Catalogue 1, Commandes 3, 2 Services, cluster intact.
+
+[C04b] Clôture S74 : arrêter seulement port-forward A au premier plan par Ctrl+C ; vérifier port 18083 libre avec ss, sinon identifier le listener, ne rien tuer. B, kubeconfig, quatre Pods Ready (1/3), deux Services et conteneurs AM conservés. Comparer les preuves de placement réel et métier indépendamment du marker d'objets. PREP import_future C03 séparée, pas d'HPA dans le namespace cloudshop.

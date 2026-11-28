@@ -15,7 +15,7 @@
 [2–4 min : pointer serverlb et flèche API.]
 « Il existe aussi un conteneur supplémentaire, serverlb. Il facilite l'accès à l'API du cluster. Ce n'est pas un quatrième nœud Kubernetes. L'API est accessible depuis cette VM sur 127.0.0.1, port 16443. Nous ne la publions pas sur Internet. Attention : les trois nœuds partagent le CPU, la mémoire et le disque de la même VM. »
 [4–5 min : question.]
-« Si Docker affiche quatre nouveaux conteneurs, combien de nœuds devons-nous trouver avec kubectl ? » [Trois ; le quatrième est serverlb.] « Nous allons maintenant lire la configuration qui décrit notre laboratoire. »
+« Dans notre topologie, parmi les quatre conteneurs k3d principaux, combien de nœuds devons-nous trouver avec kubectl ? » [Trois ; le quatrième est serverlb.] « Nous allons maintenant lire la configuration qui décrit notre laboratoire. »
 
 ## S42 — 14:00–14:05
 [0–2 min : montrer les champs et pointer les illustrations.]
@@ -40,7 +40,7 @@
 [2–5 min : faire exécuter, une ligne à la fois, dans le même terminal. Préflight doit avoir vérifié l'absence du fichier ; ne jamais écraser un fichier existant.]
 « umask 077 limite les droits des nouveaux fichiers. La commande k3d kubeconfig get cloudshop-k8s récupère la configuration ; le signe supérieur l'enregistre dans notre fichier dédié. set -C, dans cette sous-session, empêche d'écraser un fichier existant ; si une erreur apparaît, on s'arrête. Nous exportons KUBECONFIG pour indiquer à kubectl ce fichier, dans ce terminal. Ce n'est pas une configuration globale de tous nos terminaux. »
 [5–8 min : vérification.]
-« Tapez kubectl config current-context. Vous devez retrouver k3d-cloudshop-k8s. Puis kubectl cluster-info. L'adresse du control plane doit être celle de notre laboratoire : https://127.0.0.1:16443. Si vous avez une autre adresse ou un autre contexte, arrêtez-vous. Nous ne lançons jamais de commande de modification vers un cluster non identifié. Maintenant que nous connaissons notre destination, observons les nœuds. »
+« Avant de contacter l'API, vérifiez le fichier dédié et exécutez la garde de la fiche. Si le test ou le script échoue, arrêtez-vous. Le contexte est le nom de notre destination, pas à lui seul une preuve d'isolation. Tapez kubectl config current-context. Vous devez retrouver k3d-cloudshop-k8s. Puis kubectl cluster-info. L'adresse du control plane doit être celle de notre laboratoire : https://127.0.0.1:16443. Si vous avez une autre adresse ou un autre contexte, arrêtez-vous. Nous ne lançons jamais de commande de modification vers un cluster non identifié. Maintenant que nous connaissons notre destination, observons les nœuds. »
 
 ## S45 — 14:23–14:30
 [0–2 min : commande courte, chacun exécute.]
@@ -52,9 +52,11 @@
 
 ## S46 — 14:30–14:35
 [0–2 min : afficher les icônes et commande.]
-« Kubernetes lance aussi des composants nécessaires au fonctionnement du cluster. Tapez kubectl get pods -n kube-system. L'option -n choisit le namespace, c'est-à-dire un groupe logique d'objets. Repérez CoreDNS, le stockage local, metrics-server et Traefik. Certains Jobs d'installation se terminent normalement : Completed est un état attendu pour un Job terminé. Un Pod Running n'est pas forcément prêt ; regardez READY. »
+« Kubernetes lance aussi des composants nécessaires au fonctionnement du cluster. Tapez kubectl get pods -n kube-system. L'option -n choisit le namespace, c'est-à-dire un groupe logique d'objets. Repérez CoreDNS, le stockage local, metrics-server et Traefik. La présence d'un Pod metrics-server ne garantit pas encore que les mesures sont disponibles. Nous vérifierons séparément si nous pouvons les exploiter pour l'autoscaling. Certains Jobs d'installation se terminent normalement : Completed est un état attendu pour un Job terminé. Un Pod Running n'est pas forcément prêt ; regardez READY. »
 [2–4 min : chaque stagiaire relève une ligne. Ne pas exiger top nodes à ce moment.]
 « Si un composant est encore en cours de démarrage, attendez un peu et relisez son état. Si cela persiste, nous regarderons les événements et les logs avec le formateur. Avant de poursuivre vers le déploiement CloudShop, il faut au moins que CoreDNS et le provisioner local soient disponibles ; une erreur système non expliquée reste à traiter. »
 [4–5 min : synthèse.]
 « Nous avons créé les nœuds et connecté notre client. Mais quel composant reçoit la demande kubectl ? Qui choisira le nœud d'un Pod ? C'est précisément ce que nous allons comprendre maintenant. Gardez le cluster et le terminal ouverts. Ne supprimez rien. »
 [Noter temps réels, état de chacun et blocages. Suite J1-PM-03.]
+
+[C04b, conduite S43/S45] Lire le lock avant création avec am.sh retained puis preflight. Les conteneurs auxiliaires éventuels ne sont pas des nodes ; compter les trois objets Node réels. Version du lab épinglée, pas présentée comme la dernière version stable amont. Voir [fiche commandes](../COMMANDS_PM_FR.md).
