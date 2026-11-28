@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: cloudshop-gitops
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/ben-edu/cloudshop-gitops-lab.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: cloudshop-gitops
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudshop-gitops
+  namespace: argocd
+spec:
+  project: cloudshop-gitops
+  source:
+    repoURL: https://github.com/ben-edu/cloudshop-gitops-lab.git
+    targetRevision: 70d6dfd50ce2437d1be3be759346b0ee83a65740
+    path: workloads
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudshop-gitops
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
