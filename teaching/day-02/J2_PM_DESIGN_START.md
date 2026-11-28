@@ -25,4 +25,6 @@ J2-PM-04 : 20 T/35 P prévues, six ressources, Argo CD, deux commits publics ép
 
 J2-PM-05 : 9 T/6 P prévues, bilan formatif et preuves distinctes, contrôle structurel lecture seule via SESSION GitOps, état base/R2/Fluentd et absence objets temporaires, aucune nouvelle requête/mutation. J2-PM complet 210/210 min, J2 complet 420/420 min (168 T/252 P), S75–S162 ; total 840/1260 min conçues (66.67 %, 331 T/509 P). Aucun PASS nouveau. Conserver état et preuves si conformes, recontrôler J3. Conception J3 prioritaire, cockpit ensuite.
 
-**NEXT unique : ouvrir la conception détaillée J3-AM-01 à partir de S163 (09:00–09:15, rappel, objectifs J3 matin, limites de stockage, 10 min théorie / 5 min pratique prévues, J3-01) ; émargement 09:00, relire TIMETABLE, ADV-01 et manifests stockage historiques, recontrôler état réel prévu de fin J2 (CloudShop 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, GitOps R2 2 Commandes v1.0 et Service, Argo CD et Fluentd si conformes, tunnel fermé, objets temporaires retirés) ; concevoir rappel et inventaire stockage en lecture seule, distinguer données volatiles/persistantes et limites local-path sur une seule VM, ne pas créer de PVC/StatefulSet avant séquence J3-AM-02 ; ensuite J3-AM puis J3-PM, aucun cockpit avant fin de conception des trois jours, aucune mutation VM, snapshot Pascal en attente selon dernier état enregistré.**
+[HISTORIQUE 28/11 — J3-AM-01 conçu, voir état actif.]
+
+Suite active dans [J3-AM](../day-03/J3_AM_DESIGN_START.md) ; état J2 préservé et contrôle d'ouverture conçu, pas de nouveau PASS.
