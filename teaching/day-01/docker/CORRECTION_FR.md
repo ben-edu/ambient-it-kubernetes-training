@@ -8,3 +8,5 @@ E : [EXPECTED] Exited, curl connexion refusée/000 (aucune réponse HTTP, pas un
 Critère de correction : 3 produits/50€, mapping expliqué, distinguer ID image/conteneur, exec shell vs PID1, indisponibilité et reprise même ID constatées. Aucun score ni réussite stagiaire inventé. Les étudiants laissent le monolithe actif. [Journal réel](../../../tests/CLOUDSHOP_ENV01.md). 
 
 [C02] Attendu avant S18 : AM_GUARD_OK start après contrôles locaux ; si erreur STOP. Pull public différent du digest base, fallback NON PULL ; aucune reconstruction ou archive par-dessus golden.
+
+[C04a] `docker ps -a` peut inclure le registre PREP ; relever la ligne exacte du monolithe. Inspect JSON Id/Image/State.Status/Config.User, format ciblé si besoin : `docker inspect -f 'ID={{.Id}} Image={{.Image}} State={{.State.Status}} User={{.Config.User}}' cloudshop-monolith`. Navigateur Ubuntu DaaS 127.0.0.1:18080 en priorité ; SSH facultatif si validé. Aucun résultat de navigateur DaaS observé.

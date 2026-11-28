@@ -13,7 +13,7 @@ STOP si le garde start échoue, avant tout pull/run. Il vérifie la VM, les quat
 ## B — Démarrer le monolithe (10:12–10:16)
 Vérifiez que le nom et le port sont libres (sorties attendues : pas de conteneur homonyme, pas de listener) :
 ```bash
-docker ps -a --filter 'name=^/cloudshop-monolith$'
+docker ps -a
 ss -lntH 'sport = :18080'
 ```
 Si collision, ne pas poursuivre. Sinon :
@@ -22,25 +22,25 @@ docker run -d --pull=never --name cloudshop-monolith \
   --label training.cloudshop=true \
   -p 127.0.0.1:18080:8080 cloudshop-monolith:1.0
 
-docker ps --filter 'name=^/cloudshop-monolith$'
+docker ps
 ```
 Notez l'ID, le port hôte et le port interne. -d : arrière-plan ; --pull=never : image locale obligatoire ; --name : nom stable ; --label : repérage du lab ; -p : association port hôte loopback/port conteneur. Pourquoi le port hôte est-il différent du port du programme ?
  
 ## C — Vérifier la fonction métier (10:16–10:23)
 [Illustration S19](../../assets/j1-am-04/S19.svg).
 ```bash
-curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
-curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
-curl -sS --max-time 5 -H 'Content-Type: application/json' \
+curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
+curl --noproxy '*' -sS --max-time 5 -H 'Content-Type: application/json' \
   -d '{"product_id":"P01","quantity":2}' \
   -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/orders
 ```
-Calculez vous-même le total, comparez la réponse. Relevez le statut HTTP et l'instance. -sS : sortie sans progression mais erreurs visibles ; -w : statut en fin de sortie ; -H : type JSON ; -d : corps et POST implicite.
-Si accès navigateur distant validé, ouvrir un second terminal sur votre poste, substituer les valeurs fournies par le formateur (ne pas copier les chevrons) :
+Calculez vous-même le total, comparez la réponse. Relevez le statut HTTP et l'instance. --noproxy '*' : aucun proxy pour les requêtes locales ; --max-time 5 : délai total maximum en secondes ; -sS : sortie sans progression mais erreurs visibles ; -w : statut en fin de sortie ; -H : type JSON ; -d : corps et POST implicite.
+Dans le navigateur Ubuntu de votre VM DaaS, ouvrir http://127.0.0.1:18080/ (même VM, aucun tunnel nécessaire). Sélectionner Clavier, quantité 2, Commander. Seulement si un accès navigateur distant par SSH a été validé par le formateur, ouvrir un second terminal sur votre poste, substituer les valeurs fournies par le formateur (ne pas copier les chevrons) :
 ```bash
 ssh -p <PORT_SSH> -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18080 <UTILISATEUR>@<HOTE>
 ```
-Conserver la session ouverte et saisir http://127.0.0.1:28080/ dans le navigateur ; sélectionner Clavier, quantité 2, Commander. Si tunnel bloqué, continuer avec curl et démonstration formateur ; ne pas exposer le port publiquement.
+Conserver la session ouverte et saisir http://127.0.0.1:28080/ dans le navigateur ; sélectionner Clavier, quantité 2, Commander. Si tunnel bloqué, continuer avec curl et démonstration formateur ; ne pas exposer le port publiquement. -p fixe le port SSH ; -N ne lance pas de commande distante ; -o ExitOnForwardFailure=yes arrête la tentative si le forward ne peut être créé ; -L lie le port local au loopback de la VM. Fermer le tunnel optionnel après vérification.
  
 ## D — Observer l'environnement (10:23–10:35)
 [Illustration S20](../../assets/j1-am-04/S20.svg).
@@ -49,15 +49,15 @@ docker ps
 docker logs --tail 10 cloudshop-monolith
 docker exec cloudshop-monolith id
 docker exec cloudshop-monolith cat /app/VERSION
-docker inspect -f 'ID={{.Id}} Image={{.Image}} State={{.State.Status}} User={{.Config.User}}' cloudshop-monolith
+docker inspect cloudshop-monolith
 ```
-Relevez une ligne de log correspondant à votre commande, l'utilisateur et la version. -f = format de sortie ; .Id = ID conteneur ; .Image = ID image. Puis explorer sans modifier :
+Relevez une ligne de log correspondant à votre commande, l'utilisateur et la version. Dans la sortie JSON de inspect, Id est l'ID du conteneur, Image est l'ID de son image, State.Status l'état, Config.User l'utilisateur configuré. Si la sortie est trop longue, le formateur fournit le format ciblé de la fiche de référence. Puis explorer sans modifier :
 ```bash
 docker exec -it cloudshop-monolith sh
 pwd
 ls -l /app
 exit
-docker ps --filter 'name=^/cloudshop-monolith$'
+docker ps
 ```
 -it : entrée interactive + pseudo-terminal ; sh : shell supplémentaire, exit ferme ce shell, pas le serveur principal. Répondez : image et conteneur ont-ils le même ID ? Pourquoi exit n'a-t-il pas arrêté la boutique ?
  
@@ -68,17 +68,19 @@ docker inspect -f '{{.Id}} {{.State.Status}}' cloudshop-monolith
 docker stop cloudshop-monolith
 docker ps -a --filter 'name=^/cloudshop-monolith$'
 docker inspect -f 'Exit={{.State.ExitCode}} OOM={{.State.OOMKilled}}' cloudshop-monolith
-curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
 ```
-La dernière requête doit échouer si seule instance et port libre ; noter l'erreur, ne pas la traiter comme erreur du TP. 
+Les deux commandes inspect ciblées servent à comparer exactement l'ID et le statut, et le code de sortie / OOMKilled. -f sélectionne les champs JSON. La dernière requête doit échouer si seule instance et port libre ; noter l'erreur, ne pas la traiter comme erreur du TP. 
 ```bash
 docker start cloudshop-monolith
 docker inspect -f '{{.Id}} {{.State.Status}}' cloudshop-monolith
-curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
-curl -sS --max-time 5 -H 'Content-Type: application/json' \
+curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
+curl --noproxy '*' -sS --max-time 5 -H 'Content-Type: application/json' \
   -d '{"product_id":"P01","quantity":2}' \
   -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/orders
 ```
 Si première requête trop rapide, attendre deux secondes et réessayer une fois ; si échec persistant, lire ps/logs et appeler le formateur. Comparez ID avant/après et réponse métier. Laissez monolithe démarré pour la suite. Pas de rm/prune. 
 ### À remettre (dans les notes de TP)
 Référence image, ID avant/après, ports, total, log de commande, UID/GID, statut avant/pendant/après, interprétation en deux phrases. Bonus si avance : docker stats --no-stream cloudshop-monolith (un instantané, pas un maximum). 
+
+[C04a] Progression : une commande à la fois, puis observation. La garde et les formats d'inspection nécessaires restent dans la fiche, pas de longue commande projetée. `docker ps -a` montre aussi le registre PREP, qui n'est pas le monolithe. Les identifiants réels sont à relever ; aucune sortie ne doit être inventée.
