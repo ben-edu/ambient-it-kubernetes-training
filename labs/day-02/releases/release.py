@@ -37,7 +37,8 @@ def topology(mode,ids=None):
     require(spec['type']=='ClusterIP' and spec.get('selector')==selector(mode) and spec.get('clusterIP') not in ('None','',None) and not spec.get('externalIPs') and spec.get('sessionAffinity','None')=='None','Service TP inattendu')
     require(len(spec['ports'])==1 and spec['ports'][0]['port']==8080 and spec['ports'][0]['targetPort']==8080 and spec['ports'][0].get('protocol','TCP')=='TCP','Port TP inattendu')
     require(obj('get','svc','commandes')['spec']['selector']=={'app':'commandes'},'Service CloudShop modifié')
-    rs=obj('get','rs')['items']; pods=obj('get','pods')['items']; groups={}; actual={'service':uid(sv)}
+    if ids is not None: require(spec['clusterIP']==ids['service_ip'],'ClusterIP TP changée')
+    rs=obj('get','rs')['items']; pods=obj('get','pods')['items']; groups={}; actual={'service':uid(sv),'service_ip':spec['clusterIP']}
     for g,v in VERS.items():
         d=get_target(g,ids); actual[g]=uid(d); s=d['spec']; st=d['status']; count=COUNTS[g]
         require(s['selector']=={'matchLabels':selector(g)} and s['template']['metadata']['labels']==selector(g) and s['replicas']==count and not s.get('paused'),'Selector/replicas TP inattendus')
@@ -78,6 +79,22 @@ def probe(mode,ids):
     sv2,_,ps2=topology(mode,ids)
     require(uid(sv2)==uid(sv) and sv2['spec']['clusterIP']==sv['spec']['clusterIP'] and ps2==ps,'Destinations changées pendant mesure')
 
+def pretest_green(ids):
+    g=get_target('green',ids)
+    rs=[r for r in obj('get','rs')['items'] if owned(r,'Deployment',uid(g)) and r['spec'].get('replicas',0)>0]
+    require(len(rs)==1,'RS green actif attendu')
+    ps=[p for p in obj('get','pods','-l',KEY+'='+TAG+','+COLOR+'=green')['items'] if ready(p) and owned(p,'ReplicaSet',uid(rs[0]))]
+    require(len(ps)==1,'Pod green prêt attendu')
+    p=ps[0]; n=name(p)
+    code="""import json,urllib.request
+u=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+q=urllib.request.Request('http://127.0.0.1:8080/internal/orders',data=b'{"product":{"id":"P01","price_cents":2500},"quantity":2}',headers={'Content-Type':'application/json'})
+with u.open(q,timeout=3) as r: print(json.dumps({'http':r.status,'body':json.load(r)},ensure_ascii=False))"""
+    result=json.loads(k('exec',n,'-c','commandes','--','python','-c',code))
+    valid=runpy.run_path(str(BASE/'sample.py'))['valid']
+    require(result['http']==200 and valid(result['body'],{n:'1.1'}),'Pretest green incorrect')
+    print('GREEN_PRETEST',n,uid(p),json.dumps(result,ensure_ascii=False),flush=True)
+
 def spec_summary(sv): return {'uid':uid(sv),'ip':sv['spec']['clusterIP'],'selector':sv['spec']['selector']}
 
 def main():
@@ -98,6 +115,9 @@ def main():
     if mode in ('green','canary','blue'):
         previous={'green':'blue','canary':'green','blue':'canary'}[mode]
         sv,_,_=topology(previous,ids)
+        if mode=='green':
+            pretest_green(ids)
+            sv,_,_=topology(previous,ids)
         patch=[{'op':'test','path':'/metadata/uid','value':uid(sv)},{'op':'test','path':'/metadata/resourceVersion','value':sv['metadata']['resourceVersion']},{'op':'test','path':'/spec/selector','value':selector(previous)},{'op':'replace','path':'/spec/selector','value':selector(mode)}]
         print('PATCH release-commandes',json.dumps(patch),flush=True)
         print(k('patch','svc','release-commandes','--type=json','-p',json.dumps(patch)),end='',flush=True)
