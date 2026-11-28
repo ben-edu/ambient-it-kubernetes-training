@@ -172,4 +172,8 @@ J1-PM-01 — [DRAFT 27/11/2026] S35–S39 (20 min, 15 théorie + 5 manipulation 
 
 
 [DRAFT 28/11/2026] [J2-AM-01 S75–S78](day-02/rappel/STORYBOARD.md) conçu : 15 min prévues ; six ressources, état hérité J1 contrôlé en lecture seule, aucun nouveau script lab. Générateur natif épinglé PM06, exports PPTX/PDF/HTML vérifiés localement. J2-AM 15/210 min, total 435/1260 min conçues en brouillon. Pas de PASS nouveau ; état réel, timing, modèle officiel et répétition ouverts. Garder cluster, 1 Catalogue/3 Commandes/2 Services ; pas de mutation VM.
-**NEXT unique : conception détaillée J2-AM-02 à partir de S79 (09:15–09:45, Pods, interaction et Labels, 10 min théorie / 20 min TP prévues, J2-01/02/06) ; réutiliser l'état conforme observé en J2-AM-01, concevoir inspection et sélection ciblées sans altérer les selectors CloudShop ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**
+[HISTORIQUE 28/11 — J2-AM-02 conçu, voir état actif.]
+
+
+[DRAFT 28/11/2026] [J2-AM-02 S79–S85](day-02/pods-labels/STORYBOARD.md) conçu : 30 min prévues ; six ressources, inspection et selectors sur objets existants, logs et exec cat, comparaison Service/EndpointSlices, aucune modification de label ou nouvel objet. Exports natifs PPTX/PDF/HTML vérifiés localement. J2-AM 45/210 min, total 465/1260 min conçues en brouillon. Aucun PASS nouveau ; parcours DaaS, timing, modèle officiel et répétition ouverts. Conserver 1 Catalogue/3 Commandes/2 Services ; pas de mutation VM.
+**NEXT unique : conception détaillée J2-AM-03 à partir de S86 (09:45–10:35, ConfigMaps et Secrets fictifs, 15 min théorie / 35 min TP prévues, J2-03) ; réutiliser CloudShop 1 Catalogue/3 Commandes v1.0 et deux Services, vérifier les sources et tests de configuration existants avant de concevoir les changements ciblés, aucune donnée secrète réelle ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**
