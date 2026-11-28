@@ -4,11 +4,11 @@
 ## A — Récupérer une image (10:09–10:12)
 [Illustration S18](../../assets/j1-am-04/S18.svg). Avant d'exécuter : le téléchargement lance-t-il un programme ?
 ```bash
-docker pull python:3.12-slim-bookworm
+bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" start && docker pull python:3.12-slim-bookworm
 docker image ls python
 docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Architecture}}'
 ```
-Relevez les références et l'identifiant de l'image CloudShop préparée. Le tag Python peut évoluer ; le prototype est construit depuis une base épinglée. Si réseau indisponible, le formateur utilise la base préchargée, sans prétendre avoir effectué un pull. Si CloudShop manque, ne pas improviser un build : demander le pack préparé.
+STOP si le garde start échoue, avant tout pull/run. Il vérifie la VM, les quatre références golden et l'absence de collision de départ ; le registre PREP peut être actif. Relevez les références et l'identifiant de l'image CloudShop préparée. Le tag Python peut évoluer ; le prototype est construit depuis une base épinglée. Si réseau indisponible, le formateur utilise la base préchargée, sans prétendre avoir effectué un pull. Si CloudShop manque, ne pas improviser un build : demander le pack préparé.
  
 ## B — Démarrer le monolithe (10:12–10:16)
 Vérifiez que le nom et le port sont libres (sorties attendues : pas de conteneur homonyme, pas de listener) :

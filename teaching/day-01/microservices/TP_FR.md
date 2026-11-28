@@ -2,15 +2,14 @@
 [DRAFT] VM stagiaire dédiée seulement ; monolithe actif. Exécuter une étape à la fois. En cas d'erreur arrêter, demander au formateur. Aucun secret, aucun port public. Les commandes suivantes ne sont pas à lancer sur ENV-01 actuel.
 ## A — construire (10:51–11:02)
 ```bash
-cd ~/cloudshop
-cat Dockerfile.catalogue Dockerfile.commandes
-docker image ls cloudshop-catalogue
-docker image ls cloudshop-commandes
-docker build -f Dockerfile.catalogue -t cloudshop-catalogue:1.0 .
-docker build -f Dockerfile.commandes -t cloudshop-commandes:1.0 .
+bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" build-v1 && \
+cd "$HOME/cloudshop-lab/labs/cloudshop" && \
+cat Dockerfile.catalogue Dockerfile.commandes && \
+docker build --platform linux/amd64 -f Dockerfile.catalogue -t cloudshop-catalogue:class-1.0 . && \
+docker build --platform linux/amd64 -f Dockerfile.commandes -t cloudshop-commandes:class-1.0 .
 docker image ls --filter 'reference=cloudshop-*'
 ```
-Si un tag existe, faire contrôler avant build (ne pas écraser un artefact publié). -f fichier, -t nom:tag, . contexte. Repérer FROM, WORKDIR, COPY, ARG/RUN, ENV, USER, EXPOSE et CMD ; quel code n'est pas copié dans Catalogue ? 
+STOP si le garde échoue ; ne lancer aucune commande suivante. Les tags class-* sont distincts des quatre références golden ; les versions applicatives restent 1.0/1.1. Exécuter chaque étape séparément, pas de collage du TP entier. Si build échoue, seul le formateur peut autoriser le fallback documenté dans PREP, noté NON BUILD. Ne jamais écraser une référence golden. -f fichier, -t nom:tag, . contexte. Repérer FROM, WORKDIR, COPY, ARG/RUN, ENV, USER, EXPOSE et CMD ; quel code n'est pas copié dans Catalogue ? 
 ## B — réseau et lancement (11:02–11:12)
 ```bash
 docker ps -a --filter label=training.cloudshop=true
@@ -22,10 +21,10 @@ Si noms de conteneurs/sauvegardes ou réseau cloudshop-lab existent ou port occu
 docker network create --driver bridge --label training.cloudshop=true cloudshop-lab
 docker run -d --pull=never --name cloudshop-commandes \
   --network cloudshop-lab --network-alias commandes \
-  --label training.cloudshop=true cloudshop-commandes:1.0
+  --label training.cloudshop=true cloudshop-commandes:class-1.0
 docker run -d --pull=never --name cloudshop-catalogue \
   --network cloudshop-lab --label training.cloudshop=true \
-  -p 127.0.0.1:18081:8080 cloudshop-catalogue:1.0
+  -p 127.0.0.1:18081:8080 cloudshop-catalogue:class-1.0
 docker ps
 docker network inspect cloudshop-lab --format '{{range .Containers}}{{println .Name .IPv4Address}}{{end}}'
 ```
@@ -51,24 +50,26 @@ docker stop cloudshop-catalogue
 docker rename cloudshop-catalogue cloudshop-catalogue-before-config
 docker run -d --pull=never --name cloudshop-catalogue \
   --network cloudshop-lab --label training.cloudshop=true \
-  -p 127.0.0.1:18081:8080 -e SHOP_MESSAGE='Formation Kubernetes' cloudshop-catalogue:1.0
+  -p 127.0.0.1:18081:8080 -e SHOP_MESSAGE='Formation Kubernetes' cloudshop-catalogue:class-1.0
 docker inspect -f '{{.Name}} {{.Id}} {{.Image}} {{.State.Status}}' cloudshop-catalogue cloudshop-catalogue-before-config cloudshop-commandes
 curl -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/info
 ```
 -e fournit la variable au démarrage. Comparer ID conteneur, ID image et message ; Commandes n'a pas changé. Refaire commande C sur 18081 si doute.
 ## E — version ciblée (11:28–11:38)
 ```bash
-docker build -f Dockerfile.commandes --build-arg APP_VERSION=1.1 -t cloudshop-commandes:1.1 .
+bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" build-v11 && \
+cd "$HOME/cloudshop-lab/labs/cloudshop" && \
+docker build --platform linux/amd64 -f Dockerfile.commandes --build-arg APP_VERSION=1.1 -t cloudshop-commandes:class-1.1 .
 docker image ls cloudshop-commandes
 docker inspect -f '{{.Name}} {{.Id}} {{.Image}}' cloudshop-catalogue cloudshop-commandes
 ```
-Vérifier absence du nom cloudshop-commandes-before-upgrade et tag non conflictuel avant opérations. Seulement sur ressources TP :
+Vérifier absence du nom cloudshop-commandes-before-upgrade avant remplacement ; le garde build-v11 a contrôlé l'absence du tag cible AVANT build. Seulement sur ressources TP :
 ```bash
 docker stop cloudshop-commandes
 docker rename cloudshop-commandes cloudshop-commandes-before-upgrade
 docker run -d --pull=never --name cloudshop-commandes \
   --network cloudshop-lab --network-alias commandes \
-  --label training.cloudshop=true cloudshop-commandes:1.1
+  --label training.cloudshop=true cloudshop-commandes:class-1.1
 docker inspect -f '{{.Name}} {{.Id}} {{.Image}} {{.State.Status}}' cloudshop-catalogue cloudshop-commandes
 curl -sS --max-time 5 -H 'Content-Type: application/json' \
   -d '{"product_id":"P01","quantity":2}' -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/api/orders
@@ -87,4 +88,8 @@ curl -sS --max-time 5 -H 'Content-Type: application/json' \
   -d '{"product_id":"P01","quantity":2}' -w '\nHTTP %{http_code}\n' http://127.0.0.1:18081/api/orders
 docker ps --filter label=training.cloudshop=true
 ```
-Si démarrage trop récent, attendre 2 secondes et réessayer une fois. Ne pas utiliser curl -f pour la panne attendue. Noter statuts, instances et message, expliquer dépendance. Laisser les trois conteneurs actifs, sauvegardes arrêtées, images disponibles pour registres. Aucun rm/prune.
+Si démarrage trop récent, attendre 2 secondes et réessayer une fois. Ne pas utiliser curl -f pour la panne attendue. Noter statuts, instances et message, expliquer dépendance. Laisser les trois conteneurs actifs, sauvegardes arrêtées, images disponibles pour registres. Aucun rm/prune. Vérifier les références golden avant la transition :
+```bash
+bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" retained
+```
+Ce contrôle vérifie les quatre références et le contexte, pas la fonction métier.

@@ -9,7 +9,8 @@
     "References only; timetable remains canonical. Slide IDs S01..S248, inclusive.",
     "Laboratory directory is entry point, not exhaustive dependency closure. No file in this index authorizes execution.",
     "J1-AM-01..03 theory: shared lab context, no invented technical exercise; opening correction integrated in private guide.",
-    "No learner pack may include oral_fr, guide_fa, correction, teacher QCM bank or credentials."
+    "No learner pack may include oral_fr, guide_fa, correction, teacher QCM bank or credentials.",
+    "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution."
   ],
   "blocks": [
     {
@@ -158,7 +159,13 @@
       "lab": {
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/docker/PREP_LAB.md",
-        "directory": "labs/cloudshop"
+        "directory": "labs/cloudshop",
+        "additional_paths": [
+          "labs/day-01/morning/am.sh",
+          "labs/day-01/morning/registry.sh",
+          "labs/day-01/morning/README.md"
+        ],
+        "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
       }
     },
     {
@@ -197,7 +204,13 @@
       "lab": {
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/microservices/PREP_LAB.md",
-        "directory": "labs/cloudshop"
+        "directory": "labs/cloudshop",
+        "additional_paths": [
+          "labs/day-01/morning/am.sh",
+          "labs/day-01/morning/registry.sh",
+          "labs/day-01/morning/README.md"
+        ],
+        "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
       }
     },
     {
@@ -235,7 +248,13 @@
       "lab": {
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/registries/PREP_LAB.md",
-        "directory": "labs/cloudshop"
+        "directory": "labs/cloudshop",
+        "additional_paths": [
+          "labs/day-01/morning/am.sh",
+          "labs/day-01/morning/registry.sh",
+          "labs/day-01/morning/README.md"
+        ],
+        "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
       }
     },
     {

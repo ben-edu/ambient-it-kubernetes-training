@@ -15,7 +15,7 @@
  
 ## S18 — 10:09–10:16 — A et B
 [Montrer A, faire une démonstration, laisser chacun exécuter pull.]
-« Tapez docker pull python:3.12-slim-bookworm. Regardez les messages de téléchargement, ou les couches déjà présentes. Cela nous dit si Docker doit récupérer des données ou s'il peut réutiliser le cache. Ensuite, docker image ls python permet de voir l'image. Nous allons utiliser l'image CloudShop préparée, pas démarrer Python tout seul. Vérifiez avec la commande inspect du TP que cette image est disponible. Si elle manque, dites-le-moi : n'utilisez pas une autre version. »
+« Exécutez d'abord le garde am.sh start dans la fiche. S'il échoue, ne lancez rien. Puis tapez docker pull python:3.12-slim-bookworm. Regardez les messages de téléchargement, ou les couches déjà présentes. Cela nous dit si Docker doit récupérer des données ou s'il peut réutiliser le cache. Ensuite, docker image ls python permet de voir l'image. Nous allons utiliser l'image CloudShop préparée, pas démarrer Python tout seul. Vérifiez avec la commande inspect du TP que cette image est disponible. Si elle manque, dites-le-moi : n'utilisez pas une autre version. »
 [Si réseau indisponible : « Le pull n'a pas réussi ici ; nous utilisons l'image préparée. Ce n'est pas un téléchargement réussi. »]
 « Avant de lancer l'application, vérifions le nom et le port. docker ps -a montre aussi les conteneurs arrêtés ; ss indique les ports en écoute. Si un conteneur de ce nom existe, arrêtez-vous et signalez-le-moi. »
 [Montrer B ; vérifier absence de collision, exécuter run.]

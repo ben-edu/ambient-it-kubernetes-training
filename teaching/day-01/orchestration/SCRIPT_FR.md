@@ -3,7 +3,7 @@
 
 ## S35 — 13:30–13:33 (3 min)
 [0:00–0:40, reprendre après déjeuner ; montrer les deux serveurs.]
-« Rebonjour à tous. Ce matin, nous avons construit et lancé notre boutique CloudShop. Nous avons séparé le Catalogue et les Commandes, nous avons fait communiquer les conteneurs et nous avons publié des images. Nous n'allons pas changer d'application cet après-midi. Nous allons changer la manière de la gérer. »
+« Rebonjour à tous. Ce matin, nous avons construit et lancé notre boutique CloudShop. Nous avons séparé le Catalogue et les Commandes, fait communiquer les conteneurs et, si les exercices ont réussi, publié des images. Sinon, nous distinguons les étapes réalisées de celles qui restent à faire. Nous n'allons pas changer d'application cet après-midi. Nous allons changer la manière de la gérer. »
 [0:40–1:40, pointer les paniers, puis l'incident.]
 « Imaginez maintenant que la boutique fonctionne sur plusieurs machines. Une instance de Commandes s'arrête sur la deuxième machine. Qu'avons-nous fait ce matin lorsqu'un conteneur s'est arrêté ? »
 [Attendre 15–25 secondes. Solliciter une personne ; attendre sa réponse.]
@@ -58,7 +58,7 @@
 [0:00–0:45, afficher commande et distribuer fiche, sans résultat.]
 « Ouvrez votre terminal dans votre VM de formation. Nous allons uniquement lire l'état actuel, pas arrêter de conteneur et pas modifier le réseau. Utilisez la commande docker ps indiquée. Elle affiche les conteneurs en cours d'exécution. Regardez les colonnes IMAGE, STATUS et NAMES ; retrouvez vous-mêmes le conteneur Commandes parmi les lignes. »
 [0:45–2:15, laisser chacun exécuter. Circuler.]
-« Identifiez l'instance Commandes qui fonctionne, sans compter le monolithe ni les anciennes instances arrêtées. Notez le nombre et la version de son image. »
+« Identifiez l'instance Commandes qui fonctionne, sans compter le monolithe ni les anciennes instances arrêtées. Notez le nombre et le tag de son image : class-1.1 si notre scénario a réussi, la version applicative est 1.1. Les images golden prévues pour Kubernetes n'ont pas été remplacées. »
 [Si permission refusée, utiliser une session Docker prévue par le formateur ; si état différent, noter réel et demander aide. Ne pas recréer.]
 [2:15–3:45, faire calculer.]
 « Si je souhaite trois instances de Commandes de cette même version, combien en manque-t-il ? Écrivez votre réponse et dites quelles tâches restent à faire si ces instances doivent être réparties sur plusieurs nœuds. Vous n'avez pas à lancer les instances maintenant. »

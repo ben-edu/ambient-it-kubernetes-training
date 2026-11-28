@@ -10,3 +10,5 @@
 | S34 | 12:27–12:30 | Correction active : de la gestion manuelle à l'orchestration, question de transfert |
 [Script FR](SCRIPT_FR.md), [guide FA](GUIDE_FA.md), [TP](TP_FR.md), [corrigé](CORRECTION_FR.md), [PREP](PREP_LAB.md). SVG et aperçu à joindre. Les mesures historiques ne sont pas des résultats stagiaires ; aucune promesse de pull froid ni distribution k3d. Pas de création TLS/registry pendant le cours.
 [DRAFT] Six SVG originaux et [aperçu HTML autonome](../../assets/j1-am-06/preview.html). Premier rendu PDF inspecté en planche, six SVG et HTML identiques par SHA Git. Rendu final et modèle officiel à contrôler. S34 illustre un besoin, pas une architecture Kubernetes exacte.
+
+[C02] S30 registre préparé par VM après individualisation ; S31 monolithe golden 1.0 (label lab01/1.0 correct) ; S32 Commandes 1.1 est version applicative, tag class-1.1 dans TP, garde distant/local ; S34 retained avant PM. Les maquettes ne présentent pas de référence CLI contradictoire. Revue visuelle C04 ouverte.

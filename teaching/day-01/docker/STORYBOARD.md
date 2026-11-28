@@ -11,3 +11,5 @@
 [Script](SCRIPT_FR.md), [guide FA](GUIDE_FA.md), [TP apprenant](TP_FR.md), [corrigé distinct](CORRECTION_FR.md), [préparation lab](PREP_LAB.md), [aperçu](../../assets/j1-am-04/preview.html). Temps non mesurés. Le public pull Python est réellement observé sur ENV-01 ; la distribution CloudShop vers VM neuve reste ouverte, la voie de secours est une image préchargée/chargée et ne constitue pas un pull. CS-02 preuves complémentaires ouvertes : ne pas afficher la panne monolithe comme observée. Ne pas arrêter ENV-01 actif pour la rédaction. 
 
 [DRAFT] Six SVG originaux et aperçu autonome générés ; PDF de revue rendu et planche inspectée, espacement S19 corrigé. Aucun PPTX final, modèle officiel et revue formateur ouverts.
+
+[C02] S18 : am.sh start avant pull/run ; image monolithe locale contrôlée par lock DaaS et non ID ENV-01. Pull public tag mutable, base épinglée distincte. Maquettes restent conceptuelles ; C04 revue visuelle globale.

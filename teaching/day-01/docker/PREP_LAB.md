@@ -1,30 +1,15 @@
 # PREP — LAB-01 (hors classe)
-[DRAFT] VM de chaque stagiaire isolée, Docker opérationnel, shell Bash, curl, iproute2 (ss), droits Docker autorisés (équivalents à privilèges élevés sur daemon rootful), accès SSH si distant, ports 18080 et client 28080 libres. Pas de Docker sur production. Vérifier effectivement les quatre accès et la VM formateur avant la classe ; ces accès ne sont pas encore prouvés. Préparer les images cloudshop-monolith:1.0, cloudshop-catalogue:1.0, cloudshop-commandes:1.0 et :1.1, code préparé pour les TP suivants. Ne pas divulguer le dépôt privé ou credentials. 
-
+[PREPARED C02] Référence active [contrat DaaS](../../consolidation/C02_DAAS_CONTRACT.md). VM de chaque stagiaire isolée, Docker local version 29.10.0, Bash, curl, iproute2, groupe docker effectif (privilèges élevés), navigateur dans DaaS en priorité, SSH uniquement si validé. Pas de production. Vérifier l'accès réel de chaque inscrit et une VM formateur distincte ; capacité cible quatre apprenants, trois inscrits confirmés au 27/11, effectif final ouvert.
 ## Distribution
-[OBSERVED ENV-01] Pull public python:3.12-slim-bookworm 11.568s ; digest observé python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df. Pull applicatif via registre local authentifié testé avec cache uniquement (CS-07d). Adresse 127.0.0.1:15000 est locale à chaque VM ; ne pas supposer un registre partagé.
-[PROPOSAL] Pour LAB-01 faire le pull public réel, puis exécuter l'image monolithe préchargée. Pour préparer une archive depuis un hôte de lab validé : 
-```bash
-docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Architecture}}'
-docker save -o cloudshop-monolith-1.0.tar cloudshop-monolith:1.0
-sha256sum cloudshop-monolith-1.0.tar > cloudshop-monolith-1.0.tar.sha256
-```
-Transférer archive et empreinte par voie autorisée ; sur VM isolée, vérifier l'absence de tag conflictuel avant load :
-```bash
-sha256sum -c cloudshop-monolith-1.0.tar.sha256
-docker load -i cloudshop-monolith-1.0.tar
-docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Architecture}}'
-```
-ID attendu du prototype corrigé : sha256:7d02baff8247b8712e083210a929cdf4d19acfdf4cf130caea61b48fefbb18a3, amd64 ; ne pas confondre empreinte archive, image ID et digest manifeste. Les save/load sur VM neuve, distribution réelle et délais sont [OPEN], pas exécutés ici. Précharger également python:3.12-slim-bookworm si réseau indisponible ; signaler la substitution et ne pas simuler pull. Préparer les sources des trois Dockerfiles pour TP suivant ; aucune réinstallation Docker en classe.
- 
+Le master ENV03 possède le cache 19 images de l'ancienne préparation ; le pack complet et sa mise à niveau restent C03. Les quatre images CloudShop golden sont identifiées par le lock LOCAL de cette VM, pas par l'ID historique ENV-01. Ne pas refaire cache-daas-lab-images.sh, ne pas charger une archive par-dessus un tag golden, ne pas modifier versions.lock.json. Si image/lock manquant, STOP et restaurer/provisionner selon procédure approuvée. Pull public python:3.12-slim-bookworm en classe (tag mutable) distinct de la base épinglée déjà en cache ; recontrôler golden avant transition. Si réseau absent, montrer la base locale, noter NON PULL. [OBSERVED ENV-01] pull 11.568s, ancien ID monolithe corrigé sha256:7d02baff8247b8712e083210a929cdf4d19acfdf4cf130caea61b48fefbb18a3 ; valeurs historiques seulement, archive save/load non prouvée.
 ## Prévol
 ```bash
+bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" start
 docker version
 docker image inspect cloudshop-monolith:1.0 --format '{{.Id}} {{.Config.User}}'
 docker ps -a --filter 'name=^/cloudshop-monolith$'
 ss -lntH 'sport = :18080'
 ```
-Si nom ou port occupé, arrêter et examiner avec formateur, pas de suppression arbitraire. Sur VM stagiaire neuve, aucun conteneur de ce nom attendu. Vérifier que la sortie inspect correspond à l'artefact approuvé. Le TP ne doit pas être copié dans ENV-01 actuel (monolithe déjà présent). Si tunnel SSH utilisé, fournir aux stagiaires leur utilisateur/hôte/port réel et tester depuis le poste navigateur. Pas de nouveau port public.
- 
+Contrôles en lecture ; si collision, STOP. Le registre local PREP peut exister avec état vérifié, aucune application active, cluster absent. Les conteneurs ne sont créés que pendant CLASS. Vérifier navigateur Ubuntu DaaS ; tunnel facultatif après preuve SSH, aucun port public.
 ## Répétition ciblée
-Collecter CS-02 manquant : docker exec id, cat VERSION, inspect avant/après, stop et sortie curl 000/exit, start et health/commande 200, même ID ; mesurer temps de commandes et disponibilité séparément. Rester sur VM dédiée, ne pas relancer un test uniquement pour remplir une valeur secondaire. Laisser monolithe actif pour J1-AM-05. Aucun PASS ni dimensionnement supplémentaire à la rédaction.
+Collecter CS-02 manquant : exec id/VERSION, inspect avant/après, stop, curl 000/exit, start et health/commande 200, même ID ; distinguer durées des commandes et disponibilité. Laisser monolithe actif pour J1-AM-05. Aucun PASS ni dimensionnement nouveau.
