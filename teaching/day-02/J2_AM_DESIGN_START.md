@@ -4,7 +4,7 @@
 |---|---|---|
 | J2-AM-01 | 09:00–09:15 | [S75–S78](rappel/STORYBOARD.md), brouillon |
 | J2-AM-02 | 09:15–09:45 | [S79–S85](pods-labels/STORYBOARD.md), brouillon |
-| J2-AM-03 | 09:45–10:35 | À concevoir — ConfigMaps et Secrets fictifs |
+| J2-AM-03 | 09:45–10:35 | [S86–S95](configuration/STORYBOARD.md), brouillon |
 | J2-AM-04 | 10:35–11:25 | À concevoir — Services |
 | J2-AM-05 | 11:25–12:10 | À concevoir — Jobs, YAML, ReplicaSets, DaemonSets |
 | J2-AM-06 | 12:10–12:30 | À concevoir — Validation et correction |
@@ -14,4 +14,8 @@ J2-AM-01 : 10 min théorie / 5 min lecture seule apprenant prévues. J2-01 intro
 
 J2-AM-02 : 10 min théorie / 20 min TP prévues ; six ressources, selectors sur labels existants, inspection, logs, exec cat, comparaison Service/EndpointSlices. Aucun nouvel objet ni changement de label. État de sortie inchangé. J2-AM 45/210 min ; total 465/1260 min conçues en brouillon. Aucun PASS nouveau.
 
-**NEXT unique : conception détaillée J2-AM-03 à partir de S86 (09:45–10:35, ConfigMaps et Secrets fictifs, 15 min théorie / 35 min TP prévues, J2-03) ; réutiliser CloudShop 1 Catalogue/3 Commandes v1.0 et deux Services, vérifier les sources et tests de configuration existants avant de concevoir les changements ciblés, aucune donnée secrète réelle ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**
+[HISTORIQUE 28/11 — J2-AM-03 conçu, voir état actif.]
+
+J2-AM-03 : 15 min théorie / 35 min TP prévues, six ressources, ConfigMap A/B via env, Secret factice et probe env/volume, retour configuration initiale, nettoyage ciblé et ordre interne. Contrôles locaux documentés ; aucun PASS nouveau. J2-AM 95/210 min ; total 515/1260 min conçues en brouillon.
+
+**NEXT unique : conception détaillée J2-AM-04 à partir de S96 (10:35–11:25, ClusterIP, NodePort, LoadBalancer et Headless, 20 min théorie / 30 min TP prévues, J2-04/05) ; réutiliser CloudShop revenu à 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, tunnel Catalogue fermé ; vérifier les possibilités et limites réseau k3d/K3s/DaaS, privilégier exposition locale contrôlée, aucune publication Internet ni mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
