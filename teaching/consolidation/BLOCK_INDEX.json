@@ -10,7 +10,8 @@
     "Laboratory directory is entry point, not exhaustive dependency closure. No file in this index authorizes execution.",
     "J1-AM-01..03 theory: shared lab context, no invented technical exercise; opening correction integrated in private guide.",
     "No learner pack may include oral_fr, guide_fa, correction, teacher QCM bank or credentials.",
-    "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution."
+    "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution.",
+    "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md."
   ],
   "blocks": [
     {
@@ -446,7 +447,10 @@
       "lab": {
         "kind": "prepared_or_reused",
         "prep": "teaching/day-01/diagnostic-recovery/PREP_LAB.md",
-        "directory": "labs/day-01/recovery"
+        "directory": "labs/day-01/recovery",
+        "additional_paths": [
+          "labs/day-01/cluster/import_future.py"
+        ]
       }
     },
     {
@@ -1100,5 +1104,11 @@
         "directory": "labs/day-03/diagnostic"
       }
     }
-  ]
+  ],
+  "lab_pack": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "manifest": "delivery/lab-pack/MANIFEST.json",
+    "archive": "delivery/lab-pack/CloudShop-Lab-C03.zip",
+    "sha256": "b90edf1cca1dd764aeb34c37b0b3ffcd4e049ea493996451f28965f81ead41fa"
+  }
 }
