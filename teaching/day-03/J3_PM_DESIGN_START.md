@@ -6,7 +6,7 @@
 | J3-PM-02 | 14:15–15:00 | [S216–S224](prometheus/STORYBOARD.md), brouillon |
 | J3-PM-03 | 15:00–15:45 | [S225–S233](opentelemetry/STORYBOARD.md), brouillon |
 | J3-PM-04 | 15:45–16:20 | [S234–S240](grafana/STORYBOARD.md), brouillon |
-| J3-PM-05 | 16:20–17:00 | [S241–S248](diagnostic/STORYBOARD.md), sources en brouillon, rendu ouvert |
+| J3-PM-05 | 16:20–17:00 | [S241–S248](diagnostic/STORYBOARD.md), brouillon, contrôles locaux documentés |
 [OPEN] Dernier bloc QCM/satisfaction : horaire officiel automatique 16h signalé antérieurement, conflit avec TIMETABLE 16:20–17:00 à résoudre avant validation finale ; ne pas modifier silencieusement le canon.
 Entrée prévue : base J2 (CloudShop 1/3, services, Argo/GitOps R2, Fluentd existant 3 collectors/1 receiver scope cloudshop, tunnel fermé), J3-AM 3 Pods stockage test + 2 PostgreSQL Primary/Standby, 5 couples PVC/PV/7Gi demandés, 3 headless Services et quatre sessions réelles SESSION/VSESSION/SSESSION/DSESSION. Aucun nouvel outil de monitoring/tracing ajouté matin ; Metrics API possible. Ne pas réinstaller Fluentd, ni réutiliser manifeste historique incompatible, ni refaire baseline. Les preuves historiques ne sont pas un PASS du parcours classe. J1/J2/J3-AM conçus en brouillon, 1050/1260 min, 206 slides, 28 blocs. Répétition DaaS après confirmation snapshot/restauration selon HANDOFF. Aucun PASS nouveau.
 
@@ -30,3 +30,6 @@ Entrée prévue : base J2 (CloudShop 1/3, services, Argo/GitOps R2, Fluentd exis
 
 
 [DRAFT] J3-PM-05 sources conçues ; 210/210 min J3-PM, total 1260/1260 min, 248 slides sources, 33 blocs. Rendu, vérification locale, arbitrage et répétition ouverts. Aucun PASS nouveau. Voir [HANDOFF](../../HANDOFF.md).
+
+
+[DRAFT] J3-PM-05 rendu et contrôle local terminés, 8 slides S241–S248, 19/19 tests synthétiques ; conception initiale 3 jours 1260/1260 min, 248 slides, 33 blocs. Aucun PASS nouveau. Arbitrage cockpit/consolidation et répétition ouverts, voir [HANDOFF](../../HANDOFF.md) et [journal](../../tests/J3_PM05_DESIGN_2026-11-28.md).
