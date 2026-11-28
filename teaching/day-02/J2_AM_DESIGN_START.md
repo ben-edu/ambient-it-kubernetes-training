@@ -30,4 +30,6 @@ J2-AM-05 : 20 min théorie / 25 min TP prévues, six ressources, Job calcul fini
 
 J2-AM-06 : 9 min théorie / 11 min TP prévues, six ressources, validation formative, YAML/spec/status, endpoints, /info et commande simulée, correction et transition. Aucun PASS nouveau. J2-AM COMPLET EN BROUILLON S75–S119 ; 210/210 min (84 T/126 P prévues), total 630/1260 min conçues. État de sortie prévu : 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, aucun objet temporaire des TP, tunnel fermé, cluster et conteneurs AM conservés. Recontrôle à 13:30 ; aucun état réel présumé.
 
-**NEXT unique : conception détaillée J2-PM-01 à partir de S120 (13:30–14:10, installation guidée d’un gestionnaire de journaux distribués, 20 min théorie / 20 min TP prévues, J2-12) ; émargement 13:30 et recontrôle de CloudShop 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, tunnel fermé ; relire preuves ADV-04a et sources Fluentd, adapter la collecte au CloudShop réel et aux images DaaS, distinguer PREP/CLASS et J3, aucune mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
+[HISTORIQUE 28/11 — J2-PM-01 conçu, voir état actif.]
+
+Suite : [dossier J2-PM](J2_PM_DESIGN_START.md). Le prochain bloc actif est maintenu dans HANDOFF ; conserver la sortie prévue du matin.
