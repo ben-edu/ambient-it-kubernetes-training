@@ -84,3 +84,5 @@ Si première requête trop rapide, attendre deux secondes et réessayer une fois
 Référence image, ID avant/après, ports, total, log de commande, UID/GID, statut avant/pendant/après, interprétation en deux phrases. Bonus si avance : docker stats --no-stream cloudshop-monolith (un instantané, pas un maximum). 
 
 [C04a] Progression : une commande à la fois, puis observation. La garde et les formats d'inspection nécessaires restent dans la fiche, pas de longue commande projetée. `docker ps -a` montre aussi le registre PREP, qui n'est pas le monolithe. Les identifiants réels sont à relever ; aucune sortie ne doit être inventée.
+
+Fiche des options et commandes : [COMMANDS_AM_FR](../COMMANDS_AM_FR.md). Les contrôles de garde C02 restent obligatoires ; la fiche ne remplace pas l'ordre du TP.

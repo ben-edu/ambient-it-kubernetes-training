@@ -59,3 +59,5 @@ Chaque stagiaire donne une observation. Question de transfert : si plusieurs mac
 bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" retained
 ```
 Fermer les tunnels et le shell DOCKER_CONFIG dédié. Si garde échoue, STOP avant cluster. 
+
+Fiche des options et commandes : [COMMANDS_AM_FR](../COMMANDS_AM_FR.md). Les contrôles de garde C02 restent obligatoires ; la fiche ne remplace pas l'ordre du TP.

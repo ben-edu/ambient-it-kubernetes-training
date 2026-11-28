@@ -93,3 +93,5 @@ Si démarrage trop récent, attendre 2 secondes et réessayer une fois. Ne pas u
 bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" retained
 ```
 Ce contrôle vérifie les quatre références golden (et base/registry) et le contexte, pas la fonction métier. Les options -f, --platform, -t, --build-arg, --network, --network-alias, -p, -e, --pull=never et les formats d'inspection sont détaillés dans la fiche de référence ; ne pas recopier une mutation après erreur. `&&` exécute la commande suivante seulement si la précédente réussit ; une barre oblique inverse en fin de ligne prolonge la commande.
+
+Fiche des options et commandes : [COMMANDS_AM_FR](../COMMANDS_AM_FR.md). Les contrôles de garde C02 restent obligatoires ; la fiche ne remplace pas l'ordre du TP.

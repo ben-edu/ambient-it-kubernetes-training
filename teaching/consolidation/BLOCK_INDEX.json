@@ -11,7 +11,8 @@
     "J1-AM-01..03 theory: shared lab context, no invented technical exercise; opening correction integrated in private guide.",
     "No learner pack may include oral_fr, guide_fa, correction, teacher QCM bank or credentials.",
     "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution.",
-    "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md."
+    "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md.",
+    "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md."
   ],
   "blocks": [
     {
@@ -31,7 +32,15 @@
           "teaching/assets/j1-am-01/S01.svg",
           "teaching/assets/j1-am-01/S02.svg",
           "teaching/assets/j1-am-01/S03.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 1,
+            "last": 3
+          }
+        }
       },
       "oral_fr": "teaching/day-01/accueil/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/accueil/GUIDE_FA.md",
@@ -68,7 +77,15 @@
           "teaching/assets/j1-am-02/S06.svg",
           "teaching/assets/j1-am-02/S07.svg",
           "teaching/assets/j1-am-02/S08.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 4,
+            "last": 8
+          }
+        }
       },
       "oral_fr": "teaching/day-01/architecture/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/architecture/GUIDE_FA.md",
@@ -107,7 +124,15 @@
           "teaching/assets/j1-am-03/S13.svg",
           "teaching/assets/j1-am-03/S14.svg",
           "teaching/assets/j1-am-03/S15.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 9,
+            "last": 15
+          }
+        }
       },
       "oral_fr": "teaching/day-01/factors/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/factors/GUIDE_FA.md",
@@ -145,7 +170,15 @@
           "teaching/assets/j1-am-04/S19.svg",
           "teaching/assets/j1-am-04/S20.svg",
           "teaching/assets/j1-am-04/S21.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 16,
+            "last": 21
+          }
+        }
       },
       "oral_fr": "teaching/day-01/docker/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/docker/GUIDE_FA.md",
@@ -190,7 +223,15 @@
           "teaching/assets/j1-am-05/S26.svg",
           "teaching/assets/j1-am-05/S27.svg",
           "teaching/assets/j1-am-05/S28.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 22,
+            "last": 28
+          }
+        }
       },
       "oral_fr": "teaching/day-01/microservices/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/microservices/GUIDE_FA.md",
@@ -234,7 +275,15 @@
           "teaching/assets/j1-am-06/S32.svg",
           "teaching/assets/j1-am-06/S33.svg",
           "teaching/assets/j1-am-06/S34.svg"
-        ]
+        ],
+        "c04a_candidate": {
+          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+          "slides": {
+            "first": 29,
+            "last": 34
+          }
+        }
       },
       "oral_fr": "teaching/day-01/registries/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/registries/GUIDE_FA.md",

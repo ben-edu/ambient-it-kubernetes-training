@@ -31,3 +31,6 @@
 - k3d : https://k3d.io/stable/
 - Private registry imagePullSecrets : https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 - Kubernetes main docs : https://kubernetes.io/docs/
+
+## Vérification directe des originaux — 28/11/2026 (C04a)
+SRC-01 5 pages (08/09/2026), SHA256 `bdf05521af0a6d3b173413670596f5c09a80a628c8993a504e40ecf2a81f2954` ; SRC-02 8 pages (20/05/2025), SHA256 `024410f126e3d466420842f5fe1fb67bf30c84c86d3b605b348e492285131bd9` ; SRC-03 PPTX 61 slides, 9906000 × 6858000 EMU (13:9), SHA256 `04e97234c83d6e65bfc7fb82c40d070f6414307d28ab7c3c035ac564dbdd634c`. Pièces du mail SRC-01 téléchargées, PDF extraits, premières 8 slides du modèle rendues et examinées. Originaux et données personnelles non republiés. Mail Aurélia 27/11 : propre template autorisé, quatre premières slides du modèle en exemple ; slides pour relecture semaine du 30/11 ; QCM personnalisé ≥5 questions avec réponses, envoi automatique dernier jour à 16h, satisfaction avant fin ; émargements 9h/13h ; réponse prérequis au mail organisation environ 6 jours avant, incident >5 min contacter organisme. Trois inscrits confirmés, capacité 4, relance positionnement ; effectif final non garanti. Aucun mail envoyé. Voir audit C04a.
