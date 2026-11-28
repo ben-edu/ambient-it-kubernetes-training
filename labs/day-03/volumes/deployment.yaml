@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: volumes
+  namespace: cloudshop-volumes
+  labels:
+    training.cloudshop/sequence: j3-am-02
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      training.cloudshop/sequence: j3-am-02
+  template:
+    metadata:
+      labels:
+        training.cloudshop/sequence: j3-am-02
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: test
+          image: docker.io/library/cloudshop-catalogue:1.0
+          imagePullPolicy: Never
+          command: ["python", "-c", "import time; time.sleep(86400)"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            exec:
+              command: ["sh", "-ec", "test -w /data && test -w /temporaire"]
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 96Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: temporaire, mountPath: /temporaire}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data-volumes
+        - name: temporaire
+          emptyDir: {}
