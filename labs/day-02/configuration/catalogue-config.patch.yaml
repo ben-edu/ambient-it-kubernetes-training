@@ -1,0 +1,11 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: catalogue
+          env:
+            - name: SHOP_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: cloudshop-config
+                  key: SHOP_MESSAGE
