@@ -14,7 +14,8 @@
     "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md.",
     "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md.",
     "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration.",
-    "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending."
+    "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending.",
+    "C04c: restore immutable PM06 generator base c62c342f... at historical path; S74 revision retained separately build-c04b.py. Render revised candidate, not historical base, for delivery."
   ],
   "blocks": [
     {
@@ -519,9 +520,11 @@
         "kind": "pptx_svg_generator",
         "directory": "teaching/assets/j1-pm-06",
         "generators": [
-          "teaching/assets/j1-pm-06/build.py"
+          "teaching/assets/j1-pm-06/build-c04b.py"
         ],
-        "svg_sources": []
+        "svg_sources": [],
+        "base_immutable": "teaching/assets/j1-pm-06/build.py",
+        "base_git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
       },
       "oral_fr": "teaching/day-01/diagnostic-recovery/SCRIPT_FR.md",
       "guide_fa": "teaching/day-01/diagnostic-recovery/GUIDE_FA.md",
