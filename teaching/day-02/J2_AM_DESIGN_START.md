@@ -9,3 +9,5 @@
 | J2-AM-05 | 11:25–12:10 | À concevoir — Jobs, YAML, ReplicaSets, DaemonSets |
 | J2-AM-06 | 12:10–12:30 | À concevoir — Validation et correction |
 J2-AM-01 : 10 min théorie / 5 min lecture seule apprenant prévues. J2-01 introduit, approfondir en J2-AM-02. Six catégories de ressources présentes, lab commun réutilisé sans nouveau script. Aucun PASS nouveau. Voir [HANDOFF](../../HANDOFF.md). Émargement Digiforma 09h et 13h, pauses/temps réel à cadrer.
+
+**NEXT unique : conception détaillée J2-AM-02 à partir de S79 (09:15–09:45, Pods, interaction et Labels, 10 min théorie / 20 min TP prévues, J2-01/02/06) ; réutiliser l'état conforme observé en J2-AM-01, concevoir inspection et sélection ciblées sans altérer les selectors CloudShop ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**

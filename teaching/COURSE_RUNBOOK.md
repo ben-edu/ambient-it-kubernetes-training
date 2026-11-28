@@ -168,4 +168,8 @@ J1-PM-01 — [DRAFT 27/11/2026] S35–S39 (20 min, 15 théorie + 5 manipulation 
 
 
 [DRAFT 28/11/2026] [J1-PM-06 S69–S74](day-01/diagnostic-recovery/STORYBOARD.md) conçu, 25 min prévues ; six ressources et lab de récupération ciblée. Source visuelle native, exports PPTX/PDF/HTML vérifiés localement, 10 tests unitaires synthétiques, aucun test DaaS de ce parcours ni nouveau PASS. Jour 1 : 420/420 min conçues en brouillon, 163 T/257 P prévues ; 420/1260 min au total. Modèle officiel, consolidation AM→PM, distribution pack et répétition restent ouverts. Conserver 1 Catalogue/3 Commandes/2 Services et cluster à J2. Détails et preuves dans [HANDOFF](../HANDOFF.md).
-**NEXT unique : conception détaillée J2-AM-01 à partir de S75 (09:00–09:15, rappel de J1, objectifs J2, 10 min théorie / 5 min pratique prévues, J2-01) ; réutiliser l'état final J1-PM-06 sans reset ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**
+[HISTORIQUE 28/11 — J2-AM-01 conçu, voir suite.]
+
+
+[DRAFT 28/11/2026] [J2-AM-01 S75–S78](day-02/rappel/STORYBOARD.md) conçu : 15 min prévues ; six ressources, état hérité J1 contrôlé en lecture seule, aucun nouveau script lab. Générateur natif épinglé PM06, exports PPTX/PDF/HTML vérifiés localement. J2-AM 15/210 min, total 435/1260 min conçues en brouillon. Pas de PASS nouveau ; état réel, timing, modèle officiel et répétition ouverts. Garder cluster, 1 Catalogue/3 Commandes/2 Services ; pas de mutation VM.
+**NEXT unique : conception détaillée J2-AM-02 à partir de S79 (09:15–09:45, Pods, interaction et Labels, 10 min théorie / 20 min TP prévues, J2-01/02/06) ; réutiliser l'état conforme observé en J2-AM-01, concevoir inspection et sélection ciblées sans altérer les selectors CloudShop ; snapshot Pascal en attente selon dernier état enregistré, aucune mutation VM.**
