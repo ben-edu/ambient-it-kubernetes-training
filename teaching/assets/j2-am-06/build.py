@@ -43,7 +43,7 @@ header(119,'Corriger et préparer la suite','Expliquer avec vos observations ; c
 panel(); R(95,285,430,365,WHITE,BLUE,14,3); cap(105,300,410,'Configuration',30,BLUE); R(130,380,360,107,SKY,BLUE,10,2); cap(140,391,340,'A → B dans ConfigMap',25,BLUE); cap(140,440,340,'Et le Pod existant ?',25,INK); note(105,549,410,'Prédire et justifier')
 R(585,285,430,365,WHITE,TEAL,14,3); cap(595,300,410,'Contrôleurs',30,TEAL); cube(653,390,60,TEAL); cube(770,390,60,TEAL); cube(887,390,60,TEAL); cap(595,470,410,'3 réplicas = 3 nœuds ?',26,INK); note(595,549,410,'Comparer RS et DS')
 R(1075,285,430,365,WHITE,LINE,14,3); cap(1085,300,410,'Cet après-midi',30,BLUE); R(1120,376,340,122,INK,None,10); T(1140,387,300,38,'LOGS',30,WHITE,True,'left','Consolas'); L(1140,443,1435,443,MINT,3); L(1140,465,1378,465,MINT,3); cap(1085,529,410,'Versions · GitOps',27,INK)
-finish(119,'13:30 : émargement, journaux distribués ; garder CloudShop v1.0.')
+finish(119,'Émargement envoyé 13h ; reprise 13h30, garder CloudShop v1.0.')
 
 stem='J2-AM-06_S115-S119'; prs.core_properties.title='J2-AM-06 — Validation formative'; prs.core_properties.subject='Maquettes éditables ; SRC-03 non appliqué'; prs.save(out/(stem+'.pptx'))
 html='<!doctype html><html lang="fr"><meta charset="utf-8"><title>J2-AM-06</title><style>body{margin:0;background:#e8eff2;font:18px Arial}figure{max-width:1600px;margin:24px auto}svg{width:100%;height:auto;display:block}@media print{figure{margin:0;break-after:page}figure:last-child{break-after:auto}}</style>'+''.join('<figure>'+s+'</figure>' for s in svgs)+'</html>\n'

@@ -16,7 +16,7 @@ def agent(x,y,w,h):
  R(x,y,w,h,MINT,TEAL,12,2); cube(x+16,y+17,48,TEAL); T(x+78,y+7,w-90,38,'Fluentd',26,TEAL,True); T(x+78,y+45,w-90,30,'Collector',22,MUT)
 def receiver(x,y,w,h):
  R(x,y,w,h,SKY,BLUE,13,3); cube(x+22,y+22,58,BLUE); T(x+100,y+12,w-110,45,'Receiver',31,BLUE,True); T(x+100,y+59,w-110,40,'Fluentd',25,MUT)
-header(120,'Où sont les journaux de CloudShop ?','Émargement puis reprise : trois Pods illustrés parmi les quatre attendus.')
+header(120,'Où sont les journaux de CloudShop ?','Reprise 13h30 ; trois Pods illustrés parmi les quatre attendus.')
 panel();
 for i,n in enumerate(['Catalogue','Commandes A','Commandes B']):
  x=95+i*480; node(x,290,440,355,'Nœud logique (exemple)'); pod(x+24,366,205,172,n,c=BLUE if i==0 else TEAL); arrow(x+238,451,x+272,451,BLUE,3); log(x+282,390,125,124); cap(x+12,570,416,'stdout → fichier CRI',25,MUT)

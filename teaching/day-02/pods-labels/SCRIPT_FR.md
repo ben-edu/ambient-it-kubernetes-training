@@ -61,3 +61,5 @@
 [3–4 min : correction et transition.]
 « Quelles commandes avons-nous utilisées aujourd'hui ? Get pour la liste, describe pour les détails, logs pour les sorties de l'application et exec pour lancer une commande. Les labels nous ont permis de retrouver les Pods sans connaître tous leurs noms. Nous n'avons changé ni label ni Deployment. Vérifiez que Catalogue reste à un sur un et Commandes à trois sur trois. Gardez le cluster. Dans le bloc suivant, nous allons changer une configuration de manière déclarative, sans reconstruire l'image. »
 [Noter temps, vrais noms, versions, logs, états, écarts et compréhension. Aucun PASS nouveau avant répétition.]
+
+[C04c — S82–84] « Notez aussi l'UID du Pod par la commande ciblée de la fiche. Un nom ne suffit pas toujours à identifier un objet. Avant de lire les logs et la version, vérifiez que c'est toujours le même objet ; si l'UID change, nous notons une observation interrompue, pas un résultat fabriqué. » L'ajout d'un contrôle UID doit être chronométré. Aucun label d'un Pod géré modifié.

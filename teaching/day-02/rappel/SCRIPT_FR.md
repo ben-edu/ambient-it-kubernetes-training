@@ -33,3 +33,5 @@
 [4–5 min : correction rapide, pas de reprise destructive.]
 « Combien de Pods d'application voyez-vous ? Sur combien de nœuds sont-ils effectivement placés ? » [Quatre attendus ; répartition réelle à lire, aucune égalité imposée.] « Gardez cette liste : dans le prochain TP, nous allons apprendre à sélectionner et inspecter les Pods avec les labels. »
 [Consigner résultat réel, écart et durée ; ne pas compter l'émargement ou le plan B historique comme pratique. Aucune réussite pédagogique présumée.]
+
+[C04c — conduite S78] Faire exécuter le bloc de contrôle du fichier dédié (non symlink) et garde avant les requêtes. Expliquer « Nous reprenons notre fichier de la veille, nous n'en créons pas un autre. Si la garde échoue, nous restons sur le support, sans toucher un autre cluster. » Trois inscrits confirmés, recueillir une réponse par présent, pas quatre réponses fictives. Émargement reçu à 9h ; temps réel à relever.

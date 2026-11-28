@@ -9,3 +9,5 @@
 Visuels natifs originaux [générateur S75–S78](../../assets/j2-am-01/build.py), dépendance au générateur PM06 épinglé, illustrations non captures. S75 n'affiche pas l'accès externe Catalogue : seul le trajet interne est représenté. Les checks sont une représentation attendue ; aucune preuve de ce matin. S76 n'introduit pas de nouvelle charge. J2-01 introduit, approfondissement J2-AM-02. Modèle SRC-03 non appliqué.
 [Script](SCRIPT_FR.md) · [Guide](GUIDE_FA.md) · [TP](TP_FR.md) · [Correction](CORRECTION_FR.md) · [PREP](PREP_LAB.md) · [Lab](../../../labs/day-02/recap/README.md).
 Sources : [TIMETABLE](../../TIMETABLE.json), [K3D-05 historique](../../../tests/K3D_ENV01.md), [Pod](https://kubernetes.io/docs/concepts/workloads/pods/), [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), [Service](https://kubernetes.io/docs/concepts/services-networking/service/). Parcours exact non exécuté sur VM.
+
+[C04c] S78 contrôle fichier kubeconfig existant/non symlink puis guard avant appel API. Cache futur C03 vérifié en PREP ; aucune mutation pendant rappel. S75 3 inscrits confirmés/max4, émargement 9h reçu, mesurer temps administratif.

@@ -7,7 +7,7 @@ export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-02/logging
 bash guard-start.sh
 ```
-Le garde vérifie état CloudShop, absence objets précédents et namespace logging, port tunnel libre, image Fluentd présente dans les trois nodes, fichiers CRI réels des quatre Pods. Relever snapshot et chemins/nœuds. Le garde ne valide pas toute l'isolation ; attendre accord explicite du formateur. En cas d'erreur STOP, garder sortie, aucune mutation.
+Le garde vérifie état CloudShop, absence objets précédents et namespace logging, port tunnel libre, image Fluentd présente dans les trois nodes, fichiers CRI réels des quatre Pods. Relever snapshot et chemins/nœuds. Le garde ne valide pas toute l'isolation ; attendre accord explicite du formateur et preuve de la fiche réseau. Le hostPath monte l'ensemble /var/log/pods en lecture seule : les globs limitent la collecte configurée, non les droits de lecture du processus root. Aucun vrai log/secret ou charge étrangère sur la VM. Si isolation non prouvée, pas de create, pas de preuve distribuée ; analyser YAML et historique seulement. En cas d'erreur STOP, garder sortie, aucune mutation.
 ## 2 — Installation (S125, 5 min)
 ```bash
 cat fluentd.yaml
@@ -34,7 +34,7 @@ kubectl get pods,svc -n cloudshop-logging -o wide
 kubectl get deployments,pods,svc -n cloudshop
 kubectl top pods -n cloudshop-logging
 ```
-Top est facultatif si metrics indisponible ; noter erreur/absence, pas d'installation supplémentaire. Comparer à l'état initial, relever résultat métier et écarts. Garder tous les objets logging, cluster, CloudShop 1 Catalogue/3 Commandes v1.0 et tunnel fermé. Ne pas supprimer le namespace.
+Top est facultatif si metrics indisponible ; noter erreur/absence, pas d'installation supplémentaire. Comparer à l'état initial, relever résultat métier et écarts. Garder tous les objets logging conformes, cluster, CloudShop 1 Catalogue/3 Commandes v1.0 et tunnel fermé. Ne pas supprimer le namespace. Si installation absente/partielle, signaler un blocage du parcours nominal : le contrôle S161 et l'entrée J3 exigent la structure Fluentd conforme ; ne pas prétendre que le plan B théorique prépare J3.
 ## Fiche d'observation
 | Observation | Valeur constatée |
 |---|---|

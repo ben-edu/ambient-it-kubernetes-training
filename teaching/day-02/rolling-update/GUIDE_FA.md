@@ -39,3 +39,5 @@ state 1.0 + guard configuration و اگر logging سالم logs 1.0. compare bas
 
 ## طرح جایگزین
 اگر cache/guard/strategy نامعتبر یا target revision نامطمئن، هیچ mutation. مطالعه YAML و code و history در مقصد تاییدشده، شواهد Docker با برچسب. اگر update ناقص، روی Deployment واقعی و RS شناخته‌شده diagnosis (describe, logs, events, image)؛ فقط مدرس بعد از بررسی UID/template قبلی و اجازه می‌تواند undo مشخص یا set image1.0 را به عنوان recovery محدود انجام دهد؛ نه اجرای کور guard nominal که state1.1 را لازم دارد. اگر identity یا template نامعلوم هیچ تغییر. بعد از هر recovery state1.0 و guard و business، باقی‌مانده خطا ثبت. هیچ تغییر firewall, taint, policy, namespace، image cache یا داده. ۴۵ دقیقه عملی شامل دو پنجره و waits و logs نیازمند اندازه‌گیری؛ قالب رسمی، اجرای DaaS و oral باز.
+
+[C04c] اگر mktemp خطا داد، توقف؛ tee نباید به مسیر ناخواسته /update.log بنویسد. پیش از شروع C مقصد و UID و state در B بررسی شود، بعد از شروع نمونه‌گیری زمان صرف گارد طولانی نکن. ۹۰ ثانیه نمونه‌گیری و timeout rollout ۱۲۰ ثانیه یک بازه کامل را تضمین نمی‌کنند. بازه زمانی و خطا و پایان نمونه‌ها را جدا ثبت کن. نبود ساختار Fluentd مانع gate روز سوم است؛ حتی rollback صحیح این شرط را حل نمی‌کند.

@@ -62,7 +62,7 @@ Notre petit agent affiche son nom de nœud, reçu grâce au Downward API, puis r
 [0–1 min : prédire et montrer cible.]
 « Avant d'exécuter, vérifiez le résultat rs1 et le nom du contrôleur : lab-workers. Ne sélectionnez pas le ReplicaSet de Commandes. Nous allons changer une consigne, pas fabriquer manuellement deux Pods. »
 [1–3 min : scale, attendre.]
-« Tapez kubectl scale rs/lab-workers -n cloudshop --replicas=3. Rs est l'abréviation de ReplicaSet ; --replicas demande trois. Attendez la valeur trois de readyReplicas. Si la convergence dépasse le délai, ne répétez pas la commande. Lancez bash check.sh rs3. Ce script compare la consigne, la génération observée, le nombre de Pods prêts et leur propriétaire. »
+« Relisez l'UID de lab-workers et comparez à votre note. Exécutez la commande exacte de la fiche avec --current-replicas=1 et --replicas=3. Rs est l'abréviation de ReplicaSet ; la première option exige une consigne à un et la seconde demande trois. La forme courte de la slide explique la mutation, ne la lancez pas en plus. Attendez la valeur trois de readyReplicas. Si la convergence dépasse le délai, ne répétez pas la commande. Lancez bash check.sh rs3. Ce script compare la consigne, la génération observée, le nombre de Pods prêts et leur propriétaire. »
 [3–5 min : afficher placement et comparer.]
 « Regardez les noms et les nœuds affichés. L'UID du ReplicaSet doit rester le même que tout à l'heure. Vous pouvez voir plusieurs Pods sur un seul nœud. Notez la distribution réelle, sans inventer une répartition équilibrée. Les trois Pods de Commandes existaient déjà et n'ont pas été ciblés par notre commande. Pourquoi garder un Deployment pour une application durable ? » [Mises à jour et gestion déclarative de ReplicaSets.] « Voyons maintenant le placement par nœud. »
 
@@ -82,3 +82,5 @@ Notre petit agent affiche son nom de nœud, reçu grâce au Downward API, puis r
 [3–5 min : vérifier et résumer.]
 « Le script contrôle ensuite l'absence des objets du TP, relance la garde CloudShop et le test d'ordre interne. Comparez les snapshots : noms, UID, adresses et états. Attendu : un Catalogue, trois Commandes, les deux Services ClusterIP, une commande simulée HTTP 200, total 5000 centimes, version 1.0. Relevez les résultats réels. Nous gardons le cluster. Pour conclure : un Job vise un travail terminé, un ReplicaSet maintient une quantité, un DaemonSet vise une instance par nœud éligible. Nous allons vérifier maintenant si vous savez choisir l'objet et expliquer le résultat sans simplement réciter une commande. »
 [Consigner chaque critère et durée réelle. Aucun résultat de classe présumé ; si nettoyage incomplet, diagnostic avant toute autre mutation.]
+
+[C04c] Le Job de calcul est volontairement court ; le résultat exact et la condition Complete prouvent le traitement fini, non une capacité de calcul intensif ni une exécution exactement une fois. Le DS de test ne collecte pas de vrais logs ; J2-PM-01 introduit Fluentd.

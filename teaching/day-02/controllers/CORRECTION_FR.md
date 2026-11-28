@@ -23,3 +23,5 @@
 Contrôles successifs et non atomiques ; l'UID relu avant delete n'est pas une précondition atomique de l'API. Pas d'autre acteur modifiant les ressources dans la VM dédiée. Si identité douteuse, aucun delete. Les manifestes n'offrent pas une isolation réseau ou une sécurité totale ; aucune exposition prévue.
 ## Preuves et évaluation
 Date, VM, commit, nœuds et ressources, snapshot de départ/fin, UID des objets, sorties wait, Job/code/log, RS before/after, DS par nœud/logs, ordre final, durées et incident. Évaluer chaque critère séparément ; aucune preuve historique (K3D-01b/04/05 ou ADV-04a) ni test synthétique ne valide ce parcours exact. Si pas de création réelle, expliquer concept, lecture des objets existants uniquement sur destination vérifiée ; couverture TP PARTIAL. Rejouer sur DaaS et mesurer 25 min, maîtrise FR, double gate. Aucun PASS nouveau.
+
+[C04c] S112 commande exacte avec --current-replicas=1, UID de création relu avant mutation ; forme courte slide non à exécuter en plus. Si précondition/UID invalide STOP. Job : succès d'un calcul borné, pas mesure de capacité ni promesse exactly-once.

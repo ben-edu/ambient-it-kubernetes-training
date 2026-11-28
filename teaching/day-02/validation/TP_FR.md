@@ -2,7 +2,7 @@
 [DRAFT] 12:10–12:30. VM dédiée, terminal B, tunnel A fermé. Évaluation formative : lire, prévoir, vérifier et expliquer. Ne créer, modifier ou supprimer aucun objet Kubernetes. Une commande simulée non persistée est prévue ; aucune commande de vente réelle. En cas d'écart STOP, garder la sortie et demander aide. Ne pas consulter le corrigé avant restitution.
 
 ## 0 — Prédiction (S115, 4 min)
-Le fichier initial de Commandes contient replicas: 1. Le cluster devrait maintenant avoir trois réplicas. Que risquerait une réapplication du fichier initial ? Comment vérifier consigne et état sans modifier le cluster ? Écrire une réponse avant la manipulation.
+Le fichier initial de Commandes contient replicas: 1. Le cluster devrait maintenant avoir trois réplicas. Que risquerait une réapplication du fichier initial (qui contient une consigne différente) ? Comment vérifier consigne et état sans modifier le cluster ? Écrire une réponse avant la manipulation.
 
 ## 1 — Vérifier l'état de départ (S116, 3 min)
 Si nouveau terminal, export KUBECONFIG="$HOME/.cloudshop-kubeconfig".
@@ -39,7 +39,7 @@ bash ../../day-01/deploy/check-order.sh
 Le premier script lit /info dans Catalogue et relève version, instance et message ; le second teste le DNS interne et le scénario métier simulé. Noter résultats réels : message, version, DNS_COMMANDES, PRODUCTS, HTTP, total_cents, order_version, order_instance. Comparer DNS et instance aux relevés précédents. Si erreur ou résultat incohérent, STOP. Pas de test navigateur, pas de relance manuelle aveugle. Une commande nominale ne prouve pas une disponibilité continue.
 
 ## 4 — Restitution (S119, 5 min)
-Expliquer le risque du fichier initial, la différence ClusterIP/Headless, la modification ConfigMap A→B dans une variable d'environnement, base64, Job/RS/DS. Le formateur corrige après les réponses. Relever une notion à consolider. Garder les ressources du cluster et les fichiers, tunnel fermé. Reprise 13:30, contrôle réel avant prochaine mutation.
+Expliquer le risque du fichier initial, la différence ClusterIP/Headless, la modification ConfigMap A→B dans une variable d'environnement, base64, Job/RS/DS. Le formateur corrige après les réponses. Relever une notion à consolider. Garder les ressources du cluster et les fichiers, tunnel fermé. Reprise 13:30, contrôle réel avant prochaine mutation. Émargement Digiforma envoyé à 13h, reprise à 13:30 ; ne pas compter l'administration comme TP. Aucun import des images caché pendant pause.
 
 ## Fiche d'observation (à remplir)
 | Observation | Valeur constatée / explication |

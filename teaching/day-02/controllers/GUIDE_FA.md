@@ -20,7 +20,7 @@ DaemonSet روی نودهای واجد شرایط یک Pod هدف می‌گیر�
 cat replicaset.yaml و replicas:1، matchLabels، template؛ read UID در زمان ایجاد. kubectl wait --for=jsonpath='{.status.readyReplicas}'=1 یعنی تا مقدار فیلد status برابر ۱ صبر کن، timeout=60s؛ check.sh rs1 صحت نسل مشاهده شده، count و owner را بررسی می‌کند. Ready در فرآیند sleep فقط حالت آماده Pod است، نه سلامت برنامه واقعی. -l فقط فیلتر label؛ -o wide نام نود را نمایش می‌دهد. اگر Pod Pending است، diagnosis image/scheduling/events.
 
 ## S112 — ۵ دقیقه
-فقط پس از rs1 صحیح و هدف lab-workers، scale rs/lab-workers -n cloudshop --replicas=3؛ RS گسترش پیدا می‌کند و دو Pod اضافه انتظار می‌رود. دوباره wait و check.sh rs3؛ UID کنترلر همان و count=3؛ نام/Node واقعی را ثبت کن. امکان قرار گرفتن همه روی یک Node وجود دارد؛ هیچ anti-affinity اضافه نکرده‌ایم. افزایش replica الزاماً بیشتر شدن توان در یک VM نیست. هیچ تغییر Commandes واقعی.
+فقط پس از rs1 صحیح و هدف lab-workers، scale rs/lab-workers -n cloudshop --current-replicas=1 --replicas=3؛ RS گسترش پیدا می‌کند و دو Pod اضافه انتظار می‌رود. دوباره wait و check.sh rs3؛ UID کنترلر همان و count=3؛ نام/Node واقعی را ثبت کن. امکان قرار گرفتن همه روی یک Node وجود دارد؛ هیچ anti-affinity اضافه نکرده‌ایم. افزایش replica الزاماً بیشتر شدن توان در یک VM نیست. هیچ تغییر Commandes واقعی.
 
 ## S113 — ۵ دقیقه
 cat daemonset.yaml: nodeSelector linux، matchLabels=daemon، template بدون app. env.valueFrom.fieldRef.fieldPath=spec.nodeName از مشخصات خود Pod مقدار می‌خواند. عدم hostPath، hostNetwork، hostPort، privilege و Service. create و UID، rollout status ds/lab-agents --timeout=90s؛ check.sh ds دوباره guard نودها، desired/current/updated/ready=3 و one per node با owner UID و log AGENT_NODE را کنترل می‌کند. اگر خطا، بررسی describe ds/pods و taint/selector/resources؛ هیچ تغییر node یا نصب agent واقعی. ارتباط این مفهوم با Fluentd بخش بعدی.
@@ -30,3 +30,5 @@ cat daemonset.yaml: nodeSelector linux، matchLabels=daemon، template بدون 
 
 ## طرح جایگزین و ارزیابی
 اگر guard نامعتبر یا node شرط سخت ندارد، هیچ mutation. در مقصد تاییدشده فقط get jobs,ds,rs در kube-system و cloudshop و مشاهده فایل‌های YAML؛ شواهد تاریخی با برچسب، نه PASS. اگر تمرین بخشی انجام شده، بازگشت هدفمند و ثبت PARTIAL/FAIL. معیارهای مستقل: انتخاب کنترلر، خواندن YAML، نتیجه Job، owner/count RS و تغییر 1→3، پوشش Node DS، حفظ CloudShop و زمان. زمان ۲۵ دقیقه شامل انتظارها و cleanup باید واقعی سنجیده شود؛ در صورت عدم امکان زمان‌بندی را اصلاح کنیم، نه حذف کنترل امنیتی. هیچ PASS جدید، تست واقعی و تسلط FR و قالب رسمی باز است.
+
+[C04c] پیش از scale UID را با زمان ایجاد مقایسه کن. پیش‌شرط تعداد ۱ الزامی است؛ به جای مالکیت یا ایزولاسیون نیست. Job کوتاه فقط الگوی batch است نه تست ظرفیت سنگین؛ DS آزمایشی فقط نام نود را نشان می‌دهد، Fluentd واقعی مرحله بعدی.

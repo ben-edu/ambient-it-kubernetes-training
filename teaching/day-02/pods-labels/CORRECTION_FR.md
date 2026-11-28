@@ -20,3 +20,5 @@
 | Temps dépassé | présenter schéma ou preuve historique identifiée et noter TP incomplet ; ne pas compter comme résultat du stagiaire |
 ## Critères et preuve
 Relever date/VM/commit, noms/nœuds, prédiction/résultat des selectors, describe, logs expurgés, version lue, IP/conditions, état final, durée et incidents. Une absence de log réel n'est pas une preuve de lecture interprétée ; noter PARTIAL selon critère. K3D-02/05 [historiques](../../../tests/K3D_ENV01.md) soutiennent l'état et la récupération de J1, pas ce déroulé précis. Les logs/exec ne prouvent pas la disponibilité métier. Critères indépendants : sélection exacte, diagnostic et interprétation, lecture version, correspondance endpoints, état préservé, compréhension orale ; aucun PASS nouveau avant répétition.
+
+[C04c] UID de S82 attendu identique avant S83/S84 ; si objet remplacé, comparaison non contrôlée, noter PARTIAL et ne pas lire un Pod différent sans nouvel exercice explicite. Aucun label géré modifié.

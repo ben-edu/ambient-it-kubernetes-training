@@ -23,3 +23,5 @@ Le formateur note une preuve et une action de consolidation pour chaque difficul
 - Temps insuffisant : noter résultats et durées, faire correction conceptuelle avec YAML source ou preuves historiques identifiées, marquer PARTIAL/non observé. Aucune mutation PM si état non confirmé.
 ## Preuves et transition
 Date/VM/commit, temps réel, snapshot et noms/UID/IP, observations, réponses formatives, écarts et action corrective. Conserver cluster, conteneurs Docker AM et fichiers, tunnel fermé. À 13:30 émargement et nouveau contrôle avant logs distribués. Aucun PASS nouveau ni validation pédagogique présumée. Ne pas archiver valeurs sensibles ni identité des stagiaires dans Git.
+
+[C04c] En parcours Services réduit, connaissance conceptuelle et TP non réalisé restent deux critères séparés. Envoi émargement 13h, reprise 13h30 ; aucune mutation pendant pause. Relecture état et preuve métier avant logging.

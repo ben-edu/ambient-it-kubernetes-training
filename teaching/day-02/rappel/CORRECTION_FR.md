@@ -16,3 +16,5 @@
 Ne pas relancer recovery/delete/scale/apply pour faire disparaître un symptôme. Pas de changement RBAC, réseau ou kubeconfig persistant.
 ## Preuve et évaluation
 Relevé date/VM/commit, noms et nombres, READY/STATUS/restarts, Services, nœuds, temps, écarts, questions orales. Distinguer succès de lecture, état conforme et preuve métier non réalisée. L'historique [K3D-05](../../../tests/K3D_ENV01.md) soutient la réconciliation J1, pas l'état réel au début J2. Critères : 1) garde correcte ; 2) état cible observé ; 3) interprétation Pod/Container/Node/Service ; 4) résultat réel enregistré. Aucun PASS nouveau sans exécution ; pas de pratique fictive en plan B.
+
+[C04c] Aucun nouvel export de credentials, seulement sélection du fichier existant et contrôle non symlink. Vérifier preuve PREP C03 hors de ce TP. Le rappel ne valide ni HPA ni cache futur ni métier.

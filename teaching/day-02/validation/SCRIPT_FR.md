@@ -43,3 +43,5 @@
 [Marquer acquis/à consolider/non observé pour les compétences, demander une reformulation si nécessaire. Si écart technique, le noter séparément ; aucune preuve inventée.]
 [4–5 min : transition et consignes.]
 « Cet après-midi, nous utiliserons ce que nous avons appris sur les DaemonSets pour comprendre les journaux distribués, puis nous changerons la version de notre application et nous verrons GitOps. Gardez le cluster, les fichiers et les conteneurs de la première journée ; ne fermez pas la VM et ne supprimez rien. Le tunnel Catalogue reste fermé. Conservez vos relevés et vos questions. Nous reprendrons à 13 h 30 avec l'émargement et un contrôle de l'état réel. Si une anomalie est encore ouverte, nous la traiterons avant toute nouvelle mutation. Bon appétit, et à tout à l'heure. »
+
+[C04c, S119] « Les feuilles Digiforma sont envoyées à treize heures ; nous reprenons le cours à treize heures trente. Gardez notre état, aucune installation pendant la pause. » Si l'exercice de services est réduit, évaluer la prédiction comme concept seulement, pas les preuves NodePort/Headless.

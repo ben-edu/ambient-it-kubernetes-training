@@ -55,7 +55,7 @@ cmd('kubectl create -f job.yaml'); R(65,375,1470,337,PALE,LINE,20); file(95,410,
 header(111,'À vous : créer un ReplicaSet','Un Pod de test, indépendant des Deployments CloudShop.','TP')
 cmd('kubectl create -f replicaset.yaml'); R(65,375,1470,337,PALE,LINE,20); controller(95,440,525,135,'ReplicaSet autonome','replicas : 1'); arrow(630,507,820,507); pod(832,430,395,177,'Worker lab'); cap(92,625,1400,'bash check.sh rs1  ·  selector dédié  ·  aucun Service',26,MUT); finish(111,'Observer le propriétaire et le nombre de Pods prêts.')
 
-header(112,'À vous : passer de 1 à 3 réplicas','Changer la consigne du ReplicaSet de test, pas celle de CloudShop.','TP')
+header(112,'À vous : passer de 1 à 3 réplicas','Précondition et commande exacte dans le TP ; CloudShop inchangé.','TP')
 cmd('kubectl scale rs/lab-workers -n cloudshop --replicas=3'); R(65,375,1470,337,PALE,LINE,20); pod(94,447,302,163,'Avant : 1'); arrow(410,530,561,530,BLUE)
 for i in range(3): pod(576+i*305,447,285,163,'Après : '+str(i+1))
 cap(92,643,1416,'bash check.sh rs3  ·  trois Pods prêts attendus',26,MUT); finish(112,'Le nombre de réplicas ne garantit pas la répartition sur trois nœuds.')

@@ -15,3 +15,5 @@ Bash -n, compile Python, ast.parse probe, PyYAML deux documents, contrôles sour
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04c] Vérifier isolation avec fiche C04C_NETWORK_GATE, accès HTTPS VM ET repo-server, absence de credentials hérités (config/env/agent), pas de contournement TLS, C03 cache verify avant installation. En cas de coupure Internet, mode concept/diff/historique, pas de déclaration auto-sync réussie ; scénario Git local complet non conçu. En C05 mesurer installation et waits (2×180s), R1/R2/drift et temps de réconciliation. Aucun nouveau push, ni accès UI Argo. Conserver SESSION exacte pour J3 et distinguer RELEASE_SESSION. Si Fluentd absent, gate J3 bloquée.

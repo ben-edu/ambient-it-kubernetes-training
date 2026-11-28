@@ -15,7 +15,8 @@
     "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md.",
     "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration.",
     "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending.",
-    "C04c: restore immutable PM06 generator base c62c342f... at historical path; S74 revision retained separately build-c04b.py. Render revised candidate, not historical base, for delivery."
+    "C04c: restore immutable PM06 generator base c62c342f... at historical path; S74 revision retained separately build-c04b.py. Render revised candidate, not historical base, for delivery.",
+    "C04c J2 documentary review: 11 blocks, 17 official entries; S90/S112/S119/S120 source corrections, render pending; restored exact PM06 base, J2/J3 pin check; network and continuity gates separate."
   ],
   "blocks": [
     {
@@ -579,6 +580,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/rappel/PREP_LAB.md",
         "directory": "labs/day-02/recap"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -610,6 +616,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/pods-labels/PREP_LAB.md",
         "directory": "labs/day-02/pods-labels"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -641,6 +652,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/configuration/PREP_LAB.md",
         "directory": "labs/day-02/configuration"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04c source revision, rendering pending"
       }
     },
     {
@@ -672,6 +689,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/services/PREP_LAB.md",
         "directory": "labs/day-02/services"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "network_gate": "teaching/consolidation/C04C_NETWORK_GATE.md"
       }
     },
     {
@@ -703,6 +726,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/controllers/PREP_LAB.md",
         "directory": "labs/day-02/controllers"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04c source revision, rendering pending"
       }
     },
     {
@@ -734,6 +763,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/validation/PREP_LAB.md",
         "directory": "labs/day-02/validation"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04c source revision, rendering pending"
       }
     },
     {
@@ -765,6 +800,13 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/logging/PREP_LAB.md",
         "directory": "labs/day-02/logging"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04c source revision, rendering pending",
+        "network_gate": "teaching/consolidation/C04C_NETWORK_GATE.md"
       }
     },
     {
@@ -796,6 +838,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/rolling-update/PREP_LAB.md",
         "directory": "labs/day-02/rolling-update"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -827,6 +874,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/releases/PREP_LAB.md",
         "directory": "labs/day-02/releases"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -858,6 +910,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/gitops/PREP_LAB.md",
         "directory": "labs/day-02/gitops/classroom"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "network_gate": "teaching/consolidation/C04C_NETWORK_GATE.md"
       }
     },
     {
@@ -889,6 +947,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-02/day-end/PREP_LAB.md",
         "directory": "labs/day-02/day-end"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04C_J2_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {

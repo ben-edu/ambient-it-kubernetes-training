@@ -1,14 +1,19 @@
 # TP apprenant — GitOps avec Argo CD (S152–S158)
-[DRAFT] 16:10–16:45, VM dédiée isolée, terminal B, tunnel A fermé. Aucun token/clé Git ni écriture vers GitHub. Images Argo mises en cache et importées hors classe. Ne modifier ni les Deployments ni les Services de cloudshop. Ne pas publier Argo CD ; ne pas lire ses secrets. En cas d'écart : STOP, conserver SESSION et sorties, appeler formateur ; pas de réinstallation/patch répété/force/reset.
+[DRAFT] 16:10–16:45, VM dédiée isolée, terminal B, tunnel A fermé. Aucun token/clé Git ni écriture vers GitHub. Clone et repo-server nécessitent HTTPS sortant réel ; images préchargées ne signifient pas GitOps hors ligne. Images Argo mises en cache et importées hors classe. Ne modifier ni les Deployments ni les Services de cloudshop. Ne pas publier Argo CD ; ne pas lire ses secrets. En cas d'écart : STOP, conserver SESSION et sorties, appeler formateur ; pas de réinstallation/patch répété/force/reset.
 R1 = 70d6dfd50ce2437d1be3be759346b0ee83a65740 (replicas 1) ; R2 = fa39c7a08d0a5ac2ea51ff85a2d1a85650e31241 (replicas 2). Deux commits existants, pas de push pendant le TP.
 
 ## 1 — Contrôler et préparer (S152, 5 min)
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-02/gitops/classroom
-SESSION=$(mktemp -d "$HOME/gitops.XXXXXX")
-printf '%s\n' "$SESSION"
+SESSION=$(mktemp -d "$HOME/gitops.XXXXXX") && printf '%s\n' "$SESSION"
+```
+STOP si le dossier n'a pas été créé ; conserver le chemin RELEASE_SESSION et ses preuves. Vérifier kubeconfig existant/non symlink. Puis :
+```bash
 bash gitops.sh start "$SESSION"
+```
+STOP si erreur ou absence GITOPS_START_OK. Seulement après succès :
+```bash
 MANIFEST="$SESSION/argocd-offline.yaml"
 ```
 mktemp crée un dossier privé ; garder SESSION et MANIFEST dans B. Start contrôle la base et l'absence des objets du TP, vérifie le cache et le manifeste, clone le dépôt public sans checkout, contrôle les deux blobs et affiche git diff ; prépare la copie locale Never et enregistre snapshot. Prédire la modification visible dans le diff. Attendre GITOPS_START_OK avant mutation. 
@@ -19,7 +24,7 @@ git -C "$SESSION/repo" diff 70d6dfd50ce2437d1be3be759346b0ee83a65740 fa39c7a08d0
 -C sélectionne le répertoire du clone ; log affiche l'historique local, diff compare exactement deux commits et le chemin après --. Ne pas choisir main à la place du SHA.
 
 ## 2 — Installer Argo CD (S153, 5 min)
-Après accord formateur et garde conforme, relever heure UTC :
+Après accord formateur, garde conforme et absence de collision, contrôler copie MANIFEST de la SESSION (fichier régulier, non symlink) et vérifier que l'isolation autorise l'installation cluster-wide. Relever heure UTC :
 ```bash
 date -u +%FT%TZ
 kubectl create namespace argocd
@@ -30,7 +35,7 @@ bash gitops.sh ready "$SESSION"
 kubectl get pods,svc -n argocd -o wide
 date -u +%FT%TZ
 ```
---server-side applique le manifeste déclaratif via l'API avec gestion des champs ; pas de --force-conflicts. Le fichier local vérifié est dérivé du manifeste officiel, images Never. wait --for condition=Available attend tous les Deployments du namespace ; rollout status attend le StatefulSet. Relever noms, nombre, nodes, états, types des Services et durée réelle. Si une installation partielle ou timeout, STOP, ne pas refaire apply. Aucun accès UI ni port publié. 
+--server-side applique le manifeste déclaratif via l'API avec gestion des champs ; pas de --force-conflicts. Le fichier local vérifié est dérivé du manifeste officiel, images Never. wait --for condition=Available attend tous les Deployments du namespace ; rollout status attend le StatefulSet. Relever noms, nombre, nodes, états, types des Services et durée réelle. Les deux attentes 180s sont distinctes : le créneau de 5 min n'est pas garanti, mesurer sans couper les contrôles. Si une installation partielle ou timeout, STOP, ne pas refaire apply. Aucun accès UI ni port publié. 
 
 ## 3 — Déclarer le projet et l'Application (S154, 5 min)
 ```bash
@@ -82,7 +87,7 @@ kubectl get deploy,pods,svc -n cloudshop-gitops
 kubectl get pods,svc -n argocd
 kubectl get pods,svc -n cloudshop-logging -o wide
 ```
-Comparer état réel et baseline, contrat métier dans les deux namespaces, état Fluentd. Conserver Argo CD et Application R2, cluster, images, Services, session et preuves, tunnel fermé. Le collecteur actuel ne couvre pas cloudshop-gitops ; ne pas modifier Fluentd maintenant.
+Comparer état réel et baseline, contrat métier dans les deux namespaces, état Fluentd. Conserver Argo CD et Application R2, cluster, images, Services, session et preuves, tunnel fermé. Noter le chemin SESSION GitOps exact (différent de RELEASE_SESSION), ne jamais reconstruire baseline.json/ids.json en cas de perte. Si Fluentd n'est pas structurellement conforme, signaler que S161/J3 ne peuvent pas réussir nominalement. Le collecteur actuel ne couvre pas cloudshop-gitops ; ne pas modifier Fluentd maintenant.
 ## Fiche d'observation
 | Observation | Valeur constatée |
 |---|---|

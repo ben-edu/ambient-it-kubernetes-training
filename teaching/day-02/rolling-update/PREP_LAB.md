@@ -15,3 +15,5 @@ Bash -n 3 scripts, Python compile 2 scripts, ast.parse INFO/ORDER/GET404, tests 
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04c] Répéter orchestration B/C et échec mktemp, décalage 90s/120s, critères couverture intervalle. Si collecte non installée, chemin réduit explicitement distinct du handover nominal. Aucune nouvelle commande d'import si C03 verify conforme. Précondition garde/UID avant déclenchement.

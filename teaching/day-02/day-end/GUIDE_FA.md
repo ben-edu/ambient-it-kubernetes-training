@@ -10,3 +10,5 @@ B، KUBECONFIG اختصاصی، SESSION همان جلسه GitOps قبلی (نه 
 سؤال انتقال: Pod جدید Ready است؛ آیا محتوای filesystem قبلی هم برمی‌گردد؟ جواب قطعی را به آزمایش روز سوم وصل کن؛ هنوز volume عملی جدید انجام نمی‌شود. cluster/cache/RS history/CloudShop 1/3/2svc/GitOps R2 2 Commandes و Service/Argo/Fluentd در صورت سلامت حفظ، tunnel بسته. SESSION/LOGDIR و شواهد حفظ، هیچ reset. روز سوم ابتدا recheck واقعی. 
 ## جایگزین
 در صورت ناقص بودن TP پیشین، نمونه نمودار و شواهد تاریخی با برچسب ENV01، نه نتیجه فعلی. گروه با پاسخ شفاهی و تکمیل ستون missing ادامه دهد؛ هیچ تغییر زیرساختی برای جبران زمان. ۶ دقیقه عملی باید در rehearsal اندازه‌گیری شود، با وجود چندین get ممکن است طولانی شود. اگر fail، status واقعی و دلیل را در گزارش ثبت و قبل از J3 تشخیص و اجازه مدرس. 
+
+[C04c] قبل از get nodes یا cluster query، همان فایل kubeconfig غیر symlink و guard. SESSION GitOps همان مسیر واقعی، نه Release. S161 ساختار Fluentd با CM مطابق، DS3/3، receiver1/1، چهار Pod Ready و Service داخلی را می‌خواهد؛ اگر نصب نشده یا نیمه‌کاره است، gate روز سوم رد می‌شود. حتی موفقیت ساختاری، transport یا selfHeal گذشته را ثابت نمی‌کند. هیچ baseline تازه نساز.

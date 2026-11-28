@@ -99,3 +99,5 @@ Le script exécute du Python dans le Pod Catalogue et envoie les mêmes commande
 [4–5 min : transition.]
 « Nous avons appris à remplacer des Pods progressivement et à choisir un template de retour. Gardez les images, les ReplicaSets historiques, le Deployment, les Services et Fluentd. Ne réappliquez pas le YAML initial, ne supprimez rien. Dans la suite, nous étudierons une autre stratégie : maintenir deux versions distinctes et contrôler le trafic avec blue/green ou canary. Pour y aller, il faut d'abord confirmer notre état de départ réel. »
 [Temps réel et écarts à consigner. Si le temps manque, garder le contrôle et traiter la reprise ; ne pas masquer une preuve manquante.]
+
+[C04c — S133/S137] Contrôler dossier LOGDIR privé créé avec succès, destination et identité B avant de lancer C, pas de préparation lente après les premiers samples. « Si le client s'arrête avant la fin du rollout, nous avons seulement une mesure partielle. Même sans erreur sur tous les échantillons, cela ne garantit pas une disponibilité continue. » Si pas de collecte structurellement conforme, poursuivre autre thème uniquement après accord et signaler gate J3 bloquée.

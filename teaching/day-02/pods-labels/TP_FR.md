@@ -23,8 +23,9 @@ read -r POD
 Après cette commande, saisir le nom exact du Pod Commandes choisi et appuyer sur Entrée. La variable POD conserve ce texte dans le shell ; -r évite d'interpréter les backslashes. Ne pas saisir un nom illustratif.
 ```bash
 kubectl get pod "$POD" -n cloudshop --show-labels
+kubectl get pod "$POD" -n cloudshop -o jsonpath='{.metadata.uid}{"\n"}'
 ```
-Vérifier que le nom et le label app=commandes correspondent et que le Pod est prêt. Sinon STOP.
+Vérifier que le nom et le label app=commandes correspondent et que le Pod est prêt. Noter UID ; avant logs puis exec relire ce même UID (commande JSONPath ci-dessus), STOP si Pod remplacé, erreur ou label inattendu. Sinon STOP.
 ```bash
 kubectl describe pod "$POD" -n cloudshop
 ```
@@ -40,7 +41,7 @@ kubectl logs "$POD" -n cloudshop --tail=5
 ```bash
 kubectl exec "$POD" -n cloudshop -- cat /app/VERSION
 ```
--- sépare les options de kubectl de cat et son argument. La commande cat lit le fichier dans le conteneur. Noter la version effectivement affichée. Pas de shell interactif ni d'autre commande. Si erreur ou résultat inattendu, STOP, garder la sortie. Dans un Pod multi-conteneurs, -c NOM identifie le conteneur ; ici un seul conteneur, ne pas ajouter d'option inutile.
+-- sépare les options de kubectl de cat et son argument. La commande cat lit le fichier dans le conteneur ; exec ouvre un processus, ce n'est pas une lecture API get. Ne pas utiliser exec avec des commandes arbitraires. Noter la version effectivement affichée. Pas de shell interactif ni d'autre commande. Si erreur ou résultat inattendu, STOP, garder la sortie. Dans un Pod multi-conteneurs, -c NOM identifie le conteneur ; ici un seul conteneur, ne pas ajouter d'option inutile.
 
 ## 5 — Relier les labels au Service (S85, 4 min)
 ```bash

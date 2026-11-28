@@ -31,10 +31,9 @@ Dans un nouveau terminal C :
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-02/rolling-update
 set -o pipefail
-LOGDIR=$(mktemp -d "$HOME/rolling-update.XXXXXX")
-printf '%s\n' "$LOGDIR"
+LOGDIR=$(mktemp -d "$HOME/rolling-update.XXXXXX") && printf '%s\n' "$LOGDIR"
 ```
-mktemp crée un dossier local privé, tee conserve les sorties et les affiche ; pipefail préserve un échec du script dans le pipeline. Préparer B avant de lancer C. **À la fin de S133, au signal du formateur, juste avant set image :**
+STOP si mktemp échoue ou dossier inconnu ; ne pas écrire vers /update.log. Vérifier kubeconfig existant/non symlink et garde dédiée dans C avant trafic. mktemp crée un dossier local privé, tee conserve les sorties et les affiche ; pipefail préserve un échec du script dans le pipeline. Préparer B avant de lancer C. **À la fin de S133, au signal du formateur, juste avant set image :**
 ```bash
 bash traffic.sh 2>&1 | tee "$LOGDIR/update.log"
 printf 'TRAFFIC_EXIT=%s\n' "$?"
@@ -42,7 +41,7 @@ printf 'TRAFFIC_EXIT=%s\n' "$?"
 90 secondes environ, un client séquentiel, délai socket 3s et pause 0.5s après chaque requête, pas de retry. Attendre les premiers échantillons valides v1.0, puis immédiatement B, C reste actif. Ne pas attendre la fin de C pour déclencher update ; si C a terminé ou baseline erronée, STOP et vérifier avec formateur. Une seule mesure à la fois.
 
 ## 4 — Update (S134, 5 min, B)
-Seulement après garde, premiers samples valides 1.0 et C actif, accord formateur, IMAGE exactement référence v1.1 et identité vérifiée :
+Avant le démarrage de C, refaire les contrôles de destination/état et identité du Deployment/RS de B, comparer snapshot/UID initiaux ; aucune mutation si différent. Seulement après premiers samples valides 1.0 et C actif, accord formateur, IMAGE exactement référence v1.1 et identité vérifiée :
 ```bash
 date -u +%FT%TZ
 kubectl set image deploy/commandes commandes="$IMAGE" -n cloudshop
@@ -58,7 +57,7 @@ Set image cible le conteneur nommé commandes dans le Deployment commandes. Roll
 bash check.sh state 1.1
 kubectl rollout history deploy/commandes -n cloudshop
 ```
-Relever quatre INFO et ordre métier, STATE et REVISION, comparer snapshot/UID/IP à initial. Attendre TRAFFIC_END et TRAFFIC_EXIT de C, relever nombre samples, valid_versions, erreurs et bornes UTC. Comparer à dates B ; noter couverture complète ou partielle de l'intervalle de commandes. Ne pas confondre temps B et indisponibilité, pas de garantie zéro coupure. 
+Relever quatre INFO et ordre métier, STATE et REVISION, comparer snapshot/UID/IP à initial. Attendre TRAFFIC_END et TRAFFIC_EXIT de C, relever nombre samples, valid_versions, erreurs et bornes UTC. Comparer à dates B ; noter couverture complète ou partielle de l'intervalle de commandes. Si C a fini avant fin rollout, la mesure ne couvre pas toute la fenêtre ; ne pas conclure zéro interruption. Ne pas confondre temps B et indisponibilité, pas de garantie zéro coupure. 
 
 ## 6 — Logs version 1.1 (S136, 5 min)
 Si collecte installée et conforme :
@@ -104,7 +103,7 @@ Si collecte conforme, contrôle supplémentaire :
 bash check.sh logs 1.0
 kubectl get pods,svc -n cloudshop-logging -o wide
 ```
-Comparer état, identité Catalogue et Services, RS et Pods Commandes, résultat métier, message et logs. Si temps/collecte insuffisants, noter PARTIAL et formateur confirme état technique avant suite. Garder cluster, historique RS, Fluentd, images, tunnel fermé. Aucun cleanup de la base.
+Comparer état, identité Catalogue et Services, RS et Pods Commandes, résultat métier, message et logs. Si temps/collecte insuffisants, noter PARTIAL et formateur confirme état technique avant suite. Si structure Fluentd absente/non conforme, contrôle final J2 et entrée J3 bloqués même si retour 1.0 réussi. Garder cluster, historique RS, Fluentd, images, tunnel fermé. Aucun cleanup de la base.
 
 ## Fiche d'observation
 | Observation | Valeur constatée |

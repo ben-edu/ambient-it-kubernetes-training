@@ -33,3 +33,5 @@ Ctrl+C در A فقط tunnel. cleanup.sh پس از guard عمومی دو Service 
 
 ## طرح جایگزین و ارزیابی
 اگر شبکه ایزوله نیست یا guard اولیه خطا داد، مسیر بدون mutation: فقط بررسی دو Service و EndpointSlice موجود (در صورت مقصد تاییدشده)، test داخلی و tunnel loopback فقط اگر مجاز، توضیح NodePort/headless از YAML بدون اجرا، مشاهده Traefik اگر موجود. به جای نتیجه عملی PASS نده. اگر NodePort ساخته شد و سپس شکست، توقف، حذف هدفمند با UID و اجازه مدرس، بررسی وضعیت؛ هیچ باز کردن شبکه. معیارها جدا: ClusterIP و سفارش، UI، NodePort محلی، DNS/HTTP مستقیم headless، مشاهده LB، حفظ منابع، فهم port/targetPort/nodePort و IP/DNS. اندازه‌گیری زمان و کیفیت بیان فرانسوی در تکرار. هیچ PASS جدید در طراحی.
+
+[C04c] اگر ایزولاسیون NodePort تأیید نشد S101/102/103 صرفاً YAML و شماتیک و پیش‌بینی؛ هیچ create/probe، چون cleanup فعلی وجود هر دو Service را می‌خواهد. S104 مشاهده فقط LoadBalancer موجود؛ S105 فقط بستن tunnel و guard+تست métier و عدم وجود اشیای موقت. اگر فقط یکی ساخته شد، توقف و بازگشت هدفمند با UID و مجوز؛ هیچ cleanup اسمی یا عمومی. اثبات شبکه از مسئول DaaS و مسیرهای مجاز لازم است؛ RFC1918 و عدم Docker publish کافی نیست. نداشتن LB عملی به‌عنوان محدودیت ثبت شود.

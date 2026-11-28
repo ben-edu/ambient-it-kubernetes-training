@@ -48,7 +48,7 @@
 « Notez la réponse et l'instance si elles sont affichées. Si le navigateur est indisponible, distinguez l'accès UI du test interne. Gardez A ouvert si fonctionnel. Reprenons B. Si un contrôle initial ou l'isolation réseau échoue, arrêtez la partie mutation ; nous passons à l'observation. »
 
 ## S101 — 11:00–11:05
-[0–2 min : seulement après validation isolation par le formateur.]
+[0–2 min : seulement après validation isolation par le formateur. Si non établie, lire YAML et poser la question, ne pas créer.]
 « Ouvrez nodeport.yaml. Kind Service, nom catalogue-nodeport, namespace cloudshop et label qui identifie ce TP. Nous demandons type NodePort. Le selector app=catalogue sélectionne le Pod déjà en place, pas un nouveau Pod. Le port Service et targetPort sont 8080 ; nodePort est 30080. »
 [2–4 min : si autorisé, create puis lecture.]
 « Tapez kubectl create -f nodeport.yaml. Create échoue si le nom existe déjà, ce qui évite de modifier un Service préexistant. Si vous obtenez une collision ou un refus, arrêtez-vous. Regardez kubectl get svc -n cloudshop. Vous devez voir un Service supplémentaire avec son port NodePort. Les deux Services initiaux restent en place. Notez son UID avec la commande de la fiche. »
@@ -56,7 +56,7 @@
 « Quel port doit utiliser le client qui envoie une connexion à l'IP privée du nœud ? » [30080.] « Et le processus Catalogue écoute sur quel port ? » [8080.] « Vérifions cette connexion sans ajouter de port Docker. »
 
 ## S102 — 11:05–11:10
-[0–2 min : montrer VM et bridge.]
+[0–2 min : si NodePort non créé, montrer le chemin conceptuel, pas de probe. Sinon montrer VM et bridge.]
 « Lancez bash probe.sh nodeport. Le script retrouve l'adresse InternalIP IPv4 du nœud agent-0. Il vérifie qu'elle correspond à l'IP du conteneur Docker sur le bridge k3d attendu, qu'elle est privée et qu'aucune publication du port 30080 n'est détectée. Ensuite, il effectue un GET /info depuis la VM vers cette IP et ce port. Nous n'utilisons pas de proxy HTTP. »
 [2–4 min : lecture du résultat.]
 « Si le test réussit, vous verrez NODEPORT_HTTP=200 avec l'adresse utilisée, l'UID du Service et les informations publiques de Catalogue. Comparez l'instance à votre relevé et vérifiez la version 1.0. Si l'accès est refusé ou expire, ne changez pas Docker, les routes ni le firewall. Notez l'erreur ; le formateur décidera de la suite. »
@@ -64,7 +64,7 @@
 « Quelle différence avec le port-forward ? » [Le NodePort est une fonction réseau du Service sur les nœuds ; le port-forward est un tunnel temporaire vers un Pod.] « Nous n'avons testé qu'un chemin local, ni une adresse Internet ni tous les nœuds. »
 
 ## S103 — 11:10–11:15
-[0–2 min : lire headless.yaml puis créer si parcours autorisé.]
+[0–2 min : lire headless.yaml puis créer si parcours autorisé. Sinon prédire les IP DNS, pas de création ni probe, noter NON RÉALISÉ.]
 « Regardez le fichier headless.yaml. Nous créons un nouveau Service commandes-headless. Type ClusterIP, clusterIP: None, selector app=commandes. Nous gardons commandes : l'application continue d'utiliser son Service normal. Créez le nouveau Service, puis lisez son type et sa ClusterIP. Notez son UID. »
 [2–4 min : lancer probe.sh headless.]
 « Le script compare les adresses renvoyées par le DNS, depuis le Pod Catalogue, avec les trois IP des Pods Commandes prêts obtenues via l'API. Il attend brièvement la convergence DNS, sans recréer de Pod. Puis il appelle directement chaque adresse sur 8080, pour /health et /info. Regardez les IP et les réponses HTTP. Le marqueur HEADLESS_DIRECT_PASS correspond aux lectures internes prévues ; la commande complète doit aussi se terminer sans erreur, car le script contrôle ensuite que les Pods n'ont pas changé. »
@@ -81,9 +81,11 @@
 
 ## S105 — 11:20–11:25
 [0–1 min : fermer le tunnel A avec Ctrl+C ; uniquement si les deux Services ont été créés et identifiés.]
-« Fermez le tunnel de Catalogue dans le terminal A. Dans B, lancez bash cleanup.sh après mon accord. Le script vérifie les noms, labels et spécifications des deux Services temporaires, puis demande les UID que vous avez notés au moment de la création. Il vous demande ensuite de confirmer SUPPRIMER SERVICES TP. Ne validez pas si les valeurs diffèrent. »
+« Fermez le tunnel de Catalogue dans le terminal A s'il est actif. Si aucun Service temporaire n'a été créé, nous ne lançons pas cleanup : nous relisons la garde et l'ordre interne. Si une seule création a eu lieu, arrêtez-vous et je traiterai l'objet identifié. Sinon, dans B, lancez bash cleanup.sh après mon accord. Le script vérifie les noms, labels et spécifications des deux Services temporaires, puis demande les UID que vous avez notés au moment de la création. Il vous demande ensuite de confirmer SUPPRIMER SERVICES TP. Ne validez pas si les valeurs diffèrent. »
 [1–3 min : observer.]
 « Il recontrôle et supprime seulement catalogue-nodeport et commandes-headless, l'un après l'autre. Il ne supprime aucun Pod, Deployment, Service initial ou namespace. Puis il reprend la garde initiale et le test d'ordre interne. Si une commande échoue, conservez la sortie ; ne relancez pas automatiquement. Si nous avons utilisé le parcours de secours sans créer les deux Services, ne lancez pas ce script. »
 [3–5 min : contrôle final et transition.]
 « Comparez les identités des Pods et Services initiaux au snapshot de départ. Nous attendons toujours un Catalogue et trois Commandes, les deux ClusterIP et une commande simulée HTTP 200, total 5000 centimes, version 1.0. Les quatre formes d'accès répondent à des besoins différents. ClusterIP pour la communication interne ; NodePort quand un client peut atteindre un nœud ; LoadBalancer quand un fournisseur ou contrôleur réalise l'entrée ; headless pour découvrir des instances directement. Nous gardons le cluster et passons ensuite aux objets qui gèrent le travail, Jobs et contrôleurs. »
 [Noter durées et résultats séparés ; ne pas poursuivre une mutation si le retour n'est pas confirmé.]
+
+[C04c] S104 : demander « Est-ce un Service LoadBalancer ou le conteneur k3d serverlb ? » Le premier est réalisé par ServiceLB ou autre contrôleur, le second donne notamment accès à l'API. On ne teste pas les ports Traefik, l'EXTERNAL-IP ne prouve pas l'accès public. Si non observable, noter PARTIAL.

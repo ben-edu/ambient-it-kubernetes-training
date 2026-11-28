@@ -16,3 +16,5 @@ Parsing PyYAML 4 docs, vérifications scope/globs/montage/port ; Bash -n 3 scrip
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04c] Préférer import_future C03 vérifié ; anciens scripts PREP alternatifs, non cumulés. Fiche réseau C04C_NETWORK_GATE : isolation et données fictives obligatoires, hostPath readOnly ne restreint pas lecture à la seule glob. Installation absente/partielle bloque le gate J2 final et J3 ; noter la divergence, proposer correction contrôlée avant passage nominal. Pas de nouvelle mutation cachée. Émargement envoyé 13h, reprise 13h30.

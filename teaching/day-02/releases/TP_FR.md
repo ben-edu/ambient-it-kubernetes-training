@@ -5,12 +5,11 @@
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-02/releases
-SESSION=$(mktemp -d "$HOME/release.XXXXXX")
-printf '%s\n' "$SESSION"
+SESSION=$(mktemp -d "$HOME/release.XXXXXX") && printf '%s\n' "$SESSION"
 bash release.sh start "$SESSION"
 cat release.yaml
 ```
-mktemp crée un dossier privé ; SESSION conserve son chemin, garder B ouvert. Garde start vérifie la base, cache 1.0/1.1, absence collision, enregistre snapshot. Prédire les destinations initiales. Après accord :
+STOP si mktemp échoue. mktemp crée un dossier privé ; SESSION conserve son chemin, garder B ouvert. Garde start vérifie la base, cache 1.0/1.1, absence collision, enregistre snapshot. Prédire les destinations initiales. Après accord :
 ```bash
 kubectl create -f release.yaml
 kubectl get deploy/release-blue deploy/release-green svc/release-commandes -n cloudshop -o custom-columns=KIND:.kind,NAME:.metadata.name,UID:.metadata.uid
@@ -36,7 +35,7 @@ bash release.sh canary "$SESSION"
 kubectl get pods -n cloudshop -l training.cloudshop/sequence=j2-pm-03 -o wide
 kubectl get endpointslices -n cloudshop -l kubernetes.io/service-name=release-commandes -o wide
 ```
-Le patch conserve le label commun, retire la condition de couleur. Relever le nombre réel d'endpoints prêts. Le script envoie 30 requêtes séquentielles, timeout socket 3s, pause 0.2s, sans retry, Connection:close. Relever nombre de réponses valides de chaque version et erreurs. Calculer Ngreen/(Nblue+Ngreen) si dénominateur non nul ; est-ce un poids garanti ? Si CANARY_PARTIAL, noter une version non observée, même si code retour 0. Si erreur, STOP ; ne pas relancer. 
+Le patch conserve le label commun, retire la condition de couleur. Relever le nombre réel d'endpoints prêts. Le script envoie 30 requêtes séquentielles, timeout socket 3s, pause 0.2s, sans retry, Connection:close. Relever nombre de réponses valides de chaque version et erreurs. Calculer Ngreen/(Nblue+Ngreen) si dénominateur non nul ; est-ce un poids garanti ? Si CANARY_PARTIAL, noter une version non observée, même si code retour 0 ; ce code n'est pas preuve de canary. Le ratio empirique ne donne ni pondération configurée ni intervalle statistique représentatif. Si erreur, STOP ; ne pas relancer. 
 
 ## 4 — Retour et nettoyage (S147, 5 min)
 Après accord, état canary vérifié et résultats consignés :
@@ -52,7 +51,7 @@ Saisir SUPPRIMER RELEASE TP. Le script recontrôle identités, supprime uniqueme
 kubectl get deployments,pods,svc -n cloudshop
 kubectl get pods,svc -n cloudshop-logging -o wide
 ```
-Comparer état réel et début ; conserver cluster, images, Fluentd si conforme, session et preuves, tunnel fermé.
+Comparer état réel et début ; conserver cluster, images, Fluentd si conforme, session et preuves, tunnel fermé. Avant le TP GitOps, noter le chemin exact et exécuter RELEASE_SESSION="$SESSION" (variable locale, conserver la note hors VM avant restore). Ne pas réutiliser cette session comme baseline GitOps.
 
 ## Fiche d'observation
 | Observation | Valeur constatée |

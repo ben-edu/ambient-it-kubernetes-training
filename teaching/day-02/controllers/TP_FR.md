@@ -16,7 +16,7 @@ kubectl get job lab-calcul -n cloudshop
 kubectl get pods -n cloudshop -l training.cloudshop/controller=batch
 bash check.sh job
 ```
-Create refuse un nom déjà présent ; -f indique un fichier. Relever UID au moment de la création, Complete, nom/phase du Pod et résultat du calcul. Wait attend la condition avec un délai borné. Le script vérifie le propriétaire, le code de sortie zéro et le résultat. En cas de timeout/Failed, STOP, garder sorties, ne pas recréer. Pourquoi READY 0/1 peut-il être normal ?
+Create refuse un nom déjà présent ; -f indique un fichier. Relever UID au moment de la création, Complete, nom/phase du Pod et résultat du calcul. Ce calcul fini de taille limitée démontre un mécanisme batch, pas un benchmark intensif ni exactement-once. Wait attend la condition avec un délai borné. Le script vérifie le propriétaire, le code de sortie zéro et le résultat. En cas de timeout/Failed, STOP, garder sorties, ne pas recréer. Pourquoi READY 0/1 peut-il être normal ?
 ## 2 — ReplicaSet autonome (S111, 5 min)
 ```bash
 cat replicaset.yaml
@@ -28,15 +28,15 @@ bash check.sh rs1
 ```
 Comparer matchLabels et template.metadata.labels ; replicas vaut 1. Rs abrège ReplicaSet ; jsonpath sélectionne un champ ; wait attend ici le compteur Ready. -l filtre les labels ; -o wide affiche notamment NODE. Noter UID, vrai nom du Pod et nœud. Les workers de test restent actifs ; ils ne fournissent pas un Service. Ne pas viser un ReplicaSet appartenant à CloudShop.
 ## 3 — Réplicas (S112, 5 min)
-Prédire le nombre de Pods après convergence et leur placement possible. Seulement après rs1 conforme, avec la cible exacte lab-workers :
+Prédire le nombre de Pods après convergence et leur placement possible. Seulement après rs1 conforme, relire UID de lab-workers avec la commande de l'étape 2, le comparer à celui de création ; STOP si différent. Avec la cible exacte lab-workers :
 ```bash
-kubectl scale rs/lab-workers -n cloudshop --replicas=3
+kubectl scale rs/lab-workers -n cloudshop --current-replicas=1 --replicas=3
 kubectl wait --for=jsonpath='{.status.readyReplicas}'=3 rs/lab-workers -n cloudshop --timeout=60s
 kubectl get rs lab-workers -n cloudshop
 kubectl get pods -n cloudshop -l training.cloudshop/controller=replica -o wide
 bash check.sh rs3
 ```
-Scale modifie la consigne du seul RS de test. Comparer UID, nombre de Pods prêts et noms/nœuds avec l'étape précédente. Aucune répartition sur trois nœuds n'est imposée. Si non conforme, STOP.
+--current-replicas=1 impose la consigne initiale ; --replicas=3 fixe la nouvelle. Relire le UID RS enregistré avant cette commande (STOP si différent). Scale modifie la consigne du seul RS de test. Comparer UID, nombre de Pods prêts et noms/nœuds avec l'étape précédente. Aucune répartition sur trois nœuds n'est imposée. Si non conforme, STOP.
 ## 4 — DaemonSet (S113, 5 min)
 ```bash
 cat daemonset.yaml
