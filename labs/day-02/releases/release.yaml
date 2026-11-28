@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-blue
+  namespace: cloudshop
+  labels:
+    training.cloudshop/sequence: j2-pm-03
+    training.cloudshop/color: blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      training.cloudshop/sequence: j2-pm-03
+      training.cloudshop/color: blue
+  template:
+    metadata:
+      labels:
+        training.cloudshop/sequence: j2-pm-03
+        training.cloudshop/color: blue
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: commandes
+          image: docker.io/library/cloudshop-commandes:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-green
+  namespace: cloudshop
+  labels:
+    training.cloudshop/sequence: j2-pm-03
+    training.cloudshop/color: green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      training.cloudshop/sequence: j2-pm-03
+      training.cloudshop/color: green
+  template:
+    metadata:
+      labels:
+        training.cloudshop/sequence: j2-pm-03
+        training.cloudshop/color: green
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: commandes
+          image: docker.io/library/cloudshop-commandes:1.1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 250m, memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: release-commandes
+  namespace: cloudshop
+  labels:
+    training.cloudshop/sequence: j2-pm-03
+spec:
+  type: ClusterIP
+  selector:
+    training.cloudshop/sequence: j2-pm-03
+    training.cloudshop/color: blue
+  ports:
+    - port: 8080
+      targetPort: 8080
