@@ -126,6 +126,7 @@ def main():
     require(session.parent==Path.home().resolve() and session.name.startswith('gitops.') and session.is_dir() and session.stat().st_uid==os.getuid() and session.stat().st_mode & 0o077==0,'Session privée attendue')
     if mode=='start': start(session); return
     baseline=json.loads((session/'baseline.json').read_text()); argo_ready()
+    require(snapshot()==baseline,'CloudShop principal a changé avant action')
     if mode=='ready': return
     f=session/'ids.json'
     if mode=='initial':
@@ -134,10 +135,10 @@ def main():
     else:
         ids=json.loads(f.read_text()); require(mode in ('advance','drift','final'),'Mode inconnu')
         if mode=='advance':
-            wait(0,ids); a=application(); require(uid(a)==ids['application'],'UID Application changé')
+            wait(0,ids); require(snapshot()==baseline,'CloudShop principal a changé avant patch'); a=application(); require(uid(a)==ids['application'],'UID Application changé')
             patch('application',ARGO,APP,a,'/spec/source/targetRevision',REVS[0],REVS[1]); wait(1,ids)
         elif mode=='drift':
-            wait(1,ids); d=obj('-n',NS,'get','deploy','commandes'); require(uid(d)==ids['deployment'],'UID Deployment changé')
+            wait(1,ids); require(snapshot()==baseline,'CloudShop principal a changé avant patch'); d=obj('-n',NS,'get','deploy','commandes'); require(uid(d)==ids['deployment'],'UID Deployment changé')
             changed=patch('deployment',NS,'commandes',d,'/spec/replicas',2,1); require(changed['spec']['replicas']==1,'Dérive non constatée'); print('DRIFT_ACCEPTED',changed['metadata']['resourceVersion'],flush=True); wait(1,ids)
         else: wait(1,ids)
     require(snapshot()==baseline,'CloudShop principal a changé'); print('BASE_UNCHANGED',flush=True)
