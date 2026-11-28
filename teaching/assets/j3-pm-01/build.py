@@ -13,7 +13,7 @@ def doc(x,y,c=BLUE):
 def collector(x,y,w,t):
  R(x,y,w,85,LAV,PURPLE,10,2); cap(x,y+5,w,t,27,PURPLE); cap(x,y+43,w,'tail → forward',22,MUT)
 def tp(cmd): term(65,235,1470,103,cmd,25 if len(cmd)>67 else 32); R(65,375,1470,337,PALE,LINE,20)
-header(207,'Des logs locaux à une collecte centrale','Reprise après émargement : Fluentd est déjà déployé depuis J2.')
+header(207,'Des logs locaux à une collecte centrale','Reprise 13h30 : Fluentd est déjà déployé depuis J2.')
 panel(); cap(90,250,1420,'Trois nœuds logiques · un DaemonSet collector',30,MUT)
 for i in range(3):
  x=104+i*475; R(x,309,442,207,WHITE,LINE,14); cap(x,313,442,['server-0','agent-0','agent-1'][i],24,MUT); doc(x+23,367,BLUE); arrow(x+117,422,x+169,422,PURPLE,3); collector(x+180,380,239,'Collector')

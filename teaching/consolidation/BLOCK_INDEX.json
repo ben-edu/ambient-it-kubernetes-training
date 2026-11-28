@@ -16,7 +16,8 @@
     "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration.",
     "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending.",
     "C04c: restore immutable PM06 generator base c62c342f... at historical path; S74 revision retained separately build-c04b.py. Render revised candidate, not historical base, for delivery.",
-    "C04c J2 documentary review: 11 blocks, 17 official entries; S90/S112/S119/S120 source corrections, render pending; restored exact PM06 base, J2/J3 pin check; network and continuity gates separate."
+    "C04c J2 documentary review: 11 blocks, 17 official entries; S90/S112/S119/S120 source corrections, render pending; restored exact PM06 base, J2/J3 pin check; network and continuity gates separate.",
+    "C04d J3 documentary review: 10 blocks/12 IDs, J3-10 remains partial; isolated optional extension not in C03, S207/234/235 source changes render pending; no runtime validation."
   ],
   "blocks": [
     {
@@ -983,6 +984,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/storage-intro/PREP_LAB.md",
         "directory": "labs/day-03/storage-intro"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1014,6 +1020,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/volumes/PREP_LAB.md",
         "directory": "labs/day-03/volumes"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1045,6 +1056,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/stateful/PREP_LAB.md",
         "directory": "labs/day-03/stateful"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1076,6 +1092,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/postgresql/PREP_LAB.md",
         "directory": "labs/day-03/postgresql"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1107,6 +1128,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/observability-intro/PREP_LAB.md",
         "directory": "labs/day-03/observability-intro"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1138,6 +1164,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/fluentd/PREP_LAB.md",
         "directory": "labs/day-03/fluentd"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04d source revision, rendering pending"
       }
     },
     {
@@ -1169,6 +1201,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/prometheus/PREP_LAB.md",
         "directory": "labs/day-03/prometheus"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     },
     {
@@ -1200,6 +1237,12 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/opentelemetry/PREP_LAB.md",
         "directory": "labs/day-03/opentelemetry"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "extension": "teaching/consolidation/C04D_GRAFANA_EXTENSION.md"
       }
     },
     {
@@ -1231,6 +1274,14 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/grafana/PREP_LAB.md",
         "directory": "labs/day-03/grafana"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open",
+        "visual_revision": "C04d source revision, rendering pending",
+        "coverage_gap": "J3-10_PARTIAL_METRICS_ONLY",
+        "extension": "teaching/consolidation/C04D_GRAFANA_EXTENSION.md"
       }
     },
     {
@@ -1262,6 +1313,11 @@
         "kind": "prepared_or_reused",
         "prep": "teaching/day-03/diagnostic/PREP_LAB.md",
         "directory": "labs/day-03/diagnostic"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04D_J3_REVIEW.md",
+        "visual_render": "prior block renders historical; full new render open"
       }
     }
   ],

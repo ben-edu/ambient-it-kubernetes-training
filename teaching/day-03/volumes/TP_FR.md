@@ -4,14 +4,16 @@
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-03/volumes
-VSESSION=$(mktemp -d "$HOME/volumes.XXXXXX")
-printf '%s\n' "$VSESSION"
+VSESSION=$(mktemp -d "$HOME/volumes.XXXXXX") && printf '%s\n' "$VSESSION"
+```
+STOP si mktemp échoue, vérifier SESSION GitOps réelle et kubeconfig dédié régulier non symlink. Puis :
+```bash
 cat pvc.yaml
 bash volume.sh claim "$SESSION" "$VSESSION"
 kubectl get pvc -n cloudshop-volumes
 kubectl get pv
 ```
-VSESSION est un dossier privé distinct de SESSION ; conserver les deux. Identifier class, capacité, mode d'accès. Après garde et accord formateur, taper CREER VOLUMES ; le script exécute kubectl create namespace cloudshop-volumes puis kubectl create -f pvc.yaml et consigne les UID. Create refuse une collision ; -f indique un fichier. Prédire le statut sans consommateur. Noter le vrai résultat PVC_PENDING, le nombre de PV et les UID. Ne pas créer un deuxième claim si écart. 
+VSESSION est un dossier privé distinct de SESSION ; conserver les deux. Identifier class, capacité, mode d'accès. Après garde et accord formateur, taper CREER VOLUMES ; le script exécute kubectl create namespace cloudshop-volumes puis kubectl create -f pvc.yaml et consigne les UID. Create refuse une collision ; -f indique un fichier. Prédire le statut sans consommateur. Noter le vrai résultat PVC_PENDING, le nombre de PV et les UID. Ne pas créer un deuxième claim si écart. Pending est l'attendu de cette StorageClass WaitForFirstConsumer avec absence de consommateur ; un autre mode peut se comporter autrement. 
 ## 2 — Créer le consommateur (S170, 5 min)
 ```bash
 cat deployment.yaml
@@ -59,7 +61,7 @@ bash volume.sh final "$SESSION" "$VSESSION"
 free -h
 df -h /
 ```
-Contrôle final structurel base J2 et lecture fichiers ; J3_AM02_OBJECTS_FILES_MATCH uniquement si constaté. Relever mémoire disponible, disque libre et durées réelles (pas quota ni temps d'indisponibilité). Conserver le Deployment, le Pod, le PVC/PV et VSESSION, le cluster et ressources J2, tunnel fermé. Ne rien supprimer. 
+Contrôle final structurel base J2 et lecture fichiers ; J3_AM02_OBJECTS_FILES_MATCH uniquement si constaté. Relever mémoire disponible, disque libre et durées réelles (pas quota ni temps d'indisponibilité). Noter chemin VSESSION exact et identités ; aucune preuve de sauvegarde ou de survie à perte de nœud/VM. Conserver le Deployment, le Pod, le PVC/PV et VSESSION, le cluster et ressources J2, tunnel fermé. Ne rien supprimer. 
 | Observation | Valeur réelle |
 |---|---|
 | Garde, SESSION/VSESSION, UID namespace/PVC, Pending/absence PV | |
@@ -69,4 +71,4 @@ Contrôle final structurel base J2 et lecture fichiers ; J3_AM02_OBJECTS_FILES_M
 | Cible delete et réponse, temps | |
 | Pod nom/UID après, PVC/PV/node comparés, FILES_AFTER | |
 | Marqueur de fin, ressources VM, écarts et durée | |
-Questions : rôle PV/PVC/StorageClass ? Pourquoi Pending avant Pod ? RWO signifie-t-il un seul Pod ? Supprimer PVC est-il sans risque ? Que prouve précisément votre expérience ?
+Questions : rôle PV/PVC/StorageClass ? Pourquoi Pending avant Pod ? RWO signifie-t-il un seul Pod ? Supprimer PVC est-il sans risque ? Que prouve précisément votre expérience ? RWO = accès lecture-écriture depuis un seul nœud, pas nécessairement un seul Pod ; ni Delete ni Retain ne remplacent une sauvegarde.

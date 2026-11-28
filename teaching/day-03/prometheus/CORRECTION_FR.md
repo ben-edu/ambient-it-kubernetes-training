@@ -22,3 +22,5 @@
 | Vecteur vide / erreur | distinguer cible absente, pas assez d'échantillons pour rate, labels et erreur API, noter valeurs et timing ; pas de chiffre inventé |
 | Temps dépassé | STOP, conserver preuves et objets, statut partiel, lecture preuves historiques séparée |
 ADV-05a ENV01 historique : apply+rollout combined 210.040s, trois jobs UP, total211662, Argo Synced Healthy, Grafana datasource query valide ; ne pas copier ces résultats. Smoke DaaS précédent combined a aussi validé 3 UP. Aucun benchmark ni test de rétention. Pas de nettoyage nominal ; retour et corrections sur décision séparée. 
+
+[C04d] MSESSION réussie et originale, aucun faux échantillon. Cibles statiques exactes, pas CPU/RAM Pods ni métriques métier ; up ≠ santé métier. API HTTPS CA/token SA dédié, aucun affichage token. 6h/512MB, emptyDir 1Gi non durables au remplacement. rate peut être vide ; ne pas confondre avec zéro. Seuil avant 3GiB RAM/8GiB disque, final via db.capacity 2GiB/8GiB, non sizing.

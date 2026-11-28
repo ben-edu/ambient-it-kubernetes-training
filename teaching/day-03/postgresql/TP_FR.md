@@ -4,11 +4,13 @@
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-03/postgresql
-DSESSION=$(mktemp -d "$HOME/postgres.XXXXXX")
-printf '%s\n' "$DSESSION"
+DSESSION=$(mktemp -d "$HOME/postgres.XXXXXX") && printf '%s\n' "$DSESSION"
+```
+STOP si mktemp échoue ; vérifier les trois sessions originales et le kubeconfig dédié régulier non symlink. Puis :
+```bash
 bash db.sh prepare "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
 ```
-DSESSION privée neuve, garder les autres chemins. Identifier HOST_CAPACITY et DB_PREFLIGHT : inventaire exact des volumes précédents, classe/provisioner, cache image et CIDR réel. Relever RAM/disque. Les seuils sont des garde-fous provisoires. Ne pas installer si garde échoue.
+DSESSION privée neuve, garder les autres chemins. Identifier HOST_CAPACITY et DB_PREFLIGHT : inventaire exact des volumes précédents, classe/provisioner, cache image et CIDR réel. Relever RAM/disque. Seuils du script : MemAvailable ≥2GiB et espace libre ≥8GiB sur / et DockerRootDir, garde-fous provisoires, pas dimensionnement. Si DockerRootDir inaccessible, STOP, ne pas changer permissions. Ne pas installer si garde échoue.
 ## 2 — Créer le Primary (S189, 5 min)
 ```bash
 cat ../kubernetes/postgres-primary.yaml
@@ -16,7 +18,7 @@ date -u +%FT%TZ
 bash db.sh primary "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
 kubectl get sts,pods,pvc,svc -n cloudshop-db
 ```
-Identifier ConfigMap d'init, Service headless, StatefulSet, nodeSelector, image, claim template, rôle et règle HBA. Le CIDR du fichier historique est remplacé dans la copie mémoire, jamais à recopier. Après accord, CREER PRIMARY ; le script crée namespace, Secret avec valeurs générées, puis trois objets via kubectl create -f - (entrée standard). Noter UID, sans afficher le Secret. 
+Identifier ConfigMap d'init, Service headless, StatefulSet, nodeSelector, image, claim template, rôle et règle HBA. Le CIDR du fichier historique est remplacé dans la copie mémoire par le PodCIDR réel de agent-1 (contrôle non-superposition), jamais à recopier. HBA SCRAM contrôle authentification, pas chiffrement TLS ni isolation réseau complète. Après accord, CREER PRIMARY ; le script crée namespace, Secret avec valeurs générées, puis trois objets via kubectl create -f - (entrée standard). Noter UID, sans afficher le Secret. 
 ## 3 — Vérifier le Primary (S190, 5 min)
 ```bash
 bash db.sh primary-ready "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
@@ -45,7 +47,7 @@ date -u +%FT%TZ
 kubectl get pods,pvc,svc -n cloudshop-db -o wide
 kubectl get pv
 ```
-Relever DB_STREAMING et WAL_SENDER / WAL_RECEIVER. Lectures SQL facultatives si temps :
+Relever DB_STREAMING et WAL_SENDER / WAL_RECEIVER. Lectures SQL facultatives si temps, uniquement colonnes publiques ci-dessous, pas SELECT * de pg_stat_wal_receiver :
 ```bash
 kubectl exec -n cloudshop-db pg-primary-0 -- psql -X -U postgres -d cloudshop -c "SELECT application_name,client_addr,state,sync_state FROM pg_stat_replication;"
 kubectl exec -n cloudshop-db pg-standby-0 -- psql -X -U postgres -d cloudshop -c "SELECT status,sender_host,sender_port FROM pg_stat_wal_receiver;"
@@ -62,7 +64,7 @@ Après contrôle de table absente et accord, confirmer ECRIRE PRIMARY. Le script
 bash db.sh read "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
 date -u +%FT%TZ
 ```
-Lire SQL STANDBY exact, comparer le contenu de PRIMARY_MARKER et STANDBY_MARKER ; le script attend par SELECT seulement. Relever REPLICATION_DATA_MATCH uniquement si affiché. Aucune écriture corrective sur le Standby.
+Lire SQL STANDBY exact, comparer le contenu de PRIMARY_MARKER et STANDBY_MARKER ; le script attend par SELECT seulement. Relever REPLICATION_DATA_MATCH uniquement si affiché. Aucune écriture corrective sur le Standby. Le marqueur nouveau après streaming distingue réplication de la copie initiale ; ne pas inventer une durée de lag ni promettre zéro perte.
 ## 8 — Interpréter (S195, 5 min)
 ```bash
 bash db.sh inspect "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
@@ -74,7 +76,7 @@ bash db.sh final "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
 free -h
 df -h /
 ```
-Relever DB_RETAINED et J3_AM04_REPLICATION_MATCH seulement si réellement observés. Conserver tous les workloads, les cinq couples PVC/PV, les quatre sessions et les fichiers de preuve ; tunnel fermé. 
+Relever DB_RETAINED et J3_AM04_REPLICATION_MATCH seulement si réellement observés. Conserver tous les workloads, les cinq couples PVC/PV (3×1Gi + 2×2Gi = 7Gi demandés, non occupation disque), les quatre sessions et les fichiers de preuve ; tunnel fermé. 
 | Observation | Valeur réelle |
 |---|---|
 | Garde / CIDR / cache / RAM / disque | |

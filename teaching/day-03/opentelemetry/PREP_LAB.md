@@ -9,3 +9,5 @@ Bash -n, Python compile et compile PROBE, 10 cas synthétiques parser debug et 3
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04d] Confirmer C03 verify, composant exporter réellement inclus si extension future (pas aujourd'hui), schema CRD v1beta1 de version cache, cert-manager et webhook sans contournement. Mesurer deux bundles et waits distincts, dry-run, Collector et poll export 60s indicatif ; 25min non prouvées. TSESSION privée et preuve partial distincte. Aucune nouvelle image/Collector/backend pour extension C04d dans C03.

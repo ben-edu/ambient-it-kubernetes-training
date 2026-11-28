@@ -9,3 +9,5 @@ Bash -n, compile Python sur graf.py/prom.py, 27 contrôles synthétiques (dashbo
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04d] C03 inchangé : 1 datasource Prometheus, extension Loki/Tempo hors pack et hors CLASS jusqu'à arbitrage. Vérifier 8 sessions, mode GRAFANA_INCLUDED contrôlé par wrapper, UID exacts, aucune collision et seuil 2GiB RAM/8GiB libres. Vérifier absence d'enregistrement pendant login, solution navigateur réellement accessible sans publication. Temps du tunnel/API, relire chaîne cumulée ; 25 min non mesurées. Aucun secret exporté ; J3-10 reste PARTIAL. [Protocole complémentaire](../../consolidation/C04D_GRAFANA_EXTENSION.md).

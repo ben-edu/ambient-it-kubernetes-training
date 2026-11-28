@@ -4,13 +4,15 @@
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-03/stateful
-SSESSION=$(mktemp -d "$HOME/stateful.XXXXXX")
-printf '%s\n' "$SSESSION"
+SSESSION=$(mktemp -d "$HOME/stateful.XXXXXX") && printf '%s\n' "$SSESSION"
+```
+STOP si échec ; retrouver SESSION et VSESSION originales, vérifier kubeconfig dédié régulier non symlink. Puis :
+```bash
 cat stateful.yaml
 date -u +%FT%TZ
 bash stateful.sh create "$SESSION" "$VSESSION" "$SSESSION"
 ```
-Identifier clusterIP, selector, serviceName, replicas, podManagementPolicy, persistentVolumeClaimRetentionPolicy et volumeClaimTemplates. SSESSION est un dossier privé neuf ; ne recréer ni SESSION ni VSESSION. Après garde et accord formateur, taper CREER STOCKAGE. Le script contrôle le volume précédent et cache, crée le namespace, puis chaque objet du YAML séparément avec kubectl create -f - (-f désigne le fichier, - désigne l'entrée standard), consigne UID de namespace/Service/StatefulSet. Relever CREATED. 
+Identifier clusterIP, selector, serviceName, replicas, podManagementPolicy, persistentVolumeClaimRetentionPolicy et volumeClaimTemplates. Retain du StatefulSet concerne conservation des claims lors de scale/delete du contrôleur ; le PV conserve la reclaim policy Delete. Ne pas supprimer un claim. SSESSION est un dossier privé neuf ; ne recréer ni SESSION ni VSESSION. Après garde et accord formateur, taper CREER STOCKAGE. Le script contrôle le volume précédent et cache, crée le namespace, puis chaque objet du YAML séparément avec kubectl create -f - (-f désigne le fichier, - désigne l'entrée standard), consigne UID de namespace/Service/StatefulSet. Relever CREATED. 
 ## 2 — Observer (S180, 5 min)
 ```bash
 bash stateful.sh bound "$SESSION" "$VSESSION" "$SSESSION"
@@ -24,7 +26,7 @@ sts est le raccourci de StatefulSet, -o wide affiche plus de colonnes. Identifie
 ```bash
 bash stateful.sh write "$SESSION" "$VSESSION" "$SSESSION"
 ```
-Lire ACTION : kubectl exec dans le Pod réel, -c test sélectionne le conteneur, -- sépare la commande, sh -ec exécute et arrête sur erreur, test ! -e évite d'écraser, printf avec > écrit, cat relit. Noter les deux valeurs FILE. Le script résout depuis l'autre Pod les FQDN stockage-0.stockage.cloudshop-storage.svc.cluster.local et stockage-1.stockage.cloudshop-storage.svc.cluster.local, puis fait un GET HTTP interne de /marker.txt. Pour chaque DNS_HTTP, relever source, nom complet, IP résolue, code HTTP et contenu. Comparer à STATEFUL_BEFORE. Aucun test externe ni port-forward.
+Lire ACTION : kubectl exec dans le Pod réel, -c test sélectionne le conteneur, -- sépare la commande, sh -ec exécute et arrête sur erreur, test ! -e évite d'écraser, printf avec > écrit, cat relit. Noter les deux valeurs FILE. Le script résout depuis l'autre Pod les FQDN stockage-0.stockage.cloudshop-storage.svc.cluster.local et stockage-1.stockage.cloudshop-storage.svc.cluster.local, puis fait un GET HTTP interne de /marker.txt. Pour chaque DNS_HTTP, relever source, nom complet, IP résolue, code HTTP et contenu. Comparer à STATEFUL_BEFORE. Aucun test externe ni port-forward. Deux fichiers distincts et deux requêtes croisées démontrent identité et accès direct, pas réplication des fichiers.
 ## 4 — Remplacer un seul Pod (S182, 5 min)
 ```bash
 date -u +%FT%TZ

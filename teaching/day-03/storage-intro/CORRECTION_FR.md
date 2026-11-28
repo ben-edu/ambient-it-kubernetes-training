@@ -11,3 +11,5 @@
 | PV/PVC ou namespace déjà présent | conserver et identifier propriétaire, données et origine ; ne rien supprimer ; accord/plan séparé avant suite |
 | RAM/disque préoccupants ou temps dépassé | relever mesures, ne pas poursuivre nouvelle charge avant diagnostic ; revoir timing PREP/CLASS en répétition |
 Si inventaire conforme, J3_STORAGE_INVENTORY_MATCH seulement ; preuve de préconditions, non PASS persistance. Aucune réparation automatique.
+
+[C04d] Contrôle kubeconfig/guard avant API, SESSION GitOps originale. Un écart UID/restarts nocturne doit être diagnostiqué même si légitime. Aucune baseline fabriquée. Inventaire 0 PV/PVC attendu au début seulement, pas règle universelle ; vérifier helper local-path, espace DockerRootDir et seuils cumulés avant mutation. Structure logging requise, verdict transport distinct.

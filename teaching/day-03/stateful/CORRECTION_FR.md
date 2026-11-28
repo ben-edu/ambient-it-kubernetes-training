@@ -18,3 +18,5 @@ IP de 0 peut être identique ; ne pas exiger une nouvelle IP. Pas de mesure de c
 | write partiel / delete timeout | garder journal, identités et fichier, ne pas écrire à nouveau ni supprimer un autre Pod |
 | autre Pod ou ancien volume changé | STOP et diagnostic ; ne pas annoncer réussite, aucun reset |
 Si temps insuffisant, conserver état réel, enseigner avec ADV01 historique (un seul replica) explicitement étiqueté, aucun PASS nouveau. Aucun cleanup nominal ; retour ciblé seulement sur décision séparée et protection des données. Relever temps et consommation réelle, ne pas assimiler durée à downtime. 
+
+[C04d] SSESSION privée réussie, UID/noms enregistrés et retenus. Retain STS ≠ reclaim Delete du PV ; deux fichiers distincts = isolation de volumes, pas réplication ni garantie de placement distinct. Pas de perte node/VM testée, pas de suppression de données. Reprendre uniquement état réel conforme.

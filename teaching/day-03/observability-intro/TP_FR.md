@@ -7,7 +7,7 @@ cd ~/cloudshop-lab/labs/day-03/observability-intro
 date -u +%FT%TZ
 bash ../postgresql/db.sh final "$SESSION" "$VSESSION" "$SSESSION" "$DSESSION"
 ```
-Ne pas recréer les sessions ni baseline. final est le mode de lecture du contrôle précédent : garde J2, identités des anciens volumes/DB, fichiers, SQL SELECT, streaming, marge hôte. Relever J2_END_OBJECTS_MATCH et J3_AM04_REPLICATION_MATCH uniquement s'ils apparaissent. STOP si écart, temps insuffisant ou commande en échec ; garder sorties, appeler formateur.
+Ne pas recréer les sessions ni baseline. Vérifier kubeconfig dédié existant/non symlink, quatre chemins exacts ; aucune nouvelle lecture API si garde échoue. final est le mode de lecture du contrôle précédent : garde J2, identités des anciens volumes/DB, fichiers, SQL SELECT, streaming, marge hôte. Relever J2_END_OBJECTS_MATCH et J3_AM04_REPLICATION_MATCH uniquement s'ils apparaissent. STOP si écart, temps insuffisant ou commande en échec ; garder sorties, appeler formateur.
 ## 2 — Retrouver un événement existant (S204, 4 min)
 Prédire ce que l'on peut prouver en comparant un événement source et receiver.
 ```bash
@@ -20,7 +20,7 @@ Si MATCHED_LOG apparaît, noter source_timestamp, node/pod/receiver, component/v
 date -u +%FT%TZ
 bash observe.sh metrics "$SESSION"
 ```
-Le script affiche puis exécute kubectl top nodes, kubectl top pods -n cloudshop et kubectl top pods -n cloudshop-db. -n sélectionne namespace. Lire CPU et mémoire, unités et noms ; noter l'heure de lecture, un Pod applicatif et un Pod DB si disponibles. METRICS_QUERIES_OK=n/3 indique seulement le nombre de commandes sorties sans erreur. Vérifier les lignes, notant METRIC_QUERY_UNAVAILABLE et les Pods sans mesure. Pas de conversion d'une absence en zéro ; pas de somme des capacités nodes logiques. 
+Le script affiche puis exécute kubectl top nodes, kubectl top pods -n cloudshop et kubectl top pods -n cloudshop-db. -n sélectionne namespace. Lire CPU et mémoire, unités et noms ; noter l'heure de lecture, un Pod applicatif et un Pod DB si disponibles. METRICS_QUERIES_OK=n/3 indique seulement le nombre de commandes sorties sans erreur. Vérifier les lignes, notant METRIC_QUERY_UNAVAILABLE et les Pods sans mesure. Pas de conversion d'une absence en zéro ; pas de somme des capacités nodes logiques. kubectl top utilise Metrics API (metrics-server si disponible), pas Prometheus ; une lecture instantanée n'est ni une série temporelle historique ni mesure de ventes. 
 ## 4 — Relier les signaux (S206, 4 min)
 Compléter la fiche avec OBSERVÉ / PARTIEL / NON OBSERVÉ et preuve/limite. Aucun log ou chiffre d'exemple n'est une preuve.
 | Signal / état | Valeur ou preuve réelle | Statut / limite |
@@ -32,4 +32,4 @@ Compléter la fiche avec OBSERVÉ / PARTIEL / NON OBSERVÉ et preuve/limite. Auc
 | CPU/RAM Pod PostgreSQL, heure/unité, disponibilité | | |
 | Trace distribuée CloudShop | | |
 | Question de diagnostic : HTTP503 hypothétique, information supplémentaire requise | | |
-Questions : un Pod Ready suffit-il ? Le log /health correspond-il à une commande ? Une mesure top est-elle un historique ? Deux logs proches constituent-ils une trace ? Quel signal ou outil manque ? Conserver intégralement cluster, cache, workloads/5 PVC/PV, données et quatre sessions, tunnel fermé ; reprise 13:30 avec recontrôle. Aucune installation pendant la pause.
+Questions : un Pod Ready suffit-il ? Le log /health correspond-il à une commande ? Une mesure top est-elle un historique ? Deux logs proches constituent-ils une trace ? Quel signal ou outil manque ? Conserver intégralement cluster, cache, workloads/5 PVC/PV, données et quatre sessions, tunnel fermé ; reprise 13:30 avec recontrôle. Aucune installation pendant la pause. Émargement envoyé 13h, reprise 13h30. Si DB ou stockage gate KO, poursuivre seulement explication documentaire ; pas de nouvelle mutation avant retour contrôlé.

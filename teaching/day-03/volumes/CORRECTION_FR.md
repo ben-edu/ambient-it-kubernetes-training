@@ -21,3 +21,5 @@
 | Nouveau Pod mauvais UID/PV/node ou fichier manquant | conserver before/after et erreurs, aucun write correctif ; classer PARTIAL/FAIL selon constat |
 | Base J2 diffère ou temps insuffisant | STOP avant mutation suivante, diagnostic et plan formateur ; pas reset ni suppression de volume |
 Aucun nettoyage nominal ; si récupération nécessaire, décision séparée sur objets exacts/UID avec protection des données, pas de suppression automatique de namespace/PVC/PV. Si l'expérience ne peut pas être menée, expliquer ADV01 comme preuve historique distincte, pas résultat actuel. Relever temps et consommation réels ; les durées des commandes ne mesurent pas disponibilité. 
+
+[C04d] Vérifier mktemp et SESSION avant claim. Pending dépend du mode WaitForFirstConsumer, pas d'un état universel. Preuve après suppression unique : nouvel UID, même claim/PV/affinité et marker, absence fichier emptyDir. Pas de preuve backup ou panne node/VM ; aucun delete PVC/PV. UID lu avant delete n'est pas précondition atomique.

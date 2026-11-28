@@ -9,3 +9,5 @@ Bash -n, Python compile, 15 tests synthétiques vector/check_up/check_samples. M
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04d] Prioriser PREP import_future C03 vérifié ; jamais réimport nominal. Tester mktemp, 6 sessions et CA/SA GET /metrics, pas de TLS désactivé. Seuil 3GiB avant, 2GiB final via db.capacity, disque8GiB, seuils provisoires. Mesurer latences cumulées et fenêtre rate. Ne pas modifier le scope des targets ou le manifeste historique pour rendre up vert.

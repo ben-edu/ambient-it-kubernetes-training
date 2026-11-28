@@ -25,3 +25,5 @@ S233 : final gate prom.sh final et toutes preuves J2/DB/Fluentd/Prometheus, rele
 ## Références externes
 [Operator](https://opentelemetry.io/docs/platforms/kubernetes/operator/), [OTLP](https://opentelemetry.io/docs/specs/otlp/), [modèle trace](https://opentelemetry.io/docs/specs/otel/trace/data-model/), [API trace](https://opentelemetry.io/docs/specs/otel/trace/api/), extraits officiels consultés. [Release Operator](https://github.com/open-telemetry/opentelemetry-operator/releases/tag/v0.162.0) version historique. 
 [Script](SCRIPT_FR.md) · [Guide](GUIDE_FA.md) · [TP](TP_FR.md) · [Correction](CORRECTION_FR.md) · [PREP](PREP_LAB.md) · [Lab](../../../labs/day-03/opentelemetry/README.md) · [Générateur](../../assets/j3-pm-03/build.py). PREPARED ; aucun PASS nouveau.
+
+[C04d] S229 mktemp/garde/autorisation cluster-wide ; S230 ne pas contourner TLS/admission ; S232 acceptation OTLP ≠ export, deux spans client manuels ≠ tracing serveur/distribué métier. Aucun backend, TSESSION originale et verdict réel conservés. [Extension proposée](../../consolidation/C04D_GRAFANA_EXTENSION.md) hors pack.

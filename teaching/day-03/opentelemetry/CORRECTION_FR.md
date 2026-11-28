@@ -22,3 +22,5 @@
 | Accepté mais pas deux blocs | noter champs réels et résultat partiel, lire logs ciblés avec bornes, comparer format (Span #N et champs), rotation/délai ; ne pas créer de faux IDs, ni revendiquer stockage durable. |
 | Temps dépassé | STOP et état réel, lire preuves historiques séparément ; aucune installation/reprise aveugle. |
 ADV06a ENV01 historique : apply+rollouts94.967s, 3 cert-manager/1 Operator/1 Collector, trace test acceptée et deux spans corrélés vus, source cloudshop-gitops différente. Smoke DaaS précédent : readiness/owner seulement. Aucun nouveau PASS ni timing réel. Aucun reset nominal, correction et restauration sur décision séparée.
+
+[C04d] STOP mktemp/autorisation cluster-wide, schema et webhook réels à vérifier. CORRELATED_TEST_SPANS_MATCH = IDs/noms/filiation des deux spans client de test dans debug ; ni traceparent ni span serveur ni stockage. TRACE_EXPORT_PARTIAL conserve la limite, pas PASS. Aucune réémission pour masquer erreur, pas désactivation TLS/admission. TSESSION originale et preuves retenues.

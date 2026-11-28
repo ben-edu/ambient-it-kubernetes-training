@@ -20,3 +20,5 @@
 | Navigateur indisponible | API preuve séparée, NON OBSERVE ; vérifier accès DaaS/tunnel SSH en PREP, aucune exposition publique |
 | Contrôle final KO | STOP et préserver sessions/objets ; ne pas changer GRAFANA_INCLUDED, UID ou baseline pour contourner |
 ADV05a historique : API dashboard et datasource up validés, navigateur non prouvé. Smoke DaaS /api/health valide combiné. Ces données ne sont pas un nouveau PASS. Si temps dépassé, statut partiel ; relire preuves existantes avec étiquette historique et reprendre sur décision explicite.
+
+[C04d] 3 panneaux = 1 datasource Prometheus, pas trois signaux ; J3-10 reste PARTIAL même si API et navigateur conformes. Les résultats Fluentd/OTel relus séparément ne sont pas des datasources Grafana. [Extension](../../consolidation/C04D_GRAFANA_EXTENSION.md) non exécutée, pas de nouvelles images, aucun changement strict prom.py/graf.py. STOP mktemp ; si écran/enregistrement non privé, NON OBSERVE, aucune lecture password. Déclaration navigateur ne vaut pas capture vérifiée. Aucune baseline recréée.

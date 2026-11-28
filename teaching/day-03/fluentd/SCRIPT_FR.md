@@ -1,7 +1,7 @@
 # Script oral FR — J3-PM-01 (S207–S215)
 [DRAFT] 45 min, 15 T/30 P. Crochets = gestes/pauses, non prononcés. Émargement 13:30 intégré au début. Les schémas sont conceptuels ; lire les sorties réelles.
 ## S207 — 13:30–13:35
-[0–1 min : émargement, reprise.]
+[0–1 min : contrôler émargement envoyé à 13h, reprise 13h30.]
 « Cet après-midi, nous allons rendre notre système plus observable. Ce matin nous avons distingué les logs, les métriques et les traces. Commençons par les logs. Hier, nous avons déjà installé Fluentd pour suivre les mises à jour de CloudShop. Nous allons garder ce même déploiement, et vérifier plus précisément le chemin d'un événement. »
 [1–3 min : montrer les trois nodes.]
 « Imaginez une application qui tourne sur plusieurs nœuds. Chaque conteneur écrit ses logs. Si nous cherchons un incident en ouvrant chaque Pod à la main, cela devient difficile quand les instances se multiplient ou changent. Nous voulons un point de collecte commun. Ici, le DaemonSet fluentd-collector place un collecteur sur chacun de nos trois nœuds logiques. Ce sont trois nœuds dans la même VM, pas trois machines indépendantes. Le Deployment fluentd-receiver gère un récepteur unique. Le Service ClusterIP sur le port TCP 24224 donne aux collecteurs une adresse stable pour envoyer leurs événements. »
@@ -64,3 +64,5 @@
 « Gardez les cinq dossiers de session, notamment plan.json, attempt.json et result.json. Relevez l'heure et la durée réellement nécessaires. Si les métriques de ressources sont disponibles, notez CPU et RAM du collecteur et du receiver ; sinon notez indisponible. Gardez les cinq PVC/PV, les deux instances PostgreSQL, CloudShop, Argo et Fluentd, sans supprimer ni redémarrer d'objet. »
 [4–5 min : transition.]
 « Nous savons maintenant suivre un événement précis. Mais pour savoir si le système a de plus en plus d'erreurs ou consomme davantage de ressources dans le temps, une collection de logs ne suffit pas à elle seule. À 14h15 nous allons installer Prometheus, choisir des cibles réelles et interroger les métriques disponibles. Nous n'allons pas inventer des métriques métier qui n'existent pas dans notre application. »
+
+[C04d — S208/S210/S214] « Le dossier hôte est monté en lecture seule, mais cela n'empêche pas la lecture d'autres fichiers accessibles au processus. Les chemins limitent la collecte configurée, pas les permissions. » STOP si LSESSION non créée ou gate J2/DB/stockage KO. « Aucun match dans la fenêtre n'est pas une preuve de perte. Nous conservons le verdict exact et distinguons structure conforme de transport prouvé. » Ne pas réinstaller ni changer scope Fluentd.

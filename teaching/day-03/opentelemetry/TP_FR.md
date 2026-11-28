@@ -4,9 +4,11 @@
 ```bash
 export KUBECONFIG="$HOME/.cloudshop-kubeconfig"
 cd ~/cloudshop-lab/labs/day-03/opentelemetry
-TSESSION=$(mktemp -d "$HOME/otel.XXXXXX")
+TSESSION=$(mktemp -d "$HOME/otel.XXXXXX") && printf '%s\n' "$TSESSION"
+```
+STOP si échec ; vérifier les six sessions originales, kubeconfig régulier non symlink et autorisation cluster-wide. Puis :
+```bash
 export SESSION VSESSION SSESSION DSESSION LSESSION MSESSION TSESSION
-printf '%s\n' "$TSESSION"
 bash otel.sh prepare
 ```
 TSESSION privée neuve ; conserver les six précédentes. Prepare relit Prometheus/Fluentd/DB/J2, état, cache et SHA256, absence collisions et marge. Noter OTEL_PREPARED si réel. STOP sur garde ou temps insuffisant.
@@ -18,7 +20,7 @@ kubectl get deploy,pods -n cert-manager
 kubectl get deploy,pods,certificate -n opentelemetry-operator-system
 kubectl get crd opentelemetrycollectors.opentelemetry.io
 ```
-Prédire l'ordre cert-manager/Operator/CR. Après accord, confirmer INSTALLER OTEL. Server-side apply des bundles cache adaptés Never, seulement après absence contrôlée ; dry-run server Issuer (pas de persistance), readiness, certificat/CRD. Noter OPERATOR_READY, UID, Pods, temps. Si partiel : STOP, conserver.
+Prédire l'ordre cert-manager/Operator/CR. Après accord, confirmer INSTALLER OTEL. Server-side apply des bundles cache adaptés Never, seulement après absence contrôlée et accord VM exclusive ; vérifier versions/schema/CA webhook, jamais désactiver validation TLS ou admission ; dry-run server Issuer (pas de persistance), readiness, certificat/CRD. Noter OPERATOR_READY, UID, Pods, temps. Si partiel : STOP, conserver.
 ## 3 — Créer le Collector (S231, 5 min)
 ```bash
 cat ../observability/otel-collector.yaml
@@ -30,14 +32,14 @@ Identifier mode deployment, replicas, receiver OTLP HTTP, processors, debug expo
 ```bash
 bash otel.sh trace
 ```
-Après accord ENVOYER TRACE, le script crée les IDs et exécute un vrai GET /health du Pod Catalogue vers Service Commandes, puis un POST OTLP HTTP JSON vers Collector :4318/v1/traces. Deux spans client construits manuellement ; aucune instrumentation serveur ou traceparent. Relever OTLP_RESPONSE, DEBUG_EVIDENCE (champs retrouvés dans les vrais logs), verdict et warning éventuel. Le script lit les logs bornés et rapproche les IDs/noms par bloc. Si échec, aucune nouvelle émission automatique. Expliquer pourquoi le résultat n'est pas un tracing interservices.
+Après accord ENVOYER TRACE, le script crée les IDs et exécute un vrai GET /health du Pod Catalogue vers Service Commandes, puis un POST OTLP HTTP JSON vers Collector :4318/v1/traces. Deux spans client construits manuellement ; aucun SDK dans CloudShop, aucune instrumentation serveur ou propagation traceparent. Le GET /health est réel, la filiation parent/enfant est créée par le programme de test. Relever OTLP_RESPONSE, DEBUG_EVIDENCE (champs retrouvés dans les vrais logs), verdict et warning éventuel. Le script lit les logs bornés et rapproche les IDs/noms par bloc. Si échec, aucune nouvelle émission automatique. Expliquer pourquoi le résultat n'est pas un tracing interservices. HTTP200 et rejectedSpans=0 prouvent l'acceptation OTLP, pas export ni stockage ; deux blocs debug exacts prouvent l'export stdout, pas backend consultable.
 ## 5 — Conserver (S233, 5 min)
 ```bash
 bash otel.sh final
 free -h
 df -h /
 ```
-Relire état et preuves précédentes, J3_PM03_RETAINED avec verdict du test seulement si affiché. Garder les sept sessions, tous les objets et cinq PVC/PV, Prometheus actif, aucune exposition. Si garde ou émission bloquée, conserver les sorties et demander diagnostic au formateur.
+Relire état et preuves précédentes, J3_PM03_RETAINED avec verdict du test seulement si affiché. Garder les sept sessions (noter TSESSION exacte), tous les objets et cinq PVC/PV, Prometheus actif, aucune exposition. Si garde ou émission bloquée, conserver les sorties et demander diagnostic au formateur.
 | Observation | Valeur constatée / statut |
 |---|---|
 | Garde, cache, marge, durée | |

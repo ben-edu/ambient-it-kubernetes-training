@@ -9,3 +9,5 @@ Bash -n, compile Python, 12 tests synthétiques (6 marker, 6 stream avec SQL et 
 
 
 [C03 PREPARED] [Pack et dépendances](../../consolidation/C03_DEPENDENCIES.md). Les 13 images futures sont destinées à l'import PREP groupé J1 via import_future.py (plan/import/verify) ; ne pas répéter les anciennes commandes d'import si les stores sont déjà conformes. Ne jamais supposer le cache node à partir du cache host. Aucun PASS ni durée réelle.
+
+[C04d] Mesurer seuil db.py (2GiB MemAvailable, 8GiB libres / et DockerRootDir), vérifier accès lecture autorisé au DockerRootDir et helper local-path, pas de chmod. En PREP vérifier HBA/CIDR et absence d'exposition, SCRAM ≠ TLS. Contrôler 3×1Gi + 2×2Gi demandés et consommation réelle, préserver sessions et sources épinglées. Aucun nouveau import si C03 verify conforme. Répéter cumul de gates (délais indicatifs 180+60 et 240+60) ; si DB/marker non conforme, STOP parcours suivant.
