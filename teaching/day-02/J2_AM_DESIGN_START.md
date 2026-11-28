@@ -7,7 +7,7 @@
 | J2-AM-03 | 09:45–10:35 | [S86–S95](configuration/STORYBOARD.md), brouillon |
 | J2-AM-04 | 10:35–11:25 | [S96–S105](services/STORYBOARD.md), brouillon |
 | J2-AM-05 | 11:25–12:10 | [S106–S114](controllers/STORYBOARD.md), brouillon |
-| J2-AM-06 | 12:10–12:30 | À concevoir — Validation et correction |
+| J2-AM-06 | 12:10–12:30 | [S115–S119](validation/STORYBOARD.md), brouillon |
 J2-AM-01 : 10 min théorie / 5 min lecture seule apprenant prévues. J2-01 introduit, approfondir en J2-AM-02. Six catégories de ressources présentes, lab commun réutilisé sans nouveau script. Aucun PASS nouveau. Voir [HANDOFF](../../HANDOFF.md). Émargement Digiforma 09h et 13h, pauses/temps réel à cadrer.
 
 [HISTORIQUE 28/11 — J2-AM-02 conçu, voir état actif.]
@@ -26,4 +26,8 @@ J2-AM-04 : 20 min théorie / 30 min TP prévues, six ressources, ClusterIP, Node
 
 J2-AM-05 : 20 min théorie / 25 min TP prévues, six ressources, Job calcul fini, RS autonome 1→3, DS par nœud, nettoyage ciblé et ordre interne. Contrôles locaux documentés ; aucun PASS nouveau. J2-AM 190/210 min ; total 610/1260 min conçues en brouillon.
 
-**NEXT unique : conception détaillée J2-AM-06 à partir de S115 (12:10–12:30, validation, correction, questions, 9 min théorie / 11 min TP prévues, J2-09/11) ; réutiliser CloudShop 1 Catalogue/3 Commandes v1.0 et deux Services ClusterIP, tunnel fermé et objets temporaires J2-AM-05 retirés ; concevoir validation formative et consolidation de la matinée avec preuves attendues et retour ciblé, préparer transition vers J2-PM, aucune mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
+[HISTORIQUE 28/11 — J2-AM-06 conçu, voir état actif.]
+
+J2-AM-06 : 9 min théorie / 11 min TP prévues, six ressources, validation formative, YAML/spec/status, endpoints, /info et commande simulée, correction et transition. Aucun PASS nouveau. J2-AM COMPLET EN BROUILLON S75–S119 ; 210/210 min (84 T/126 P prévues), total 630/1260 min conçues. État de sortie prévu : 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, aucun objet temporaire des TP, tunnel fermé, cluster et conteneurs AM conservés. Recontrôle à 13:30 ; aucun état réel présumé.
+
+**NEXT unique : conception détaillée J2-PM-01 à partir de S120 (13:30–14:10, installation guidée d’un gestionnaire de journaux distribués, 20 min théorie / 20 min TP prévues, J2-12) ; émargement 13:30 et recontrôle de CloudShop 1 Catalogue/3 Commandes v1.0, deux Services ClusterIP, tunnel fermé ; relire preuves ADV-04a et sources Fluentd, adapter la collecte au CloudShop réel et aux images DaaS, distinguer PREP/CLASS et J3, aucune mutation VM ; snapshot Pascal en attente selon dernier état enregistré.**
