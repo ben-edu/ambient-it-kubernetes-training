@@ -27,3 +27,5 @@ Avant production en série : faire accepter au formateur un échantillon (concep
 
 ## C04a — candidat J1-AM, 28/11/2026
 SRC-03 original 13:9, 61 slides : accueil institutionnel, présentation formateur/apprenants, objectifs, agenda, règles et sections. Horaires d'exemple différents du contrat ; ne pas recopier. Aurélia autorise un template propre. Proposition conservée 16:9 fond blanc, traits/illustrations natives éditables, palette bleu/teal, titres-message, pied avec IDs. 34 slides rendues localement et inspectées en deux passes ; ni validation utilisateur ni version finale PowerPoint/Windows/file://. Le transfert du générateur exact et des exports est encore ouvert ; ne pas traiter les anciens SVG comme les nouveaux. Voir C04A_J1_AM_REVIEW.md.
+
+[C04b] Générateur C04a exact retrouvé et versionné : [build.py](../../teaching/assets/j1-am-c04a/build.py). Export binaire non versionné, source reproductible. Voir audit C04a ; aucun changement de direction artistique ni approbation présumée.

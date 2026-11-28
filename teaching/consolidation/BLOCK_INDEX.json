@@ -12,7 +12,8 @@
     "No learner pack may include oral_fr, guide_fa, correction, teacher QCM bank or credentials.",
     "C02 28/11: supplemental morning scripts and contract required for J1-AM-04..06; C03 dependency closure pending. No VM execution.",
     "C03: 119 files in delivery/lab-pack/MANIFEST.json; lab directories and references checked; source pack not final, no VM execution; see C03_DEPENDENCIES.md.",
-    "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md."
+    "C04a: review J1-AM 6 blocks; candidate PPTX/PDF/SVG local rendered, exact visual source transfer pending; previous SVG refs remain. See C04A_J1_AM_REVIEW.md.",
+    "C04b: exact C04a generator versioned, original candidate exports reproducible; older per-block SVG references historical until delivery migration."
   ],
   "blocks": [
     {
@@ -34,7 +35,9 @@
           "teaching/assets/j1-am-01/S03.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 1,
@@ -79,7 +82,9 @@
           "teaching/assets/j1-am-02/S08.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 4,
@@ -126,7 +131,9 @@
           "teaching/assets/j1-am-03/S15.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 9,
@@ -172,7 +179,9 @@
           "teaching/assets/j1-am-04/S21.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 16,
@@ -225,7 +234,9 @@
           "teaching/assets/j1-am-05/S28.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 22,
@@ -277,7 +288,9 @@
           "teaching/assets/j1-am-06/S34.svg"
         ],
         "c04a_candidate": {
-          "status": "LOCAL_RENDERED_NOT_VERSIONED_NOT_APPROVED",
+          "status": "SOURCE_VERSIONED_LOCAL_RENDER_NOT_APPROVED",
+          "generator": "teaching/assets/j1-am-c04a/build.py",
+          "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
           "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
           "slides": {
             "first": 29,

@@ -27,3 +27,6 @@ S01–03 accueil, attentes, programme/horaire/émargements, groupe max4 sans pr�
 - J1-AM-C04a_S01-S34.pdf SHA256 476ac5a9695dba86c19ba8ce35105d947802898b68080bd4d66510b8b98f61fc
 - preview.html SHA256 4fb68b54e92a93c185ecf07b72f1f3914e2446acbbee09e85891f9c5584d4d69
 Ne pas dire que les nouveaux visuels sont versionnés avant readback exact. C04a reste une revue partielle de C04 ; C04b J1-PM ensuite, puis J2/J3 et QCM/synthèse. Aucun accès VM ou email envoyé.
+
+## Reprise C04b — 28/11/2026
+[OBSERVED] Archive source locale récupérée, build.py SHA256 et Git blob identiques aux empreintes ci-dessus. Générateur exact [build.py](../assets/j1-am-c04a/build.py) versionné, blob 0854007a16fea762aa3070ebfebcbea1cdc16ffe. Les trois exports locaux ont les SHA256 attendus. Les binaires ne sont pas stockés dans Git : reproduire PPTX/SVG/HTML à partir de la source, PDF via rendu du PPTX. La date interne d'un nouveau fichier PPTX peut changer le hash binaire sans changer les scènes. Anciens SVG par bloc conservés comme historique ; les liens de TP doivent être migrés lors de l'assemblage final. Aucun gate utilisateur clôturé.
