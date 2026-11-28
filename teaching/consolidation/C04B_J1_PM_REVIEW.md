@@ -1,5 +1,5 @@
 # C04b — revue pédagogique J1-PM (28/11/2026)
-[REVIEWED_DRAFT] Base f58be1ef989cdcbf1530f5a29c5422419fcf330a. Pas de nouveau PASS. Six blocs, S35–S74, 40 IDs ; 7 rubriques J1-09..15. 210 min = 74 théorie et 136 pratique prévues. Jour 1 entier 420 min = 153T/267P (36,43%/63,57%), non mesurées. TIMETABLE inchangé ; QCM, pauses, PREP et délais réels à arbitrer. C04a source exacte récupérée et versionnée (voir audit précédent).
+[REVIEWED_DRAFT] Base f58be1ef989cdcbf1530f5a29c5422419fcf330a. Pas de nouveau PASS. Six blocs, S35–S74, 40 IDs ; 7 rubriques J1-09..15. 210 min = 84 théorie et 126 pratique prévues. Jour 1 entier 420 min = 163T/257P (38,81%/61,19%), non mesurées. TIMETABLE inchangé ; QCM, pauses, PREP et délais réels à arbitrer. C04a source exacte récupérée et versionnée (voir audit précédent).
 ## Couverture documentaire
 | ID | Support / activité | Critère observable et limite |
 |---|---|---|
@@ -12,7 +12,7 @@
 | J1-15 | S64, S67–74 | scale manuel 1→3, 30 POST/compteurs, remplacement d'un Pod sans changement de consigne ; HPA objectif transverse distinct, ouvert |
 15/15 rubriques J1 présentes dans sources. Ni toutes validées techniquement ni pédagogiquement. Les 3 tests de distribution logique, réponses des trois instances et récupération de Pod sont distincts.
 ## Corrections
-- Retained C02 avant preflight de création (deux images golden plus lock préservé), contrôle fichier privé ordinaire/non symlink et guard destination avant cluster-info. Guards et manifestes C03 non modifiés. Si redirection kubeconfig échoue, fichier vide possible, STOP. API lue avant mutation. 
+- Retained C02 avant preflight de création (quatre images golden plus lock préservé), contrôle fichier privé ordinaire/non symlink et guard destination avant cluster-info. Guards et manifestes C03 non modifiés. Si redirection kubeconfig échoue, fichier vide possible, STOP. API lue avant mutation. 
 - S40–46 topologie 1 server/2 agents/1 serverlb et auxiliaires possibles ; compter objets Node, pas conteneurs. Metrics-server visible ≠ API metrics disponible.
 - S47–53 datastore K3s mono-server SQLite/Kine attendu, pas preuve backend ; can-i SelfSubjectAccessReview ne change pas rôles ; app.yaml exemple, vrai manifeste S58.
 - S54–61 distinguer class-* et golden, nombre distinct de nœuds Ready, logs stdout/stderr ≠ traces OTel ; S61 titre corrigé.

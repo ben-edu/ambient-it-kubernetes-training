@@ -9,6 +9,9 @@ Après confirmation que B utilise le kubeconfig existant et non symlink, reprend
 test "${KUBECONFIG:-}" = "$HOME/.cloudshop-kubeconfig" && \
   test -f "$KUBECONFIG" && test ! -L "$KUBECONFIG" && \
   bash "$HOME/cloudshop-lab/labs/day-01/exposure/guard.sh"
+```
+STOP si le test ou le guard échoue. Seulement après succès :
+```bash
 kubectl get apiservice v1beta1.metrics.k8s.io
 kubectl top nodes
 kubectl top pods -n cloudshop
