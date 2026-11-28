@@ -1,7 +1,7 @@
 # Monolithe et microservices — J1-AM-02
 [DRAFT] CloudShop : Catalogue présente les produits ; Commandes valide une quantité et calcule un total simulé. Clavier 25 € × 2.
 
-Observez les deux [schémas](../../assets/j1-am-02/S05.svg) et [microservices](../../assets/j1-am-02/S06.svg).
+Observez les schémas S05 et S06 dans le support du jour 1.
 - Monolithe : les modules sont regroupés dans une unité de déploiement.
 - Microservices : les responsabilités sont réparties entre services déployables séparément, avec un contrat de communication.
 - Un conteneur n'est pas un microservice ; une architecture ne garantit pas à elle seule la disponibilité.

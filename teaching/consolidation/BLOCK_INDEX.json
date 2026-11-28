@@ -17,7 +17,8 @@
     "C04b: J1-PM documentary review; C04A exact source versioned; C04B_HPA_PROPOSAL is PREP only and not included in C03. S61/64/67/74 render pending.",
     "C04c: restore immutable PM06 generator base c62c342f... at historical path; S74 revision retained separately build-c04b.py. Render revised candidate, not historical base, for delivery.",
     "C04c J2 documentary review: 11 blocks, 17 official entries; S90/S112/S119/S120 source corrections, render pending; restored exact PM06 base, J2/J3 pin check; network and continuity gates separate.",
-    "C04d J3 documentary review: 10 blocks/12 IDs, J3-10 remains partial; isolated optional extension not in C03, S207/234/235 source changes render pending; no runtime validation."
+    "C04d J3 documentary review: 10 blocks/12 IDs, J3-10 remains partial; isolated optional extension not in C03, S207/234/235 source changes render pending; no runtime validation.",
+    "C04e: explicit 28-unit export plan pins current generators (J1-AM candidate replaces old SVG), audience allowlist; fresh J1-AM 34 and historical J3-PM05 8 inspected; no global render or user approval."
   ],
   "blocks": [
     {
@@ -63,6 +64,11 @@
         "kind": "shared_reference_no_technical_tp",
         "prep": null,
         "directory": "labs/cloudshop"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {
@@ -110,6 +116,11 @@
         "kind": "shared_reference_no_technical_tp",
         "prep": null,
         "directory": "labs/cloudshop"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {
@@ -159,6 +170,11 @@
         "kind": "shared_reference_no_technical_tp",
         "prep": null,
         "directory": "labs/cloudshop"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {
@@ -213,6 +229,11 @@
           "labs/day-01/morning/README.md"
         ],
         "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {
@@ -268,6 +289,11 @@
           "labs/day-01/morning/README.md"
         ],
         "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {
@@ -322,6 +348,11 @@
           "labs/day-01/morning/README.md"
         ],
         "contract": "teaching/consolidation/C02_DAAS_CONTRACT.md"
+      },
+      "review": {
+        "status": "DOCUMENTARY_REVIEWED_DRAFT_NOT_TESTED",
+        "audit": "teaching/consolidation/C04A_J1_AM_REVIEW.md",
+        "visual_render": "C04e regenerated exact source locally: 34 slides; not approved"
       }
     },
     {

@@ -50,4 +50,4 @@ Contrôle final cumule les gates précédents et accepte uniquement objets Grafa
 | Contrôle final, tunnel fermé, marge et temps | |
 Questions : Grafana collecte-t-il lui-même toutes les métriques ? up=1 garantit-il le succès d'une commande ? Que signifie No data ? Où sont les logs et traces dans ce lab ?
 
-[C04d] La fiche actuelle valide uniquement les métriques et la lecture éventuelle du dashboard. En fin de TP, comparer les preuves logs Fluentd et spans debug OTel des séances précédentes dans leurs outils respectifs ; ce n'est pas une visualisation unifiée. Le complément Loki/Tempo est une proposition hors pack, sans exécution ni nouvelle installation. [Architecture et gates](../../consolidation/C04D_GRAFANA_EXTENSION.md).
+[C04d] La fiche actuelle valide uniquement les métriques et la lecture éventuelle du dashboard. En fin de TP, comparer les preuves logs Fluentd et spans debug OTel des séances précédentes dans leurs outils respectifs ; ce n'est pas une visualisation unifiée. Le complément Loki/Tempo est une proposition hors pack, sans exécution ni nouvelle installation.

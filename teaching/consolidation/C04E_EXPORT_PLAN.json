@@ -1,0 +1,463 @@
+{
+  "status": "DRAFT_SOURCE_PLAN_NOT_DELIVERY",
+  "source_commit": "b47ab2a4d724dbaf50827ea42d648c94f7e52039",
+  "python_pptx": "1.0.2",
+  "units": [
+    {
+      "id": "J1-AM",
+      "slides": {
+        "first": 1,
+        "last": 34
+      },
+      "source": "teaching/assets/j1-am-c04a/build.py",
+      "dependencies": [],
+      "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
+      "expected_count": 34
+    },
+    {
+      "id": "J1-PM-01",
+      "slides": {
+        "first": 35,
+        "last": 39
+      },
+      "source": "teaching/assets/j1-pm-01/build-v03.py",
+      "dependencies": [],
+      "source_git_blob": "99b60871ad1cbdec4794ddd61a727c78905377fb",
+      "expected_count": 5
+    },
+    {
+      "id": "J1-PM-02",
+      "slides": {
+        "first": 40,
+        "last": 46
+      },
+      "source": "teaching/assets/j1-pm-02/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-01/build-v03.py",
+          "git_blob": "99b60871ad1cbdec4794ddd61a727c78905377fb"
+        }
+      ],
+      "source_git_blob": "9bdb483fef6439aac3b1201c866a11a2c09f1af4",
+      "expected_count": 7
+    },
+    {
+      "id": "J1-PM-03",
+      "slides": {
+        "first": 47,
+        "last": 53
+      },
+      "source": "teaching/assets/j1-pm-03/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-01/build-v03.py",
+          "git_blob": "99b60871ad1cbdec4794ddd61a727c78905377fb"
+        }
+      ],
+      "source_git_blob": "db6ad416f9034b4db82f749b87479965268d78d8",
+      "expected_count": 7
+    },
+    {
+      "id": "J1-PM-04",
+      "slides": {
+        "first": 54,
+        "last": 61
+      },
+      "source": "teaching/assets/j1-pm-04/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-01/build-v03.py",
+          "git_blob": "99b60871ad1cbdec4794ddd61a727c78905377fb"
+        }
+      ],
+      "source_git_blob": "d992cf04a95c4122f5b403f4f3a3e4eee00f6b01",
+      "expected_count": 8
+    },
+    {
+      "id": "J1-PM-05",
+      "slides": {
+        "first": 62,
+        "last": 68
+      },
+      "source": "teaching/assets/j1-pm-05/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-01/build-v03.py",
+          "git_blob": "99b60871ad1cbdec4794ddd61a727c78905377fb"
+        }
+      ],
+      "source_git_blob": "7643f6d62783f1922e75edbbaee81912fcaf5370",
+      "expected_count": 7
+    },
+    {
+      "id": "J1-PM-06",
+      "slides": {
+        "first": 69,
+        "last": 74
+      },
+      "source": "teaching/assets/j1-pm-06/build-c04b.py",
+      "dependencies": [],
+      "source_git_blob": "22444b864863f0c3e3eca0594f71484a5984d4d8",
+      "expected_count": 6
+    },
+    {
+      "id": "J2-AM-01",
+      "slides": {
+        "first": 75,
+        "last": 78
+      },
+      "source": "teaching/assets/j2-am-01/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "710e2e55ca19d358f75e3889851fbdaab06105a9",
+      "expected_count": 4
+    },
+    {
+      "id": "J2-AM-02",
+      "slides": {
+        "first": 79,
+        "last": 85
+      },
+      "source": "teaching/assets/j2-am-02/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "6882c80221b0c357fa79a9b5ba3cd8eac78e9e71",
+      "expected_count": 7
+    },
+    {
+      "id": "J2-AM-03",
+      "slides": {
+        "first": 86,
+        "last": 95
+      },
+      "source": "teaching/assets/j2-am-03/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "8169285696f27b165f1768c8151383aa22a17d44",
+      "expected_count": 10
+    },
+    {
+      "id": "J2-AM-04",
+      "slides": {
+        "first": 96,
+        "last": 105
+      },
+      "source": "teaching/assets/j2-am-04/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "8ab806bc351f847f59440210553aa92ecbf746ed",
+      "expected_count": 10
+    },
+    {
+      "id": "J2-AM-05",
+      "slides": {
+        "first": 106,
+        "last": 114
+      },
+      "source": "teaching/assets/j2-am-05/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "0fd5e49dfad76004f81cf22a4e7fa3f1a820a8c2",
+      "expected_count": 9
+    },
+    {
+      "id": "J2-AM-06",
+      "slides": {
+        "first": 115,
+        "last": 119
+      },
+      "source": "teaching/assets/j2-am-06/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "6e9a13a8e3207fd13c3cccf683d8287b5a2fd3df",
+      "expected_count": 5
+    },
+    {
+      "id": "J2-PM-01",
+      "slides": {
+        "first": 120,
+        "last": 127
+      },
+      "source": "teaching/assets/j2-pm-01/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "f270de6423509e036f8d4dbec82aef712e853021",
+      "expected_count": 8
+    },
+    {
+      "id": "J2-PM-02",
+      "slides": {
+        "first": 128,
+        "last": 139
+      },
+      "source": "teaching/assets/j2-pm-02/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "3beb9608b7285171d5db2d7319d1f30c425fd796",
+      "expected_count": 12
+    },
+    {
+      "id": "J2-PM-03",
+      "slides": {
+        "first": 140,
+        "last": 147
+      },
+      "source": "teaching/assets/j2-pm-03/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "f62441b40ed95ab13efbbc20662af53eb6ad46e4",
+      "expected_count": 8
+    },
+    {
+      "id": "J2-PM-04",
+      "slides": {
+        "first": 148,
+        "last": 158
+      },
+      "source": "teaching/assets/j2-pm-04/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "72f2a168f5777a3fab785503422d80ea846ddda9",
+      "expected_count": 11
+    },
+    {
+      "id": "J2-PM-05",
+      "slides": {
+        "first": 159,
+        "last": 162
+      },
+      "source": "teaching/assets/j2-pm-05/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "2eda8d5066f50c40411fc7c2a081768ffbc7016d",
+      "expected_count": 4
+    },
+    {
+      "id": "J3-AM-01",
+      "slides": {
+        "first": 163,
+        "last": 165
+      },
+      "source": "teaching/assets/j3-am-01/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "960737b6f8904f8206e92cfe8e3999bc6e33c7c3",
+      "expected_count": 3
+    },
+    {
+      "id": "J3-AM-02",
+      "slides": {
+        "first": 166,
+        "last": 175
+      },
+      "source": "teaching/assets/j3-am-02/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "61fcbe9968e76f108ceca0ccdcabd299ab43835e",
+      "expected_count": 10
+    },
+    {
+      "id": "J3-AM-03",
+      "slides": {
+        "first": 176,
+        "last": 183
+      },
+      "source": "teaching/assets/j3-am-03/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "7b25e97d5789724d187dda1816edee5817279b12",
+      "expected_count": 8
+    },
+    {
+      "id": "J3-AM-04",
+      "slides": {
+        "first": 184,
+        "last": 196
+      },
+      "source": "teaching/assets/j3-am-04/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "475544591cf0d7f3746136bdf39c5cb0c1bc141f",
+      "expected_count": 13
+    },
+    {
+      "id": "J3-AM-05",
+      "slides": {
+        "first": 197,
+        "last": 206
+      },
+      "source": "teaching/assets/j3-am-05/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "865c8d06425167f17a22165a35007bd5acff6393",
+      "expected_count": 10
+    },
+    {
+      "id": "J3-PM-01",
+      "slides": {
+        "first": 207,
+        "last": 215
+      },
+      "source": "teaching/assets/j3-pm-01/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "55ce41802c1daab03ea29f8817ea03d0656f7214",
+      "expected_count": 9
+    },
+    {
+      "id": "J3-PM-02",
+      "slides": {
+        "first": 216,
+        "last": 224
+      },
+      "source": "teaching/assets/j3-pm-02/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "31f3d92d2d0d5dc7ba1facf55fc971797a6d34ad",
+      "expected_count": 9
+    },
+    {
+      "id": "J3-PM-03",
+      "slides": {
+        "first": 225,
+        "last": 233
+      },
+      "source": "teaching/assets/j3-pm-03/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "3d21b0aa557b226a80cc669509ef20a75e17ae7a",
+      "expected_count": 9
+    },
+    {
+      "id": "J3-PM-04",
+      "slides": {
+        "first": 234,
+        "last": 240
+      },
+      "source": "teaching/assets/j3-pm-04/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "1a6f73e9f5291cd9f612ff7038b1eb9841b4b532",
+      "expected_count": 7
+    },
+    {
+      "id": "J3-PM-05",
+      "slides": {
+        "first": 241,
+        "last": 248
+      },
+      "source": "teaching/assets/j3-pm-05/build.py",
+      "dependencies": [
+        {
+          "path": "teaching/assets/j1-pm-06/build.py",
+          "git_blob": "c62c342f81d921df38350999dda21dd4a2d93d77"
+        }
+      ],
+      "source_git_blob": "a6de8e67edf0b3deb8718a7f98f105bf42dcc5aa",
+      "expected_count": 8
+    }
+  ],
+  "revised_ids": [
+    61,
+    64,
+    67,
+    74,
+    90,
+    112,
+    119,
+    120,
+    207,
+    234,
+    235
+  ],
+  "local_fresh_render": {
+    "unit": "J1-AM",
+    "slides": 34,
+    "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe"
+  },
+  "historical_local_inspection": {
+    "unit": "J3-PM-05",
+    "slides": 8
+  },
+  "remaining_fresh_render": 214
+}

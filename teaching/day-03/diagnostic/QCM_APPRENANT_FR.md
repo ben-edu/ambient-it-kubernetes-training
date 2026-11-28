@@ -1,5 +1,5 @@
 # QCM — proposition courte, non approuvée, non envoyée
-Sélection de Q2, Q4, Q8, Q10, Q12 dans [banque du 27/11](../../evaluation/QCM_KUBERNETES_PROPOSITION_2026-11-27.md). 5 questions, 4 choix, 1 bonne réponse. Durée indicative 8 min accès/dépôt compris.
+5 questions, 4 choix, 1 bonne réponse. Durée indicative 8 min accès/dépôt compris.
 1. Quelle proposition décrit le mieux la différence entre une image et un conteneur Docker ?
    - A. Une image est un modèle ; un conteneur est une instance exécutée à partir de cette image
    - B. Une image est une VM complète ; un conteneur est un fichier ZIP

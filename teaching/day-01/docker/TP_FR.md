@@ -2,7 +2,7 @@
 [DRAFT] Durée prévue 36 min, à partir de 10:09. Travail sur votre VM de formation uniquement, dans le terminal Linux, sauf tunnel indiqué. Ne pas exécuter sur une machine de production. Le code est fourni. Ne pas installer Docker ni modifier le pare-feu. En cas de blocage, montrer l'erreur au formateur (sans identifiant secret).
  
 ## A — Récupérer une image (10:09–10:12)
-[Illustration S18](../../assets/j1-am-04/S18.svg). Avant d'exécuter : le téléchargement lance-t-il un programme ?
+Illustration S18 dans le support du jour 1. Avant d'exécuter : le téléchargement lance-t-il un programme ?
 ```bash
 bash "$HOME/cloudshop-lab/labs/day-01/morning/am.sh" start && docker pull python:3.12-slim-bookworm
 docker image ls python
@@ -27,7 +27,7 @@ docker ps
 Notez l'ID, le port hôte et le port interne. -d : arrière-plan ; --pull=never : image locale obligatoire ; --name : nom stable ; --label : repérage du lab ; -p : association port hôte loopback/port conteneur. Pourquoi le port hôte est-il différent du port du programme ?
  
 ## C — Vérifier la fonction métier (10:16–10:23)
-[Illustration S19](../../assets/j1-am-04/S19.svg).
+Illustration S19 dans le support du jour 1.
 ```bash
 curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/health
 curl --noproxy '*' -sS --max-time 5 -w '\nHTTP %{http_code}\n' http://127.0.0.1:18080/api/products
@@ -43,7 +43,7 @@ ssh -p <PORT_SSH> -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28080:127.0.0.1:18
 Conserver la session ouverte et saisir http://127.0.0.1:28080/ dans le navigateur ; sélectionner Clavier, quantité 2, Commander. Si tunnel bloqué, continuer avec curl et démonstration formateur ; ne pas exposer le port publiquement. -p fixe le port SSH ; -N ne lance pas de commande distante ; -o ExitOnForwardFailure=yes arrête la tentative si le forward ne peut être créé ; -L lie le port local au loopback de la VM. Fermer le tunnel optionnel après vérification.
  
 ## D — Observer l'environnement (10:23–10:35)
-[Illustration S20](../../assets/j1-am-04/S20.svg).
+Illustration S20 dans le support du jour 1.
 ```bash
 docker ps
 docker logs --tail 10 cloudshop-monolith
@@ -62,7 +62,7 @@ docker ps
 -it : entrée interactive + pseudo-terminal ; sh : shell supplémentaire, exit ferme ce shell, pas le serveur principal. Répondez : image et conteneur ont-ils le même ID ? Pourquoi exit n'a-t-il pas arrêté la boutique ?
  
 ## E — Arrêter et rétablir (10:35–10:45)
-[Illustration S21](../../assets/j1-am-04/S21.svg). Prédire avant arrêt : page, catalogue, commandes ?
+Illustration S21 dans le support du jour 1. Prédire avant arrêt : page, catalogue, commandes ?
 ```bash
 docker inspect -f '{{.Id}} {{.State.Status}}' cloudshop-monolith
 docker stop cloudshop-monolith
