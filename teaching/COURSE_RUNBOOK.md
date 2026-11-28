@@ -1,6 +1,10 @@
 # Ambient IT — Kubernetes (7–9 décembre 2026) — RUNBOOK VIVANT
 
-## État actif — 28/11/2026
+## État actif — consolidation 28/11/2026
+[OBSERVED DOCUMENTARY 28/11/2026] Consolidation C01 lancée à la demande du formateur ; contrôle des sources sur 9730ff00e06dff6c64e8e8c1e9bf71ccfe6ea15e. 33 storyboards/scripts FR/guides FA, S01..S248 contigus et présents (guide FA S247–248 combiné), 30 TP/corrections/PREP distincts + 3 blocs théoriques documentés ; 34 SVG sources J1-AM, 27 générateurs PPTX/SVG ensuite. TIMETABLE 33 blocs 1260 min 499T/761P, 44/44 IDs affectés sans ID inconnu (pas couverture validée). [Index](consolidation/BLOCK_INDEX.json), [audit C01 et écarts](consolidation/C01_AUDIT_2026-11-28.md). Blocages J1-AM : chemin ancien ~/cloudshop, tags build en collision avec golden lock, registre TLS local absent de l'état propre démontré, pack initial 18 fichiers incomplet. Snapshot/restauration non confirmé ; gaps J3-10, objectifs auto-scaling, LB, oral/visuels/SRC-03, temps, QCM, Windows et sécurité restent ouverts. Aucun cockpit, aucune mutation VM, aucun PASS nouveau.
+NEXT C02 selon [HANDOFF](../HANDOFF.md). Aucun PASS.
+
+## Historique — fin conception 28/11/2026
 [DRAFT] Conception initiale trois jours complète, J3-PM-05 S241–S248 contrôles locaux terminés ; 33 blocs/248 slides, 1260 min planifiées (499 T/761 P). Voir [HANDOFF](../HANDOFF.md), [dernier storyboard](day-03/diagnostic/STORYBOARD.md) et [journal](../tests/J3_PM05_DESIGN_2026-11-28.md). Aucun PASS du parcours intégral ; priorité arbitrage cockpit/consolidation, puis répétition personnelle du formateur sur ENV-03 après confirmation snapshot/restauration. Aucun cockpit ou clone avant décision et gates. Évaluation : envoi auto 16h, QCM court 16:48 et satisfaction 16:56 proposés, TIMETABLE inchangé, validation ouverte.
 
 ## Priorité active — 26/11/2026
