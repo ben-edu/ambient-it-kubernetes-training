@@ -2,9 +2,9 @@
 
 [PREPARED, NOT EXECUTED ON DAAS] Fiche privée formateur. Ne distribuer ni le dépôt ni cette fiche aux stagiaires. Le calendrier canonique reste [TIMETABLE](../TIMETABLE.json), les références de reprise par bloc sont dans [la feuille 33 blocs](C05A_REPLAY_MEASURES.csv) et [BLOCK_INDEX](BLOCK_INDEX.json). C05a ne change aucun état de VM.
 
-## 0. Fermer C05a sur un poste Linux de confiance (pas DaaS, pas production)
+## 0. Contrôles C05a reproductibles sur poste Linux de confiance (pas DaaS, pas production)
 
-Le ZIP C03 est disponible à delivery/lab-pack/CloudShop-Lab-C03.zip, blob f831239dc21f7e73812615bed6a2c6c4cbfde0bd, SHA256 b90edf1cca1dd764aeb34c37b0b3ffcd4e049ea493996451f28965f81ead41fa. Contrôle en mémoire déjà fait, extraction Python sur disque ouverte. Depuis la racine d'un checkout de confiance existant :
+Le ZIP C03 est disponible à delivery/lab-pack/CloudShop-Lab-C03.zip, blob f831239dc21f7e73812615bed6a2c6c4cbfde0bd, SHA256 b90edf1cca1dd764aeb34c37b0b3ffcd4e049ea493996451f28965f81ead41fa. Contrôle en mémoire puis extraction Python sur disque réalisés le 29/11/2026, 121/119/18, 88 contrôles et staging 27->130 conformes ; voir [journal §7](../../tests/C05A_OFFLINE_2026-11-29.md). Depuis la racine d'un checkout de confiance existant :
 
 ```bash
 python3 tests/c05a_offline_verify.py delivery/lab-pack/CloudShop-Lab-C03.zip delivery/lab-pack/install_c03.py --checkout .
@@ -12,7 +12,7 @@ python3 delivery/lab-pack/test_install_c03.py
 python3 tests/test_c02_mocks.py labs/day-01/morning
 ```
 
-Prérequis Python 3, PyYAML, Bash ; aucun accès Docker/Kubernetes ni sudo. Le premier script vérifie les pins, extrait seulement dans un dossier temporaire, contrôle les 121 entrées et les 119 hashes, bash -n / compile / safe_load_all (syntaxe, pas validation API ni doublons YAML), staging synthétique 27->130 avec payload réel, cache/IDs fictifs. Sans checkout, placer ZIP, installateur et vérificateur dans un dossier de confiance puis lancer python3 c05a_offline_verify.py CloudShop-Lab-C03.zip install_c03.py. Ne pas installer de paquet sur DaaS pour ce contrôle. Arrêt si STATIC_ERROR/STOP ; conserver sortie expurgée et réconcilier la source avant toute modification du ZIP. Attendus C03_REAL_ZIP_EXTRACTED=121, STATIC_OK bash=34 python=27 yaml=27, STAGE_FIXTURE_OK 27->130, C05A_OFFLINE_CHECKS_OK. Ce sont des attentes, non des résultats actuels.
+Prérequis Python 3, PyYAML, Bash ; aucun accès Docker/Kubernetes ni sudo. Le premier script vérifie les pins, extrait seulement dans un dossier temporaire, contrôle les 121 entrées et les 119 hashes, bash -n / compile / safe_load_all (syntaxe, pas validation API ni doublons YAML), staging synthétique 27->130 avec payload réel, cache/IDs fictifs. Sans checkout, placer ZIP, installateur et vérificateur dans un dossier de confiance puis lancer python3 c05a_offline_verify.py CloudShop-Lab-C03.zip install_c03.py. Ne pas installer de paquet sur DaaS pour ce contrôle. Arrêt si STATIC_ERROR/STOP ; conserver sortie expurgée et réconcilier la source avant toute modification du ZIP. Attendus C03_REAL_ZIP_EXTRACTED=121, STATIC_OK bash=34 python=27 yaml=27, STAGE_FIXTURE_OK 27->130, C05A_OFFLINE_CHECKS_OK. Ces marqueurs sont les résultats observés le 29/11/2026 avec le ZIP fourni ; pour une nouvelle exécution ils restent les critères attendus, non une garantie. C05a technique terminé ; gate fournisseur toujours ouverte.
 
 ## 1. Gate fournisseur et droits (STOP si inconnu)
 
