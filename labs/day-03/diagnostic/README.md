@@ -1,3 +1,0 @@
-# J3-PM-05 diagnostic
-PREPARED, non exécuté sur VM. Voir [TP](../../../teaching/day-03/diagnostic/TP_FR.md) et [PREP](../../../teaching/day-03/diagnostic/PREP_LAB.md).
-Modes inspect/events : guard DaaS, get JSON filtré, aucune mutation. final : réutilise graf.sh final, avec tous ses gates et tunnel temporaire, verdicts distincts. Aucune nouvelle session/baseline. Ne lancer que depuis lab dédié avec huit sessions réelles exportées. Pas de secret, log brut, delete, scale, patch, nouvelle émission, ou exposition réseau. STOP et conserver preuves si écart. Contrôles locaux : bash -n diagnostic.sh ; python3 -m py_compile diagnostic.py ; python3 test_diagnostic.py (19/19 tests synthétiques, aucune VM). Rendu local contrôlé. Temps/API/permissions/répétition à valider.

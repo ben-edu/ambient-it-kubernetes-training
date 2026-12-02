@@ -1,3 +1,0 @@
-# Instructional design — point d'entrée
-La méthode active est [STRATEGY](../docs/pedagogy/STRATEGY.md) et [VISUAL_DESIGN_SYSTEM](../docs/pedagogy/VISUAL_DESIGN_SYSTEM.md). Déroulé : [COURSE_RUNBOOK](COURSE_RUNBOOK.md), horaires : [TIMETABLE](TIMETABLE.json), critères : [ACCEPTANCE_CRITERIA](../docs/requirements/ACCEPTANCE_CRITERIA.md).
-Contraintes conservées : guide formateur, 21h, 60/40 global, positionnement, QCM final si non fourni (5 questions, 4 choix, une réponse), satisfaction, émargements, bilan. Recommandation Matthias 35–40 slides/jour, guide 30–50 ; qualité et temps utile priment. Répéter depuis état propre, plan B perte VM. Voir historique Git pour versions antérieures.

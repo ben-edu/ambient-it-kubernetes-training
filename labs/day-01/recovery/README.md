@@ -1,8 +1,0 @@
-# CLASS — J1-PM-06 / recovery
-[PREPARED] À distribuer au pack lab expurgé. Dépendances : bash, Python3, kubectl, k3d, Docker ; guard.sh de ../exposure ; ../deploy/check-order.sh et probe.py. Aucun secret ni clé.
-Sur VM Ubuntu DaaS dédiée après J1-PM-05, terminal B et KUBECONFIG privé déjà exporté. Lire la fiche [TP](../../../teaching/day-01/diagnostic-recovery/TP_FR.md).
-Commande : bash recover-one.sh. Saisir uniquement un Pod Commandes proposé puis confirmation SUPPRIMER suivie du nom exact. Le script lit état avant et après, refuse état inattendu, exécute un seul delete normal (90 s), attend rollout (120 s) puis compare identités et endpoints (fenêtre 45 s après rollout, requêtes API bornées). Délai de contrôle total peut dépasser la fenêtre de polling d'une itération API composée de plusieurs lectures bornées. Aucun retry de suppression. Ne pas relancer après erreur.
-CLASS_RECOVERY_OBJECTS_PASS valide uniquement objets et endpoints observés. Ensuite exécuter bash ../deploy/check-order.sh et relever instance actuelle, puis test navigateur dans Ubuntu. Ne pas confondre succès après convergence et disponibilité continue.
-Aucune autre mutation, aucun force/prune/reset/scale. Pas de mesure de panne ni de HA physique. Conserver cluster, conteneurs AM, 1 Catalogue/3 Commandes et 2 Services. Les logs du script ne contiennent que données lab nécessaires. Aucun test sur ENV03 de ce parcours exact avant Snapshot.
-
-Vérifications syntaxiques et 10 tests synthétiques locaux : [journal](../../../tests/J1_PM06_LOCAL_2026-11-28.md). Exécuter uniquement via recover-one.sh (guard obligatoire), jamais Python directement sur une VM. Contrôles successifs non atomiques ; pas de changements concurrents pendant le TP.

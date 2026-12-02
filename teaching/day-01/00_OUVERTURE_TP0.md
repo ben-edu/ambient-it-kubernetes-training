@@ -1,4 +1,0 @@
-# J1-AM — Ouverture
-[PROPOSAL 2026-11-24] Non répétée. Voir [TIMETABLE](../TIMETABLE.json) pour horaires, [stratégie](../../docs/pedagogy/STRATEGY.md) pour méthode. Accueil, présentation, tour de table, objectifs, contrôle accès si besoin ; Docker préinstallé. ENV-01 outillage observé le 23/11, aucun cluster/TP validé.
-« Bonjour à tous. Pendant trois jours, nous allons faire évoluer une petite boutique en ligne, CloudShop. Ce matin, nous allons comprendre comment une application est organisée, puis la lancer et construire des images avec Docker. Cet après-midi, nous créerons un cluster Kubernetes pour gérer nos conteneurs. »
-Enchaîner avec théorie visuelle J1-01..03 puis TP intégré J1-04..08. Prototype réservation Python exclu. Détails et temps à revoir après validation du scénario ; aucun TP d'installation système.

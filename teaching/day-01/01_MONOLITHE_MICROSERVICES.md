@@ -1,2 +1,0 @@
-# J1-01 — Monolithe vs microservices
-[DRAFT 24/11] Scénario actif : [storyboard](architecture/STORYBOARD.md), [script FR](architecture/SCRIPT_FR.md), [guide FA](architecture/GUIDE_FA.md), [repères apprenant](architecture/REPERE_APPRENANT.md), [correction](architecture/CORRECTION_FR.md). 09:15–09:30, sans terminal. Cinq maquettes SVG. CloudShop validé techniquement sur les critères nommés dans le journal, pas de réussite pédagogique déclarée. Ancienne proposition historique dans Git. Prochaine séquence J1-AM-03.

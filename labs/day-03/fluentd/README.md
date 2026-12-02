@@ -1,2 +1,0 @@
-# CLASS — Fluentd existant
-[PREPARED] [TP](../../../teaching/day-03/fluentd/TP_FR.md). Garder SESSION VSESSION SSESSION DSESSION, créer LSESSION privée fluentd.* sous HOME et exporter les cinq variables. bash collect.sh plan, lire le manifeste J2, bash collect.sh emit (accord EMETTRE LOGS), bash collect.sh collect, qualifier, bash collect.sh final. Un GET fictif 404 par cible, 1–2 nœuds, comparaison source/receiver avec UID/temps/JSON. Aucun create/apply/delete/pull/port-forward ; ne pas relancer émission. Conserver toutes preuves et objets. Aucun PASS nouveau.

@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: cloudshop-config
-  namespace: cloudshop
-data:
-  SHOP_MESSAGE: CloudShop - Jour 2 A
