@@ -378,3 +378,11 @@ J1-PM-01 — [DRAFT 27/11/2026] S35–S39 (20 min, 15 théorie + 5 manipulation 
 - [SOURCE] Elle attend **slides du cours + QCM** la semaine du **30/11 au 06/12/2026** ; pas de réponse immédiate requise.
 - [DECISION PROPOSÉE] Conserver une capacité pédagogique jusqu'à **4 participants + formateur** jusqu'à confirmation définitive/coordination Pascal, plutôt que déprovisionner une VM sur la base de trois inscrits actuels.
 - [NEXT] Prioriser validation/envoi du QCM et des slides ; revérifier Digiforma après la relance. [Checklist de coordination](docs/coordination/AMBIENT_PRESESSION_CHECKLIST_2026-11-27.md).
+
+
+## Livrable QCM Ambient IT — 02/12/2026
+- [FORMATEUR: APPROBATION DE PRÉPARATION] Version de **8 questions** retenue pour préparer l'envoi à Aurélia et intégration Digiforma ; 4 choix/question, réponse unique, corrigé **A,C,B,D,A,C,B,D**. [Questions](teaching/evaluation/QCM_C04E_8_APPRENANT_FR.md) et [corrigé](teaching/evaluation/QCM_C04E_8_CORRECTION_FR.md) restent les sources textuelles canoniques.
+- [COMPLETED ARTIFACTS] PDFs et Word remis dans le chat courant : `QCM_Kubernetes_Ambient_IT_8_questions_CORRIGE.pdf/.docx` (3 p. PDF), `QCM_Kubernetes_Ambient_IT_8_questions_APPRENANT.pdf/.docx` (2 p. PDF). Rendu Word vers PDF, inspection visuelle des trois pages formateur, vérification textuelle huit questions/huit réponses et absence de corrigé dans la version apprenant : PASS.
+- [SOURCE REVIEW] Documentation officielle Kubernetes/ArgoCD/Prometheus consultée pour vérifier les notions clés ; pas de modification de contenu des huit questions canoniques. [Décision/exécution détaillée](teaching/day-03/diagnostic/ARBITRAGE.md).
+- [OPEN — NEXT] **L'utilisateur n'a pas encore envoyé le QCM à Aurélia** au titre de cette tâche ; modèle d'email de transmission prêt. Joindre uniquement la version `CORRIGE` PDF + DOCX à Aurélia, pas aux stagiaires. Puis passer à la livraison des slides attendues cette semaine. Ne pas traiter les PDF binaires comme déjà versés dans GitHub.
+- [DISTINCTION] Les emails Pascal pour le clonage et prérequis DaaS de l'équipe ont été explicitement **envoyés par l'utilisateur** le 02/12. Candidats de répétition TP VM non validés, ceci ne bloque pas la préparation du QCM.
