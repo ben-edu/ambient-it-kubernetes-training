@@ -386,3 +386,9 @@ J1-PM-01 — [DRAFT 27/11/2026] S35–S39 (20 min, 15 théorie + 5 manipulation 
 - [SOURCE REVIEW] Documentation officielle Kubernetes/ArgoCD/Prometheus consultée pour vérifier les notions clés ; pas de modification de contenu des huit questions canoniques. [Décision/exécution détaillée](teaching/day-03/diagnostic/ARBITRAGE.md).
 - [OPEN — NEXT] **L'utilisateur n'a pas encore envoyé le QCM à Aurélia** au titre de cette tâche ; modèle d'email de transmission prêt. Joindre uniquement la version `CORRIGE` PDF + DOCX à Aurélia, pas aux stagiaires. Puis passer à la livraison des slides attendues cette semaine. Ne pas traiter les PDF binaires comme déjà versés dans GitHub.
 - [DISTINCTION] Les emails Pascal pour le clonage et prérequis DaaS de l'équipe ont été explicitement **envoyés par l'utilisateur** le 02/12. Candidats de répétition TP VM non validés, ceci ne bloque pas la préparation du QCM.
+
+
+## Confirmation utilisateur — QCM envoyé le 02/12/2026
+- [USER-CONFIRMED] Le formateur a **envoyé à Aurélia** l'email de transmission du QCM Kubernetes **8 questions** avec les **deux pièces jointes CORRIGE.pdf et CORRIGE.docx**. La version APPRENANT n'était pas nécessaire comme pièce jointe. Ceci est une déclaration utilisateur, non une vérification d'intégration dans Digiforma.
+- [NEXT PRIORITÉ ADMINISTRATIVE] **Préparer et transmettre les supports de présentation** à Aurélia pour simple relecture avant le 07/12. Au dernier audit du RUNBOOK, 248 slides/33 blocs existent au niveau sources, mais exports finaux, contrôles visuels, liens et séparation apprenant/formateur ne sont pas validés. **Ne pas envoyer des sources privées ni affirmer que le deck est prêt**.
+- [Déjà envoyé, déclaration utilisateur] Email à Pascal autorisant le clonage de 4 postes stagiaires en conservant la VM formateur ; reply-all des prérequis DaaS envoyé aux participants. État de clonage effectif non confirmé.
