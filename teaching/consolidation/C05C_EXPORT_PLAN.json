@@ -1,5 +1,5 @@
 {
-  "status": "REVIEW_CANDIDATE_SOURCE_PLAN_NOT_RENDERED",
+  "status": "PARTIAL_REVIEW_EXPORTS_J1_READY",
   "source_commit": "b47ab2a4d724dbaf50827ea42d648c94f7e52039",
   "python_pptx": "1.0.2",
   "units": [
@@ -9,9 +9,9 @@
         "first": 1,
         "last": 34
       },
-      "source": "teaching/assets/j1-am-c04a/build.py",
+      "source": "teaching/assets/j1-am-c04a/build-c05c.py",
       "dependencies": [],
-      "source_git_blob": "0854007a16fea762aa3070ebfebcbea1cdc16ffe",
+      "source_git_blob": "c2923b10dc3fe475d80d055f1fef2963c9666d2f",
       "expected_count": 34
     },
     {
@@ -438,6 +438,10 @@
     }
   ],
   "revised_ids": [
+    19,
+    24,
+    30,
+    34,
     61,
     64,
     67,
@@ -463,7 +467,7 @@
     "unit": "J3-PM-05",
     "slides": 8
   },
-  "remaining_fresh_render": 214,
+  "remaining_fresh_render": 174,
   "based_on": {
     "path": "teaching/consolidation/C04E_EXPORT_PLAN.json",
     "git_blob": "7956e49d3571fb22b0a8e68934173683872798bc"
@@ -484,9 +488,19 @@
       ],
       "reason": "Retirer l'heure 16:48 non arbitrée ; préserver le créneau QCM et satisfaction sans modifier TIMETABLE.",
       "source": "teaching/assets/j3-pm-05/build-c05c.py"
+    },
+    {
+      "slides": [
+        19,
+        24,
+        30,
+        34
+      ],
+      "reason": "Précisions loopback Ubuntu, bridge Catalogue, registre du laboratoire et conservation état. Accès SSH différé.",
+      "source": "teaching/assets/j1-am-c04a/build-c05c.py"
     }
   ],
-  "c05c_fresh_render": 0,
+  "c05c_fresh_render": 74,
   "output": {
     "pdf": "Kubernetes_Support_de_formation_RELECTURE.pdf",
     "pages": 248,
@@ -507,5 +521,31 @@
     "bookmarks": true,
     "audience": "review by organization; no trainer resources or assessment answers",
     "note": "Review candidate only; runtime and Windows gate remain open."
+  },
+  "review_exports_observed": {
+    "date": "2026-12-03",
+    "slides_rendered": 74,
+    "remaining_slides": 174,
+    "units": [
+      {
+        "range": [
+          1,
+          34
+        ],
+        "source": "Générateur C04a exact exécuté puis quatre retouches natives C05c.",
+        "journal": "teaching/consolidation/C05C_J1_AM_DELIVERY_2026-12-03.md"
+      },
+      {
+        "range": [
+          35,
+          74
+        ],
+        "source": "S35–39 reconstruits, S40–74 PPTX fournis puis retouches natives ; pas exécution bit à bit de tous générateurs.",
+        "journal": "teaching/consolidation/C05C_J1_PM_DELIVERY_2026-12-03.md"
+      }
+    ],
+    "windows": "OPEN",
+    "runtime": "NOT_TESTED",
+    "trainer_approval": "OPEN"
   }
 }
