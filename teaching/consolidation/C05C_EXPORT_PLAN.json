@@ -1,5 +1,5 @@
 {
-  "status": "PARTIAL_REVIEW_EXPORTS_J1_J2_READY",
+  "status": "PARTIAL_REVIEW_EXPORTS_J1_J2_J3AM_READY",
   "source_commit": "b47ab2a4d724dbaf50827ea42d648c94f7e52039",
   "python_pptx": "1.0.2",
   "units": [
@@ -467,7 +467,7 @@
     "unit": "J3-PM-05",
     "slides": 8
   },
-  "remaining_fresh_render": 86,
+  "remaining_fresh_render": 42,
   "based_on": {
     "path": "teaching/consolidation/C04E_EXPORT_PLAN.json",
     "git_blob": "7956e49d3571fb22b0a8e68934173683872798bc"
@@ -500,7 +500,7 @@
       "source": "teaching/assets/j1-am-c04a/build-c05c.py"
     }
   ],
-  "c05c_fresh_render": 162,
+  "c05c_fresh_render": 206,
   "output": {
     "pdf": "Kubernetes_Support_de_formation_RELECTURE.pdf",
     "pages": 248,
@@ -524,8 +524,8 @@
   },
   "review_exports_observed": {
     "date": "2026-12-03",
-    "slides_rendered": 162,
-    "remaining_slides": 86,
+    "slides_rendered": 206,
+    "remaining_slides": 42,
     "units": [
       {
         "range": [
@@ -558,6 +558,14 @@
         ],
         "source": "Reconstruction native d'après cinq générateurs et storyboards ; pas exécution exacte des générateurs épinglés.",
         "journal": "teaching/consolidation/C05C_J2_PM_V2_2026-12-03.md"
+      },
+      {
+        "range": [
+          163,
+          206
+        ],
+        "source": "Reconstruction native d'après cinq générateurs et storyboards ; pas exécution exacte des générateurs épinglés.",
+        "journal": "teaching/consolidation/C05C_J3_AM_V2_2026-12-03.md"
       }
     ],
     "windows": "OPEN",
