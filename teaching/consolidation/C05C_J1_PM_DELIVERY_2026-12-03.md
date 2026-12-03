@@ -1,0 +1,16 @@
+# C05c — livraison de relecture J1-PM — 03/12/2026
+[DECISION formateur] Remplacer le transfert ZIP de générateurs par la consolidation des exports téléchargés par le formateur. Ignorer les fichiers MPF (formation distincte). Priorité : J1-PM, puis reconstruire J1-AM et consolider J2/J3. QCM déjà envoyé. Accès SSH/VM apprenants à compléter lorsque fournisseur confirme. Pas d'envoi automatique.
+[OBSERVED LOCAL] Dix pièces jointes Ambient IT (5 PPTX natifs et 5 aperçus HTML SVG, S40–74), 35 slides. Les HTML sont des aperçus, non les scripts ou TP. C03 local SHA256 b90edf1cca1dd764aeb34c37b0b3ffcd4e049ea493996451f28965f81ead41fa conforme. Lecture des six TP_FR et SCRIPT_FR, storyboard PM01, COMMANDS_PM_FR, TIMETABLE, révisions C04b/e, scènes du générateur PM01 et retouches C04b. 
+- S35–39 reconstruits en formes éditables selon scènes/storyboard canonique, pas reconstruction bit à bit du générateur v0.3 ; S40–74 copiés comme formes natives, sans relations externes ni notes.
+- S41 précision conteneurs principaux ; S43 rappelle retained + preflight et fiche TP ; S61 logs au lieu de traces ; S64 manuel/HPA distincts ; S67 forme courte explicative, commande gardée exacte dans guide ; S74 fermer tunnel et conserver état. Pas de changement C03/TIMETABLE.
+- PPTX40, PDF40 produit par LibreOffice ; 5 planches 8 slides inspectées, S35–74 dans l'ordre, CRC et IDs conformes, aucune notesSlide/commentaire. Pas de revue native Windows. Rendu visuel vérifié sur planches, pas qualification finale.
+- Deux HTML autonomes nouvellement assemblés : apprenant 40 sections, 47 étapes et 16 images embarquées ; formateur 40 sections, 50 étapes dont PREP séparée, 40 aperçus, oral FR reformulé et repères FA par bloc, corrections séparées. Contrôles ID/lien interne et node --check OK ; aucun bloc privé/PREP dans guide apprenant. Chromium file:// et navigation de test interceptée bloquées ERR_BLOCKED_BY_ADMINISTRATOR ; interaction réelle Windows/file:// non testée. Pas de nouveau PASS TP ni répétition chronométrée. 
+## Artefacts remis au formateur dans le chat
+| Fichier | Octets | SHA256 |
+|---|---:|---|
+| AmbientIT_J1_ApresMidi_Support.pptx | 190958 | 4e356cc11346e908a9e36f0bc3aefbdef0ad75980f9a0a0151f38c977bf7cee4 |
+| AmbientIT_J1_ApresMidi_Support.pdf | 5100359 | 911e36507e5d0aab7049501cc82f117da4e7c2ee1537a2fe1dcebaac83256886 |
+| AmbientIT_J1_ApresMidi_Cahier_TP_Apprenant.html | 1799415 | 4aaeb6e9c8773c797f8beced875f213f0a7b3dbdeffb72df388c66295c4cc8cf |
+| AmbientIT_J1_ApresMidi_Conducteur_Formateur_PRIVE.html | 4392516 | 60f07c67db634a5c31c33c0995ac8493da4ffdd45b39c91e811328ca6a18f6c7 |
+Binaires/HTML dérivés remis via chat, non archivés dans GitHub ; les sources canoniques restent disponibles. Les retouches locales supplémentaires et reconstruction ne sont pas un nouveau pin du générateur.
+NEXT : relecture formateur des quatre fichiers J1-PM (trois ressources, support deux formats), reconstruire J1-AM S01–34 avec sources canoniques, puis consolider J2/J3 depuis exports utilisateur, contrôler 248 IDs et séparation, livrer support et TP à Aurélia après accord. C06 reste à faire. VM formateur inchangée, pas de mail envoyé.
